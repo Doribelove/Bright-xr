@@ -1,0 +1,107 @@
+{
+  "case": "D4 Case 1",
+  "instruction": "把方巾对折一次。",
+  "recordings": 3,
+  "checks": [
+    {
+      "report": "fold",
+      "recording": "local-observation-20261127200933-ukaQ6V",
+      "groups": 287,
+      "events": [
+        {
+          "event": "side_grip",
+          "time": "2026-11-27T20:15:08.869+08:00"
+        },
+        {
+          "event": "lift",
+          "time": "2026-11-27T20:15:13.880+08:00"
+        },
+        {
+          "event": "turn",
+          "time": "2026-11-27T20:15:15.887+08:00"
+        },
+        {
+          "event": "release",
+          "time": "2026-11-27T20:15:18.561+08:00"
+        },
+        {
+          "event": "settle",
+          "time": "2026-11-27T20:15:21.738+08:00"
+        }
+      ],
+      "passed": true,
+      "failures": []
+    },
+    {
+      "report": "full",
+      "recording": "local-observation-20261127200933-ukaQ6V",
+      "groups": 3557,
+      "events": [
+        {
+          "event": "side_grip",
+          "time": "2026-11-27T20:15:08.869+08:00"
+        },
+        {
+          "event": "lift",
+          "time": "2026-11-27T20:15:13.880+08:00"
+        },
+        {
+          "event": "turn",
+          "time": "2026-11-27T20:15:15.887+08:00"
+        },
+        {
+          "event": "release",
+          "time": "2026-11-27T20:15:18.561+08:00"
+        },
+        {
+          "event": "settle",
+          "time": "2026-11-27T20:15:21.738+08:00"
+        },
+        {
+          "event": "discontinuity",
+          "time": "2026-11-27T20:16:48.332+08:00"
+        }
+      ],
+      "passed": true,
+      "failures": []
+    },
+    {
+      "report": "end-only",
+      "recording": "local-observation-20261127200448",
+      "groups": 8,
+      "events": [],
+      "passed": true,
+      "failures": []
+    },
+    {
+      "report": "no-run",
+      "recording": "local-observation-20261127202145-1OjjPI",
+      "groups": 1869,
+      "events": [
+        {
+          "event": "discontinuity",
+          "time": "2026-11-27T20:23:36.133+08:00"
+        },
+        {
+          "event": "discontinuity",
+          "time": "2026-11-27T20:23:46.089+08:00"
+        },
+        {
+          "event": "discontinuity",
+          "time": "2026-11-27T20:23:51.683+08:00"
+        },
+        {
+          "event": "discontinuity",
+          "time": "2026-11-27T20:23:56.119+08:00"
+        },
+        {
+          "event": "discontinuity",
+          "time": "2026-11-27T20:24:05.889+08:00"
+        }
+      ],
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "passed": true
+}

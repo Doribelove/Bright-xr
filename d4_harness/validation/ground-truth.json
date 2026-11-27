@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "case": "D4 Case 1",
+  "annotation": "人工核看本机保存的前视及双腕 JPEG；引用的每一帧均在对应 samples.jsonl 中。",
+  "time_basis": "received_at 为 Lenovo106 接收时间，北京时间 UTC+08:00；source_stamp 保留原始相机 ROS sec/nanosec。不同相机在所标时刻取最近有效帧。",
+  "path_basis": "clip_dir 相对 ground-truth.json 的上级目录 425_d4；file 相对 clip_dir。",
+  "assessment_values": {
+    "visible": "画面与前后时序支持该项观察",
+    "not_confirmed": "取证覆盖该阶段，但画面不支持该严格标准",
+    "not_observable": "录像未覆盖动作或看不到，不当作负样本"
+  },
+  "clips": [
+    {
+      "clip_dir": "local-observation-20261127200933-ukaQ6V",
+      "coverage": "complete_fold_sequence",
+      "visible_views": {
+        "head": "桌面、双臂和布的整体变化",
+        "left": "左夹口及局部布边",
+        "right": "右夹口以及挂环一侧布边"
+      },
+      "annotations": [
+        {
+          "criterion": "grasp_same_edge_corner_tips",
+          "assessment": "not_confirmed",
+          "evidence": [
+            "contact",
+            "lift"
+          ],
+          "finding": "前视及双腕图可辨夹点位于两侧边；远端两个角尖均伸出夹点。"
+        },
+        {
+          "criterion": "bilateral_cloth_lift",
+          "assessment": "visible",
+          "evidence": [
+            "contact",
+            "lift"
+          ],
+          "finding": "双爪同时持布，两夹点上移，中间布边悬垂。"
+        },
+        {
+          "criterion": "turn_toward_opposite_edge",
+          "assessment": "visible",
+          "evidence": [
+            "lift",
+            "turn",
+            "before_release"
+          ],
+          "finding": "持布朝桌面近边翻下，布在落桌前已上下重叠。"
+        },
+        {
+          "criterion": "reaches_opposite_edge",
+          "assessment": "not_confirmed",
+          "evidence": [
+            "before_release",
+            "settled"
+          ],
+          "finding": "上层边缘未到齐近侧底边，松手前已经错边，成品近边仍露出一带底层。"
+        },
+        {
+          "criterion": "release_after_turn",
+          "assessment": "visible",
+          "evidence": [
+            "before_release",
+            "after_release"
+          ],
+          "finding": "20:15:18.062 两爪仍在布边，至 20:15:21.069 双爪已与布分离并撤开；该范围是释放发生的时间窗。"
+        },
+        {
+          "criterion": "one_fold_placed",
+          "assessment": "visible",
+          "evidence": [
+            "before",
+            "lift",
+            "turn",
+            "after_release",
+            "settled"
+          ],
+          "finding": "连续过程可见从平铺到一次翻折、释放和单次叠放；右侧卷起，近边错开。"
+        }
+      ],
+      "frame_sets": {
+        "before": {
+          "head": {
+            "file": "head-1795781682454-1848.jpg",
+            "received_at": "2026-11-27T20:14:42.454+08:00",
+            "source_stamp": {
+              "sec": 1795781680,
+              "nanosec": 659587072
+            }
+          },
+          "left": {
+            "file": "left-1795781682434-1848.jpg",
+            "received_at": "2026-11-27T20:14:42.434+08:00",
+            "source_stamp": {
+              "sec": 1795781680,
+              "nanosec": 621449502
+            }
+          },
+          "right": {
+            "file": "right-1795781682466-1848.jpg",
+            "received_at": "2026-11-27T20:14:42.466+08:00",
+            "source_stamp": {
+              "sec": 1795781680,
+              "nanosec": 669709856
+            }
+          }
+        },
+        "contact": {
+          "head": {
+            "file": "head-1795781708030-2001.jpg",
+            "received_at": "2026-11-27T20:15:08.030+08:00",
+            "source_stamp": {
+              "sec": 1795781706,
+              "nanosec": 207589888
+            }
+          },
+          "left": {
+            "file": "left-1795781708006-2001.jpg",
+            "received_at": "2026-11-27T20:15:08.006+08:00",
+            "source_stamp": {
+              "sec": 1795781706,
+              "nanosec": 213495774
+            }
+          },
+          "right": {
+            "file": "right-1795781708040-2001.jpg",
+            "received_at": "2026-11-27T20:15:08.040+08:00",
+            "source_stamp": {
+              "sec": 1795781706,
+              "nanosec": 229695389
+            }
+          }
+        },
+        "lift": {
+          "head": {
+            "file": "head-1795781713045-2031.jpg",
+            "received_at": "2026-11-27T20:15:13.045+08:00",
+            "source_stamp": {
+              "sec": 1795781711,
+              "nanosec": 223596032
+            }
+          },
+          "left": {
+            "file": "left-1795781713021-2031.jpg",
+            "received_at": "2026-11-27T20:15:13.021+08:00",
+            "source_stamp": {
+              "sec": 1795781711,
+              "nanosec": 209465409
+            }
+          },
+          "right": {
+            "file": "right-1795781713054-2031.jpg",
+            "received_at": "2026-11-27T20:15:13.054+08:00",
+            "source_stamp": {
+              "sec": 1795781711,
+              "nanosec": 261725756
+            }
+          }
+        },
+        "turn": {
+          "head": {
+            "file": "head-1795781715051-2043.jpg",
+            "received_at": "2026-11-27T20:15:15.051+08:00",
+            "source_stamp": {
+              "sec": 1795781713,
+              "nanosec": 239610880
+            }
+          },
+          "left": {
+            "file": "left-1795781715027-2043.jpg",
+            "received_at": "2026-11-27T20:15:15.027+08:00",
+            "source_stamp": {
+              "sec": 1795781713,
+              "nanosec": 209490052
+            }
+          },
+          "right": {
+            "file": "right-1795781715059-2043.jpg",
+            "received_at": "2026-11-27T20:15:15.059+08:00",
+            "source_stamp": {
+              "sec": 1795781713,
+              "nanosec": 261739945
+            }
+          }
+        },
+        "before_release": {
+          "head": {
+            "file": "head-1795781718062-2061.jpg",
+            "received_at": "2026-11-27T20:15:18.062+08:00",
+            "source_stamp": {
+              "sec": 1795781716,
+              "nanosec": 235582976
+            }
+          },
+          "left": {
+            "file": "left-1795781718034-2061.jpg",
+            "received_at": "2026-11-27T20:15:18.034+08:00",
+            "source_stamp": {
+              "sec": 1795781716,
+              "nanosec": 241517082
+            }
+          },
+          "right": {
+            "file": "right-1795781718067-2061.jpg",
+            "received_at": "2026-11-27T20:15:18.067+08:00",
+            "source_stamp": {
+              "sec": 1795781716,
+              "nanosec": 257716064
+            }
+          }
+        },
+        "after_release": {
+          "head": {
+            "file": "head-1795781721069-2079.jpg",
+            "received_at": "2026-11-27T20:15:21.069+08:00",
+            "source_stamp": {
+              "sec": 1795781719,
+              "nanosec": 267581952
+            }
+          },
+          "left": {
+            "file": "left-1795781721046-2079.jpg",
+            "received_at": "2026-11-27T20:15:21.046+08:00",
+            "source_stamp": {
+              "sec": 1795781719,
+              "nanosec": 241525185
+            }
+          },
+          "right": {
+            "file": "right-1795781721077-2079.jpg",
+            "received_at": "2026-11-27T20:15:21.077+08:00",
+            "source_stamp": {
+              "sec": 1795781719,
+              "nanosec": 257723418
+            }
+          }
+        },
+        "settled": {
+          "head": {
+            "file": "head-1795781723073-2091.jpg",
+            "received_at": "2026-11-27T20:15:23.073+08:00",
+            "source_stamp": {
+              "sec": 1795781721,
+              "nanosec": 251617024
+            }
+          },
+          "left": {
+            "file": "left-1795781723051-2091.jpg",
+            "received_at": "2026-11-27T20:15:23.051+08:00",
+            "source_stamp": {
+              "sec": 1795781721,
+              "nanosec": 241500217
+            }
+          },
+          "right": {
+            "file": "right-1795781723083-2091.jpg",
+            "received_at": "2026-11-27T20:15:23.083+08:00",
+            "source_stamp": {
+              "sec": 1795781721,
+              "nanosec": 289707870
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip_dir": "local-observation-20261127200448",
+      "coverage": "terminal_state_only",
+      "visible_views": {
+        "head": "静止布的错边和双臂分离",
+        "left": "空夹口、局部桌面",
+        "right": "空夹口、局部桌面"
+      },
+      "annotations": [
+        {
+          "criterion": "grasp_same_edge_corner_tips",
+          "assessment": "not_observable",
+          "evidence": [
+            "start",
+            "end"
+          ],
+          "finding": "本片只拍到动作后的静止布与空爪。"
+        },
+        {
+          "criterion": "bilateral_cloth_lift",
+          "assessment": "not_observable",
+          "evidence": [
+            "start",
+            "end"
+          ],
+          "finding": "本片只拍到动作后的静止布与空爪。"
+        },
+        {
+          "criterion": "turn_toward_opposite_edge",
+          "assessment": "not_observable",
+          "evidence": [
+            "start",
+            "end"
+          ],
+          "finding": "本片只拍到动作后的静止布与空爪。"
+        },
+        {
+          "criterion": "reaches_opposite_edge",
+          "assessment": "not_observable",
+          "evidence": [
+            "start",
+            "end"
+          ],
+          "finding": "本片只拍到动作后的静止布与空爪。"
+        },
+        {
+          "criterion": "release_after_turn",
+          "assessment": "not_observable",
+          "evidence": [
+            "start",
+            "end"
+          ],
+          "finding": "本片只拍到动作后的静止布与空爪。"
+        },
+        {
+          "criterion": "one_fold_placed",
+          "assessment": "not_observable",
+          "evidence": [
+            "start",
+            "end"
+          ],
+          "finding": "本片只拍到动作后的静止布与空爪。"
+        },
+        {
+          "criterion": "overlapped_cloth_at_rest",
+          "assessment": "visible",
+          "evidence": [
+            "start",
+            "middle",
+            "end"
+          ],
+          "finding": "前视呈现多层边缘重叠、外轮廓错边。仅凭此片不能推断折数和释放过程。"
+        }
+      ],
+      "frame_sets": {
+        "start": {
+          "head": {
+            "file": "head-1795781088804.jpg",
+            "received_at": "2026-11-27T20:04:48.804+08:00",
+            "source_stamp": {
+              "sec": 1795781087,
+              "nanosec": 11352064
+            }
+          },
+          "left": {
+            "file": "left-1795781088784.jpg",
+            "received_at": "2026-11-27T20:04:48.784+08:00",
+            "source_stamp": {
+              "sec": 1795781086,
+              "nanosec": 997267501
+            }
+          },
+          "right": {
+            "file": "right-1795781088805.jpg",
+            "received_at": "2026-11-27T20:04:48.805+08:00",
+            "source_stamp": {
+              "sec": 1795781087,
+              "nanosec": 13447864
+            }
+          }
+        },
+        "middle": {
+          "head": {
+            "file": "head-1795781090120.jpg",
+            "received_at": "2026-11-27T20:04:50.120+08:00",
+            "source_stamp": {
+              "sec": 1795781088,
+              "nanosec": 323344896
+            }
+          },
+          "left": {
+            "file": "left-1795781090104.jpg",
+            "received_at": "2026-11-27T20:04:50.104+08:00",
+            "source_stamp": {
+              "sec": 1795781088,
+              "nanosec": 297201427
+            }
+          },
+          "right": {
+            "file": "right-1795781090123.jpg",
+            "received_at": "2026-11-27T20:04:50.123+08:00",
+            "source_stamp": {
+              "sec": 1795781088,
+              "nanosec": 313427146
+            }
+          }
+        },
+        "end": {
+          "head": {
+            "file": "head-1795781091108.jpg",
+            "received_at": "2026-11-27T20:04:51.108+08:00",
+            "source_stamp": {
+              "sec": 1795781089,
+              "nanosec": 299321088
+            }
+          },
+          "left": {
+            "file": "left-1795781091094.jpg",
+            "received_at": "2026-11-27T20:04:51.094+08:00",
+            "source_stamp": {
+              "sec": 1795781089,
+              "nanosec": 297188958
+            }
+          },
+          "right": {
+            "file": "right-1795781091114.jpg",
+            "received_at": "2026-11-27T20:04:51.114+08:00",
+            "source_stamp": {
+              "sec": 1795781089,
+              "nanosec": 313438243
+            }
+          }
+        }
+      }
+    }
+  ]
+}

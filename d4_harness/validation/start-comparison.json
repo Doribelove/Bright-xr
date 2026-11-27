@@ -1,0 +1,117 @@
+{
+  "reference": {
+    "start": "2026-11-27T22:50:40.056+08:00",
+    "end": "2026-11-27T22:50:41.058+08:00",
+    "frames": 7,
+    "image_height_per_width": 0.5625,
+    "coordinates_xy": {
+      "near_left": [
+        0.42208,
+        0.76691
+      ],
+      "near_right": [
+        0.76932,
+        0.83732
+      ],
+      "far_left": [
+        0.45956,
+        0.34448
+      ],
+      "far_right": [
+        0.69936,
+        0.37243
+      ],
+      "loop": [
+        0.71797,
+        0.39444
+      ]
+    },
+    "widths": {
+      "near": 0.34948,
+      "far": 0.24031
+    },
+    "edge_degrees": {
+      "near": 6.507,
+      "far": 3.75
+    },
+    "table_edge_mid_y_and_degrees": [
+      0.21111,
+      0.0
+    ],
+    "jitter_in_near_edge_widths": 0.0111,
+    "evidence": [
+      "head-1795791040056-821.jpg",
+      "head-1795791040555-824.jpg",
+      "head-1795791041058-827.jpg"
+    ]
+  },
+  "candidate": {
+    "start": "2026-11-27T22:55:37.269+08:00",
+    "end": "2026-11-27T22:55:38.272+08:00",
+    "frames": 7,
+    "image_height_per_width": 0.5625,
+    "coordinates_xy": {
+      "near_left": [
+        0.29344,
+        0.74043
+      ],
+      "near_right": [
+        0.62368,
+        0.77896
+      ],
+      "far_left": [
+        0.38004,
+        0.35082
+      ],
+      "far_right": [
+        0.61976,
+        0.34045
+      ],
+      "loop": [
+        0.38906,
+        0.32222
+      ]
+    },
+    "widths": {
+      "near": 0.33095,
+      "far": 0.23979
+    },
+    "edge_degrees": {
+      "near": 3.755,
+      "far": -1.394
+    },
+    "table_edge_mid_y_and_degrees": [
+      0.21111,
+      0.0
+    ],
+    "jitter_in_near_edge_widths": 0.0257,
+    "evidence": [
+      "head-1795791337269-2599.jpg",
+      "head-1795791337771-2602.jpg",
+      "head-1795791338272-2605.jpg"
+    ]
+  },
+  "limits": {
+    "corner_widths": 0.12,
+    "loop_widths": 0.12,
+    "width_change_fraction": 0.1,
+    "edge_angle_deg": 6.0
+  },
+  "status": "different_projection",
+  "scope": "比较头图中的投影。坐标 x/y 分别除以图宽/高，挂环取色块包围框中心。角点和挂环位移除以参考平铺近边宽度，方向单位为度。投影差也可能来自相机视角。",
+  "differences": {
+    "corner_widths": 0.4272,
+    "loop_widths": 0.9483,
+    "width_change_fraction": 0.053,
+    "edge_angle_deg": 5.144
+  },
+  "exceeds": [
+    "corner_widths",
+    "loop_widths"
+  ],
+  "reason": "使用图像工程容差。",
+  "table_edge_delta": {
+    "image_height": 0.0,
+    "angle_deg": 0.0
+  }
+}
