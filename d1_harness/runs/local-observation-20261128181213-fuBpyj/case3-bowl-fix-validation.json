@@ -1,0 +1,43 @@
+{
+  "package_sha256": "41fc8993f4054bac517c26ea0897fd4b2f20b3e943a6666009a7f0a5c34bcc3a",
+  "triplets": 146,
+  "readability": {
+    "baseline": {
+      "longest_gap_s": 11.612,
+      "tail_counts": {
+        "None": 41
+      }
+    },
+    "fixed": {
+      "longest_gap_s": 2.828,
+      "tail_counts": {
+        "(2, 0)": 40,
+        "None": 1
+      }
+    }
+  },
+  "actual_recording": {
+    "end": "操作者结束",
+    "finish_source": "18:12:42.138",
+    "first_target": null,
+    "processed_frames": 73,
+    "events": [
+      "工单已载入",
+      "现场启动本段",
+      "操作者结束"
+    ]
+  },
+  "offline_added_blue": {
+    "end": "目标库存触发停机，比赛分项留待复核",
+    "finish_source": "18:12:43.522",
+    "first_target": "18:12:42.228",
+    "processed_frames": 77,
+    "events": [
+      "工单已载入",
+      "现场启动本段",
+      "碗内目标库存持续 1 秒，请复核夹爪已脱离",
+      "目标库存触发停机，比赛分项留待复核"
+    ]
+  },
+  "method": "用打包版 supervise 重放相机源时间，在离线验证中保持运行态并隔离动作输出。原录像结束时由测试发 stop。阳性对照只在追加的头部画面合入一块来自同录像的蓝块。"
+}

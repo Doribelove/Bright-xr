@@ -1,0 +1,39 @@
+{
+  "items": {
+    "三块放对（各 2.5）": 5.0,
+    "没有多放": 2.5
+  },
+  "total": 7.5,
+  "case": 3,
+  "field_observation": "黄碗两块红，薄荷绿碗为空，两碗未见多放。",
+  "source_keyframes": [
+    "18:12:16.008",
+    "18:12:34.016",
+    "18:12:42.024"
+  ],
+  "inference_transitions": [
+    {
+      "rx": "2026-11-28T10:12:13.683Z",
+      "state": 3
+    },
+    {
+      "rx": "2026-11-28T10:12:39.207Z",
+      "state": 4
+    },
+    {
+      "rx": "2026-11-28T10:12:40.408Z",
+      "state": 0
+    }
+  ],
+  "head_last_inventory_readable": "18:12:30.412",
+  "kind": "A 榜自测复核",
+  "evidence": "case3-evidence.jpg",
+  "run": "20261128-181142-c3-bk8l0lpg",
+  "robot_stop": "18:12:38 三路断流或长时间看不清碗，停止本段",
+  "idle_confirmed": "18:12:40",
+  "yellow_mask_coverage_after_181234": [
+    0.8003,
+    0.8093
+  ],
+  "required_coverage": 0.82
+}
