@@ -1,0 +1,34 @@
+{
+  "case": 3,
+  "run": "20261128-182713-c3-wktwdf2i",
+  "outcome": "启动失败，未进入推理",
+  "client_exit": 1,
+  "elapsed_s": 2.4,
+  "seen_running": false,
+  "client_markers": [
+    "硬件使能阶段",
+    "请求控制模式 1",
+    "官方 Client 报告会话失败"
+  ],
+  "camera_counts": {
+    "head": 256,
+    "left": 256,
+    "right": 256
+  },
+  "observed_ros": {
+    "0": 172
+  },
+  "capture_first_utc": "2026-11-28T10:27:24.401Z",
+  "capture_last_utc": "2026-11-28T10:28:15.778Z",
+  "observed_inventory": {
+    "yellow_red": 0,
+    "mint_blue": 0,
+    "extra": 0
+  },
+  "paper_items": {
+    "三块放对": 0,
+    "没有多放_独立项": 2.5
+  },
+  "formal_total": null,
+  "evidence": "case3-live-triplet.jpg"
+}
