@@ -1,0 +1,18 @@
+{
+  "package_sha256": "2bc36a4a673fb65f3942ffc6b6a2d829d0c865890a2d2248dbf4a409786833bb",
+  "recorded_triplets": 215,
+  "case3_supervisor_replay": {
+    "end": "操作者结束",
+    "finish_source": "18:21:58.111",
+    "first_target": null,
+    "processed_frames": 108,
+    "events": [
+      "工单已载入",
+      "现场启动本段",
+      "碗内库存暂不可确认，继续分装并观察",
+      "操作者结束"
+    ]
+  },
+  "method": "隔离动作输出，按源时间重放启动前至停机后最后一组三路画面；保持运行态以检查视觉判定，录像末尾测试输入 stop。",
+  "regression_tests": 20
+}
