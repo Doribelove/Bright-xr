@@ -11,6 +11,8 @@ const { values } = parseArgs({
     options: {
         "wait-for-run": { type: "boolean", default: false },
         "robot-feedback": { type: "boolean", default: false },
+        "idle-tail-seconds": { type: "string" },
+        "time-from-first-run": { type: "boolean", default: false },
         seconds: { type: "string" },
         fps: { type: "string" },
         address: { type: "string", default: "10.230.20.24" },
@@ -29,6 +31,10 @@ if (values.render) {
     process.exit(0);
 }
 const waitForRun = values["wait-for-run"];
+const idleTailMs = values["idle-tail-seconds"] === undefined ? 2300 : Number(values["idle-tail-seconds"]) * 1000;
+if (!Number.isFinite(idleTailMs) || idleTailMs < 2300 || idleTailMs > 120000) {
+    throw new Error("Invalid post-stop observation duration");
+}
 if (!["10.230.20.24", "10.230.24.121"].includes(values.address)) throw new Error("Unknown 425 address");
 const seconds = Number(values.seconds ?? (waitForRun ? 480 : 18));
 if (!Number.isInteger(seconds) || seconds < 1 || seconds > 600) {
@@ -74,6 +80,7 @@ const started = Date.now();
 const sockets = new Set();
 const reconnectTimers = new Set();
 let sawRun = false;
+let firstRunAt = null;
 let idleSince = 0;
 let finished = false;
 let ready = false;
@@ -165,7 +172,10 @@ function observe(item, msg, now, camera) {
         sample.state = state;
         states[item.name] = state;
         statusTimes[item.name] = now;
-        if (states.inference === 3) sawRun = true;
+        if (states.inference === 3) {
+            sawRun = true;
+            firstRunAt ??= now;
+        }
         const fresh = now - Math.min(statusTimes.inference, statusTimes.recording) <= 2200;
         const idle = [0, 5].includes(states.inference) && states.recording === 1;
         if (fresh && idle && (!waitForRun || sawRun)) {
@@ -262,7 +272,8 @@ function subscribe(items, name) {
 console.log(dir);
 const ticker = setInterval(() => {
     const now = Date.now();
-    if (now - started >= seconds * 1000) return finish("time limit");
+    const timingOrigin = values["time-from-first-run"] && firstRunAt !== null ? firstRunAt : started;
+    if (now - timingOrigin >= seconds * 1000) return finish("time limit");
     const fresh = now - Math.min(statusTimes.inference, statusTimes.recording) <= 2200;
     for (const [name, camera] of cameras) {
         const silentMs = now - camera.lastRx;
@@ -280,7 +291,7 @@ const ticker = setInterval(() => {
         ready = fresh && camerasFresh;
         console.log(JSON.stringify({ localCapture: ready ? "ready" : "stale", atUtc: new Date(now).toISOString(), counts, states }));
     }
-    if (idleSince && fresh && now - idleSince >= 2300 && counts.head && counts.left && counts.right) {
+    if (idleSince && fresh && now - idleSince >= idleTailMs && counts.head && counts.left && counts.right) {
         finish("idle with post-roll");
     }
 }, 150);

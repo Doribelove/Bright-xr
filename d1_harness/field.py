@@ -20,6 +20,11 @@ import time
 
 from rsi_vision import inspect_front
 from case3_counts import Case3Scene, StableStockDisplay
+from dual_bridge import DualClient
+from dual_review import merged_inventory
+from delivery_recovery import DeliveryRecovery
+from return_surface import ReturnSurface
+from transfer_witness import TransferWitness
 from work_order import CASES, CASE3_ACTIVE_FRAME_INTERVAL, Case2Start, Case3Gate, Stable, inventory, steps, protected_match, table_coordinates
 
 CLIENT = Path("/opt/xr/bot/x2robot_client/share/x2robot_client/scripts/start_ex001.sh")
@@ -208,7 +213,9 @@ class Journal:
         self.frames.close()
 
 
-def run(case, check=False):
+def run(case, check=False, *, recover=False):
+    if recover and case not in (4,6):
+        raise ValueError("错放与超量纠正仅用于 Case 4、6")
     prerequisite()
     if not check and not sys.stdin.isatty():
         raise RuntimeError("请在现场交互终端启动")
@@ -227,20 +234,59 @@ def run(case, check=False):
                 raise RuntimeError("WALL-X 密钥格式不符")
             journal = Journal(case)
             try:
-                supervise(case,key,feed,journal)
+                supervise(case,key,feed,journal,recover=recover)
             finally:
                 journal.close()
         finally:
             feed.close()
 
 
-def supervise(case,key,feed,journal):
-    plan = steps(case)
+def review_frame(client, group, local_scene, view, log):
+    positions = {name:bowl.center for name,bowl in (("yellow",view.yellow),("mint",view.mint)) if bowl is not None}
+    stamps = tuple(stamp for stamp,_ in group)
+    client.offer(group,local_scene.report(),centers=positions)
+    scene = local_scene
+    for report in client.drain():
+        kind = report["event"]
+        if kind=="confirmed":
+            revised = merged_inventory(scene,report,client.case,client.session,time.time(),stamps,positions,
+                                       images=tuple(image for _,image in group))
+            if revised is not scene:
+                log("百炼用新画面确认错放，已修正库存下限",review=report,local=local_scene.report(),corrected=revised.report())
+                scene = revised
+            else:
+                log("复核对应画面已过期或本地证据已变化，保留本地读数",review=report)
+        else:
+            messages = {"pending":"百炼发现疑似错放，等待更新的三路画面",
+                        "local_conflict":"百炼与本地确数冲突，保留本地读数",
+                        "error":"百炼本次未返回合格结果",
+                        "expired":"百炼答复已过期",
+                        "dismissed":"新画面未能证实这次错放",
+                        "reviewed":"百炼首组复核结束，未确认稳定错放",
+                        "requested":"已请求百炼复核",
+                        "corroborated":"百炼和本地均已看到错放",
+                        "bridge_frame_rejected":"106 忽略本组三路帧，等待新画面",
+                        "bridge_unavailable":"106 复核连接暂不可用，XR Harness 继续判断",
+                        "bridge_connected":"106 复核连接已就绪"}
+            detail = " / ".join(str(report[k]) for k in ("stage","phase","reason") if report.get(k))
+            message = messages.get(kind,"百炼复核记录")
+            log(message+(f"（{detail}）" if detail else ""),review=report)
+    return scene
+
+
+def supervise(case,key,feed,journal, *, recover=False):
+    plan = steps(case,recover=recover)
+    recovery = DeliveryRecovery(case) if recover else None
+    surface = ReturnSurface() if recover else None
+    transfers = TransferWitness() if recover else None
+    quota_windows = {}
+    quota_notified = set()
     index = 0
     child = None
     mode = "ready"
     deadline = None
     last_frame = 0
+    last_head = None
     stable = Stable()
     acquisition = time.monotonic()
     last_good = acquisition
@@ -256,12 +302,20 @@ def supervise(case,key,feed,journal):
     note = "等待新画面"
     case2_start = Case2Start() if case == 2 else None
     case3_gate = Case3Gate() if case == 3 else None
+    delivery_inventory = Case3Gate() if case in (4,6) else None
+    review_url = os.getenv("BRIGHT_D1_REVIEW_URL") if case in (4,6) else None
+    review_client = DualClient(case,review_url) if review_url else None
     scene = None
     stock_display = StableStockDisplay()
     journal.event("工单已载入",case=case,official=CASES[str(case)]["instruction"],stage=plan[0].name)
     print("start＝确认摆场、已松爪停稳、现场净空后启动本段；stop 或 Ctrl+C＝结束；status＝查看。",flush=True)
     if case == 3:
         print("Case 3 输入一次 start，整轮使用同一会话。目标：黄碗两红、薄荷绿碗一蓝。",flush=True)
+    elif case in (4,6):
+        print(f"Case {case} 输入一次 start，分装后由同一会话端碗。整只薄荷绿碗入框、已松爪时输入 placed。",flush=True)
+        journal.event("本地库存主判断，106 百炼异步复核已配置" if review_client else "本轮使用本地视觉识别")
+        if recover:
+            journal.event("本轮启动指令包含逐块纠错和限量规则；运行中按新画面核对结果")
     elif any(s.deliver for s in plan):
         print("交付到框且松爪时输入 placed。",flush=True)
     try:
@@ -279,14 +333,21 @@ def supervise(case,key,feed,journal):
             if group and min(x[0] for x in group) >= last_frame + interval:
                 last_frame = max(x[0] for x in group)
                 last_good = now
-                view = inspect_front(group[0][1],include_mint=True,case2=case==2,occupied_bowls=case==3)
+                if recover:
+                    last_head = group[0][1]
+                view = inspect_front(group[0][1],include_mint=True,case2=case==2,occupied_bowls=case in (3,4,6))
                 stamp = min(f[0] for f in group)
-                scene = Case3Scene.from_views(view,(group[1][1],group[2][1]),read_grippers=case==3)
+                options = {"correction_head":group[0][1]} if recover else {}
+                scene = Case3Scene.from_views(view,(group[1][1],group[2][1]),read_grippers=case==3 or recover,
+                                              case4_head=group[0][1] if case==4 else None,**options)
+                local_scene = scene
+                if review_client is not None and mode=="running" and feed.state()==3:
+                    scene = review_frame(review_client,group,local_scene,view,journal.event)
                 stock_display.update(stamp,scene)
                 changes = stock_display.confirmed_changes()
                 if changes:
                     journal.event("库存读数更新　"+" / ".join(changes),source_s=stamp)
-                if case == 3:
+                if case in (3,4,6):
                     counts,note = scene.stock()
                 else:
                     counts,note = inventory(view,case==1)
@@ -299,8 +360,48 @@ def supervise(case,key,feed,journal):
                 problem = note if note in ("碗中出现错误颜色","库存超量") else None
                 if counts is not None and any(a>b for a,b in zip(counts,step.target)):
                     problem = "库存超量"
-                if case!=3 and mode in ("running","confirmed_idle") and problem:
-                    journal.event("检测到错色或超量，终止本轮"); return
+                if mode in ("running","confirmed_idle"):
+                    if delivery_inventory is not None:
+                        decision = delivery_inventory.update(stamp,view,local_scene,motion=False)
+                        if recover and mode=="running" and feed.state()==3:
+                            for bowl,color,limit in (("yellow","red",2),("mint","blue",1)):
+                                reading = scene.bowls[bowl]
+                                for threshold in (limit,limit+1):
+                                    key = (bowl,threshold)
+                                    if key not in quota_windows:
+                                        quota_windows[key] = Stable(.6)
+                                    if quota_windows[key].update(stamp,(),reading.lower.get(color,0)>=threshold) and key not in quota_notified:
+                                        quota_notified.add(key)
+                                        description = "黄碗红块" if bowl=="yellow" else "薄荷绿碗蓝块"
+                                        journal.event(f"{description}已达配额，停止补此色" if threshold==limit else
+                                                      f"{description}已确认超量，需从碗中取回",
+                                                      bowl=bowl,color=color,minimum=threshold,source_s=stamp)
+                            supplement = scene.sources.get("bailian_recheck",{})
+                            faults = [(b,c) for b,row in supplement.items() for c in row.lower
+                                      if c not in local_scene.bowls[b].lower]
+                            b,c = faults[0] if faults else (None,None)
+                            free,released = surface.observe(view,group[0][1],scene.grasps,recovery.plan)
+                            moved = transfers.update(stamp,recovery.plan,scene.grasps,scene.placements,
+                                                     (group[1][1],group[2][1]),table_released=released)
+                            update = recovery.update(stamp,scene.report(),fault="reviewed_wrong_color" if faults else decision,
+                                                     bowl=b,color=c,table_available=bool(free),table_released=released,
+                                                     transfer_witness=moved)
+                            if update:
+                                kind = update["event"]
+                                if kind=="plan":
+                                    surface.reserved = free
+                                label = {"plan":"本轮待核对的纠错动作","verified":"录像库存已验证单块纠正",
+                                         "waiting":"错放或超量已记录，等待完整新画面",
+                                         "additional_fault":"上一块纠错待验，另有错放或超量",
+                                         "cleared":"新画面已确认错放消失"}[kind]
+                                journal.event(label+("："+update["instruction"] if kind=="plan" else ""),
+                                              recovery=update,source_s=stamp)
+                        elif not recover and decision in ("wrong_color","overflow"):
+                            journal.event("碗内错色或超量持续得到确认，结束本轮",reason=decision,bowls=scene.report()); return
+                        if not recover and scene is not local_scene:
+                            journal.event("两组独立画面确认错色，按本轮错色规则结束",reason="reviewed_wrong_color",bowls=scene.report()); return
+                    elif case!=3 and problem:
+                        journal.event("检测到错色或超量，终止本轮"); return
                 centres = tuple(b.center for b in (view.yellow,view.mint) if b is not None)
                 if mode=="running" and case==2 and counts==step.target and not protected_match(protected, view):
                     journal.event("黄碗已有红块，其余积木的位置或身份未核实，停机复核"); return
@@ -336,10 +437,10 @@ def supervise(case,key,feed,journal):
                 if now-last_good>2:
                     journal.event("超过 2 秒未取得新鲜同步三视图，停止本段"); return
                 if now-last_readable>8:
-                    if case!=3:
+                    if case not in (3,4,6):
                         journal.event("超过 8 秒无法确认碗内库存，停止本段",reason=note); return
                     if not reported_occlusion:
-                        journal.event("碗内库存暂不可确认，继续分装并观察",reason=note)
+                        journal.event("碗内库存暂不可确认，继续执行当前工单并观察" if case in (4,6) else "碗内库存暂不可确认，继续分装并观察",reason=note)
                         reported_occlusion = True
             if mode=="confirmed_idle":
                 if not feed.idle() or now-finish_time>8:
@@ -372,6 +473,8 @@ def supervise(case,key,feed,journal):
                     journal.event("未辨清台面的橙色干扰块，未启动"); continue
                 if deadline is None:
                     deadline = now+CASES[str(case)]["timeout"]
+                if surface is not None:
+                    surface.learn(view,last_head)
                 journal.event("现场启动本段",stage=step.name,instruction=step.instruction)
                 child = subprocess.Popen(command(step,key),stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
                                          stderr=subprocess.STDOUT,start_new_session=True)
@@ -427,6 +530,9 @@ def supervise(case,key,feed,journal):
                 counts = None
                 last_frame = time.time()
                 if placed:
+                    if recovery and recovery.active:
+                        journal.event("已按现场指示结束，纠错尚未核实，交付留待录像复核")
+                        return
                     mode,finish_time = "confirmed_idle",time.monotonic()
                 elif index+1 == len(plan):
                     journal.event("目标库存触发停机，比赛分项留待复核"); return
@@ -438,6 +544,8 @@ def supervise(case,key,feed,journal):
                     else:
                         journal.event(f"进入下一段：{plan[index].name}。确认积木放稳、夹爪脱离并核对新画面，再输入 start {index+1}")
     finally:
+        if review_client is not None:
+            review_client.close()
         if child is not None:
             try:
                 halt(child,feed,journal.event)

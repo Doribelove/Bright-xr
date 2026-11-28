@@ -14,7 +14,8 @@ def build():
     buf = io.BytesIO()
     with ZipFile(buf,"w") as archive:
         for name in ("__main__.py","field.py","work_order.py","rsi_vision.py","case3_counts.py",
-                     "case3_wrist.py","case3_wrist_bowls.py","case3_placement.py","official_d1.json"):
+                     "case3_wrist.py","case3_wrist_bowls.py","case3_placement.py","official_d1.json",
+                     "dual_bridge.py","dual_review.py","delivery_recovery.py","return_surface.py","transfer_witness.py"):
             archive.writestr(ZipInfo(name), (root/name).read_bytes(), compress_type=ZIP_DEFLATED)
     data = buf.getvalue()
     digest = sha256(data).hexdigest()

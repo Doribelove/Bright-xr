@@ -40,13 +40,26 @@ class Case3Scene:
             self.bowls[name] = Reading(dict(lower), exact)
 
     @classmethod
-    def from_views(cls, view, wrist_images=(), *, read_grippers=True):
+    def from_views(cls, view, wrist_images=(), *, read_grippers=True, case4_head=None,
+                   correction_head=None):
         head = {}
         for (name, _, _), bowl in zip(BOWLS, (view.yellow, view.mint)):
             if bowl is not None and bowl.readable and bowl.coverage >= .82:
                 known = [c for c in bowl.cubes if c not in ("cluster", "uncertain")]
                 head[name] = Reading(dict(Counter(known)), len(known) == len(bowl.cubes))
+        if case4_head is not None:
+            from case3_wrist_bowls import case4_mint_red_visible
+            mint = head.get("mint")
+            if (mint is None or not mint.lower.get("red")) and case4_mint_red_visible(case4_head):
+                minimum = dict(mint.lower) if mint is not None else {}
+                minimum["red"] = 1
+                head["mint"] = Reading(minimum, False)
         sources = {"head": head}
+        if correction_head is not None:
+            from case3_wrist_bowls import mint_interior_minimum
+            visible = mint_interior_minimum(correction_head)
+            if visible:
+                sources["head_mint_interior"] = {"mint": Reading(visible, False)}
         grasps = {}
         placements = {}
         if wrist_images:

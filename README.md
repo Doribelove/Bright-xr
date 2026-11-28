@@ -1,6 +1,13 @@
 # Bright-xr
 
-[D1 六个 Case 的工单、425 安装脚本与启动命令](d1_harness/README.md) · [7 轮三路实机记录](d1_harness/runs) · [Case 3 松爪前错碗判定的录像验证](d1_harness/runs/local-observation-20261128190914-VcaEFL/case3-prerelease-replay.json)
+## D1 分装与载碗交付
+
+XR Harness 同步读取 425 的头部和双腕相机，跟踪每只碗中各色积木的数量。Case 3 在两红进入黄碗、一蓝进入薄荷绿碗后复核库存。Case 4、6 将分装、从错碗取回积木和端碗交付写入同一条 WALL-X 指令，百炼用两组新画面复核疑似错放。[六个 Case 的工单、安装与启动](d1_harness/README.md)
+
+- **Case 3 分装**。19:43 场次收尾为黄碗两红、薄荷绿碗一蓝，逐项自测得 10/10。[评分与三路帧证据](d1_harness/runs/local-observation-20261128194151-tjRdT2/case3-score.json)
+- **Case 4 超量识别**。回放中，第二块蓝积木松爪后 1.01 秒确认薄荷绿碗至少有两蓝，比旧版早 21.54 秒。667 组三路运行画面可以在本地复算。[回放报告](d1_harness/runs/20261128-203912-c4-8f5tjmb5/mint-replay.json) · [复现脚本](d1_harness/replay_case4_recovery.py)
+
+## D4 方巾对折
 
 425 号机的 D4 Case 1 方巾对折 harness。它读取 EX001 的主视角和左右腕相机，按时间戳配对三路画面，记录夹角、翻边、放下和重抓的时刻。WALL-X Client 接收的官方任务指令为 **「把方巾对折一次。」**
 

@@ -212,14 +212,14 @@ class Orders(unittest.TestCase):
         self.assertIn("超过 2 秒未取得新鲜同步三视图，停止本段",self.exercise("no_frames"))
         self.assertTrue(any("推理状态回报超过 2 秒" in s for s in self.exercise("stale_status")))
 
-    def case3_trial(self, reading, commands, *, fresh_until=40, idle_after_stop=True, left_image=None):
+    def field_trial(self, reading, commands, *, case=3, fresh_until=40, idle_after_stop=True, left_image=None,recover=False):
         # All times are seconds from the first image. Record every launch and halt.
         clock = SimpleNamespace(elapsed=0.0, running=False)
         starts, stops, events = [], [], []
         def pump():
             clock.elapsed += .25
             if clock.elapsed > 40:
-                self.fail(f"Case 3 did not finish: {events[-4:]}")
+                self.fail(f"Case {case} did not finish: {events[-4:]}")
         def now():
             return 1000 + clock.elapsed
         def launch(argv, **kwargs):
@@ -257,8 +257,75 @@ class Orders(unittest.TestCase):
              patch.object(field, "inspect_front", side_effect=lambda *a, **k: reading(clock.elapsed, stops)), \
              patch.object(field, "triplet", side_effect=group), \
              patch.object(field.subprocess, "Popen", side_effect=launch), patch.object(field, "halt", side_effect=halt):
-            field.supervise(3, "test-only", feed, journal)
+            field.supervise(case, "test-only", feed, journal,recover=recover)
         return starts, stops, events
+
+    def test_case4_keeps_one_session_until_bowl_is_placed_then_checks_fresh_frames(self):
+        def reading(t, stops):
+            if t < 1:
+                return scene()
+            if t < 3:
+                return scene(2)
+            if stops and t < 8:
+                return Inventory(scene(2).yellow, None, 0)
+            return scene(2,1)
+        starts, stops, events = self.field_trial(reading, {.5:"start", 7:"placed"}, case=4)
+        self.assertEqual(starts, [(.5, CASES["4"]["instruction"])])
+        self.assertEqual(stops, [7])
+        self.assertFalse(any("start 2" in message for _,message in events))
+        self.assertTrue(any(t >= 9 and "连续稳定至少 1 秒" in message for t,message in events))
+
+    def test_case4_corrects_a_misplaced_red_and_checks_for_excess_blue_without_relaunch(self):
+        def reading(t,stops):
+            if t<1:
+                return scene()
+            if t<5:
+                return Inventory(scene(1).yellow,Bowl((.78,.30),.05,.96,("red",),False),0)
+            return scene(2,1 if t<9 or t>=13 else 2)
+        starts,stops,events = self.field_trial(reading,{.5:"start",16:"stop"},case=4,recover=True)
+        self.assertEqual(len(starts),1)
+        self.assertTrue(starts[0][1].startswith(CASES["4"]["instruction"]))
+        self.assertIn("停止补蓝",starts[0][1])
+        self.assertEqual(stops,[16])
+        self.assertTrue(any("从薄荷绿碗取出一块红色" in m for _,m in events))
+        self.assertTrue(any("已验证单块纠正" in m for _,m in events))
+        self.assertTrue(any("薄荷绿碗蓝块已确认超量" in m for _,m in events))
+
+    def test_dual_confirmed_wrong_color_is_recorded_and_stops_only_this_session(self):
+        from dual_review import _witness
+        for case,color,hue in ((4,"red",1),(6,"orange",15)):
+            with self.subTest(case=case):
+                def wrist(t):
+                    hsv = np.full((144,192,3),(0,0,145+int(t*8)%40),dtype=np.uint8)
+                    cv2.rectangle(hsv,(80,55),(100,76),(hue,220,205),-1)
+                    ok,jpeg = cv2.imencode(".jpg",cv2.cvtColor(hsv,cv2.COLOR_HSV2BGR))
+                    self.assertTrue(ok)
+                    return jpeg.tobytes()
+                def reading(t, stops):
+                    table = (("orange",(.05,.8)),)
+                    return scene(loose=table) if t < 1 else Inventory(scene().yellow,None,0,table)
+                client = Mock(case=case,session="trial")
+                def replies():
+                    if client.offer.call_count != 12:
+                        return []
+                    stamps = tuple(t for t,_ in client.offer.call_args.args[0])
+                    now = stamps[0]
+                    previous = client.offer.call_args_list[-2].args[0]
+                    witness = _witness(tuple(jpeg for _,jpeg in previous),None,color)
+                    self.assertTrue(witness[1])
+                    return [{"event":"confirmed","case":case,"session":"trial","bowl":"mint","color":color,
+                             "minimum":1,"source_stamps":[t-.25 for t in stamps],
+                             "first_source_stamps":[t-1.75 for t in stamps],"first_returned_at":now-1.3,
+                             "returned_at":now-.05,"expires_at":now+.9,
+                             "local_guard":{"minimum":{},"exact":False,"center":None},"witness":witness}]
+                client.drain.side_effect = replies
+                with patch.dict(field.os.environ,{"BRIGHT_D1_REVIEW_URL":"test"}), \
+                     patch.object(field,"DualClient",return_value=client):
+                    starts,stops,events = self.field_trial(reading,{.5:"start"},case=case,left_image=wrist)
+                self.assertEqual(starts,[(.5,CASES[str(case)]["instruction"])])
+                self.assertEqual(len(stops),1)
+                self.assertTrue(any("已修正库存下限" in msg for _,msg in events))
+                client.close.assert_called_once()
 
     def test_case3_one_official_instruction_continues_after_two_red(self):
         order, = steps(3)
@@ -272,7 +339,7 @@ class Orders(unittest.TestCase):
             if t < 15: return scene(2)
             return scene(2,1)
         with patch("builtins.print") as console:
-            starts, stops, events = self.case3_trial(reading, {.5:"start"})
+            starts, stops, events = self.field_trial(reading, {.5:"start"})
         self.assertEqual(starts, [(.5, CASES["3"]["instruction"])])
         self.assertEqual(len(stops), 1)
         self.assertGreaterEqual(stops[0], 16)
@@ -286,7 +353,7 @@ class Orders(unittest.TestCase):
             if t < 4: return scene(0,1)
             if t < 7: return scene(1,1)
             return scene(2,1)
-        starts, stops, events = self.case3_trial(reading, {.5:"start"})
+        starts, stops, events = self.field_trial(reading, {.5:"start"})
         self.assertEqual(starts, [(.5, CASES["3"]["instruction"])])
         self.assertEqual(len(stops), 1)
         self.assertGreaterEqual(stops[0], 8)
@@ -298,7 +365,7 @@ class Orders(unittest.TestCase):
         holding_red = cv2.imencode(".jpg", wrist(34,(1,160,131)))[1].tobytes()
         def reading(t, stops):
             return scene(red=2 if t >= 1 else 0)
-        starts, stops, events = self.case3_trial(reading, {.5:"start"},
+        starts, stops, events = self.field_trial(reading, {.5:"start"},
             left_image=lambda t: opened if t < 3 else holding_red)
         self.assertEqual(starts, [(.5, CASES["3"]["instruction"])])
         self.assertEqual(len(stops), 1)
@@ -319,7 +386,7 @@ class Orders(unittest.TestCase):
             return frames[min(3,int((t-2)*4))] if 2 <= t < 3 else blank
         def reading(t, stops):
             return scene(int(t >= 1))
-        starts, stops, events = self.case3_trial(reading,{.5:"start"},left_image=image)
+        starts, stops, events = self.field_trial(reading,{.5:"start"},left_image=image)
         self.assertEqual(starts,[(.5,CASES["3"]["instruction"])])
         self.assertEqual(stops,[2.5])
         self.assertIn("蓝块接近黄碗",events[-1][1])
@@ -334,7 +401,7 @@ class Orders(unittest.TestCase):
                     if stops:
                         return post_stop
                     return scene(2,1) if t >= 1 else scene()
-                starts, stops, events = self.case3_trial(reading, {.5:"start"}, idle_after_stop=idle)
+                starts, stops, events = self.field_trial(reading, {.5:"start"}, idle_after_stop=idle)
                 self.assertEqual((len(starts),len(stops)), (1,1))
                 self.assertIn(expected,events[-1][1])
                 self.assertFalse(any("无额外积木" in e for _,e in events))
@@ -345,14 +412,14 @@ class Orders(unittest.TestCase):
                 mint = Bowl((.78,.30),.05,.96,cubes,False)
                 def reading(t, stops):
                     return scene() if t < 1 else Inventory(None, mint, 0)
-                starts, stops, events = self.case3_trial(reading, {.5:"start"})
+                starts, stops, events = self.field_trial(reading, {.5:"start"})
                 self.assertEqual(len(starts), 1)
                 self.assertEqual(len(stops), 1)
                 self.assertTrue(any(label in e for _,e in events))
                 self.assertFalse(any("两红一蓝" in e for _,e in events))
 
     def test_case3_lost_frames_still_halts(self):
-        _, stops, events = self.case3_trial(lambda t,s: scene(), {.5:"start"}, fresh_until=1)
+        _, stops, events = self.field_trial(lambda t,s: scene(), {.5:"start"}, fresh_until=1)
         self.assertEqual(len(stops), 1)
         self.assertTrue(any("未取得新鲜同步三视图" in e for _,e in events))
 

@@ -21,17 +21,27 @@ class Step:
     deliver: bool = False
 
 
-def steps(case):
+def steps(case, *, recover=False):
     official = CASES[str(case)]["instruction"]
+    if recover:
+        if case not in (4, 6):
+            raise ValueError("错放和超量纠正仅支持 D1 Case 4、6")
+        policy = (
+            "每次只夹一块，松开后看两碗。黄碗有两红就停止补红，薄荷绿碗有一蓝就停止补蓝。"
+            "碗里有错色或多出的积木时，先从碗中夹出一块。红块移到缺红的黄碗，蓝块移到缺蓝的薄荷绿碗。"
+            "对应碗已够数，或夹出的是其他颜色，就把这一块放回桌面左侧原积木区的空处。"
+            "放稳松爪，再核对两碗，只补缺的。黄碗只有两红、薄荷绿碗只有一蓝时，才端绿碗入框，放稳松手。"
+        )
+        if case == 6:
+            policy += "桌面上的橙块留在原位。"
+        return [Step("分装、纠错与交付", official + policy, (0, 0), (2, 1), True)]
     if case in (1, 2):
         return [Step("入黄碗", official, (0, 0), (1, 0))]
     if case == 3:
         return [Step("分装", official, (0, 0), (2, 1))]
-    pack = CASES["3"]["instruction"] + "放好后松开并退开夹爪，碗留在原位。"
+    if case in (4, 6):
+        return [Step("分装与交付", official, (0, 0), (2, 1), True)]
     carry = "把装有一块蓝积木的薄荷绿碗端到右前方胶带框内，放稳松开，积木留在碗内。"
-    if case == 6:
-        pack += "橙色积木不要放。"
-        carry += "橙色积木不要放。"
     delivery = Step("交付", carry, (2, 1), (2, 1), True)
     if case == 5:
         return [
@@ -39,7 +49,7 @@ def steps(case):
             Step("干扰后补回并分装", "把裁判从黄碗移回桌面的那块红积木补回黄碗，再把一块蓝积木放进薄荷绿碗。放稳后松开退爪。", (1, 0), (2, 1)),
             delivery,
         ]
-    return [Step("分装", pack, (0, 0), (2, 1)), delivery]
+    raise ValueError("D1 Case 编号为 1 到 6")
 
 
 def case3_stock(view, limits=(2, 1)):

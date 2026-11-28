@@ -134,7 +134,9 @@ def replay_case3(frames, video, synchronized, initial_state=None):
 
 def replay(case, video):
     import cv2
+    from case3_counts import Case3Scene
     from rsi_vision import inspect_front
+    from work_order import Case3Gate
     if case == 3 and video.is_dir():
         with (video / "samples.jsonl").open(encoding="utf-8") as samples:
             initial_state = next((s["state"] for s in map(json.loads, samples)
@@ -169,11 +171,16 @@ def replay(case, video):
               "views":["head"],"sampled":0,"readable":0,"start_s":None,"inventory_stop_candidate_s":None}
     step = steps(case)[0]
     start_gate = Case2Start() if case == 2 else None
+    delivery_inventory = Case3Gate() if case == 4 else None
     protected = None
     try:
         for t, frame in video_frames():
-            view = inspect_front(frame,case2=case==2)
-            counts,reason = inventory(view,case==1)
+            view = inspect_front(frame,case2=case==2,occupied_bowls=case==4)
+            if delivery_inventory is not None:
+                scene = Case3Scene.from_views(view,read_grippers=False,case4_head=frame)
+                counts,reason = scene.stock()
+            else:
+                counts,reason = inventory(view,case==1)
             result["sampled"] += 1
             result["readable"] += int(counts is not None)
             if start_gate and not seen_initial:
@@ -182,8 +189,12 @@ def replay(case, video):
             if counts==step.initial and not seen_initial and (not start_gate or protected is not None):
                 seen_initial=True
                 result["start_s"]=round(t,3)
-            if seen_initial and (reason in ("碗中出现错误颜色","库存超量") or
-                    counts is not None and any(a>b for a,b in zip(counts,step.target))):
+            if delivery_inventory is not None:
+                fault = seen_initial and delivery_inventory.update(t,view,scene,motion=False) in ("wrong_color","overflow")
+            else:
+                fault = seen_initial and (reason in ("碗中出现错误颜色","库存超量") or
+                        counts is not None and any(a>b for a,b in zip(counts,step.target)))
+            if fault:
                 result["review_reason"] = reason or "库存超量"
                 result["review_s"] = round(t,3)
                 break
@@ -193,8 +204,11 @@ def replay(case, video):
                 result["review_s"] = round(t,3)
                 break
             if stable.update(t,centres,seen_initial and counts==step.target):
-                result["inventory_stop_candidate_s"]=round(t,3)
-                break
+                if case==4:
+                    result.setdefault("packed_s",round(t,3))
+                else:
+                    result["inventory_stop_candidate_s"]=round(t,3)
+                    break
     finally:
         cap.release()
     return result
@@ -206,15 +220,20 @@ def main():
     for name in ("plan","check","run","replay","grade"):
         p=sub.add_parser(name)
         p.add_argument("case",type=int,choices=range(1,7))
+        if name in ("plan", "run"):
+            p.add_argument("--recover",action="store_true",help="Case 4、6 单会话错放和多放纠正")
         if name=="replay":
             p.add_argument("video",type=Path)
         if name=="grade":
             p.add_argument("points",nargs="+",help="官方顺序逐项填分，未知填 ?")
     args=cli.parse_args()
+    recover = getattr(args,"recover",False)
+    if recover and args.case not in (4,6):
+        cli.error("--recover 只适用于 Case 4 和 6")
     if args.cmd=="plan":
         doc=CASES[str(args.case)]
         print(f"D1 Case {args.case} · K=2.0 · {doc['timeout']} 秒\n{doc['instruction']}\n摆场：{doc['env_description']}")
-        for n,s in enumerate(steps(args.case),1):
+        for n,s in enumerate(steps(args.case,recover=recover),1):
             print(f"{n}. {s.name}　{s.instruction}")
         print("裁判分项："+"，".join(f"{k} {v} 分" for k,v in doc["scores_dict"].items()))
     elif args.cmd in ("replay","grade"):
@@ -222,7 +241,7 @@ def main():
         print(json.dumps(result,ensure_ascii=False,indent=2))
     else:
         from field import run
-        run(args.case,check=args.cmd=="check")
+        run(args.case,check=args.cmd=="check",recover=recover)
 
 
 if __name__=="__main__":
