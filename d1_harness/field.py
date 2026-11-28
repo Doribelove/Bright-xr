@@ -19,7 +19,8 @@ import threading
 import time
 
 from rsi_vision import inspect_front
-from work_order import CASES, Case2Start, Stable, inventory, steps, protected_match, table_coordinates
+from case3_counts import Case3Scene, StableStockDisplay
+from work_order import CASES, CASE3_ACTIVE_FRAME_INTERVAL, Case2Start, Case3Gate, Stable, inventory, steps, protected_match, table_coordinates
 
 CLIENT = Path("/opt/xr/bot/x2robot_client/share/x2robot_client/scripts/start_ex001.sh")
 MODEL = "wss://maas-api.x2robot.com/v1/vla/wallx"
@@ -189,14 +190,18 @@ class Journal:
         self.file.write(json.dumps({"utc":time.time(),"event":message,**meta},ensure_ascii=False)+"\n")
         print(message,flush=True)
 
-    def frame(self, group, counts, note, phase):
+    def frame(self, group, counts, note, phase, scene=None, stable_stock=None):
         views = {}
         for name,(ts,data) in zip(TOPICS,group):
             filename = f"{name}-{round(ts*1e6)}.jpg"
             (self.path/filename).write_bytes(data)
             views[name] = {"source":ts,"file":filename}
-        self.frames.write(json.dumps({"views":views,"counts":counts,"note":note,"phase":phase},
-                                     ensure_ascii=False)+"\n")
+        record = {"views":views, "counts":counts, "note":note, "phase":phase}
+        if scene is not None:
+            record.update(bowls=scene.report(), grasps=scene.grasps, stable_stock=stable_stock)
+            if scene.placements:
+                record["placements"] = scene.placement_report()
+        self.frames.write(json.dumps(record,ensure_ascii=False)+"\n")
 
     def close(self):
         self.file.close()
@@ -240,6 +245,7 @@ def supervise(case,key,feed,journal):
     acquisition = time.monotonic()
     last_good = acquisition
     last_readable = acquisition
+    reported_occlusion = False
     started = 0
     seen_running = False
     client_watch = None
@@ -249,8 +255,15 @@ def supervise(case,key,feed,journal):
     view = None
     note = "等待新画面"
     case2_start = Case2Start() if case == 2 else None
+    case3_gate = Case3Gate() if case == 3 else None
+    scene = None
+    stock_display = StableStockDisplay()
     journal.event("工单已载入",case=case,official=CASES[str(case)]["instruction"],stage=plan[0].name)
-    print("start＝确认摆场、已松爪停稳、现场净空后启动本段；stop 或 Ctrl+C＝结束；status＝查看。交付到框且松爪时输入 placed。",flush=True)
+    print("start＝确认摆场、已松爪停稳、现场净空后启动本段；stop 或 Ctrl+C＝结束；status＝查看。",flush=True)
+    if case == 3:
+        print("Case 3 输入一次 start，整轮使用同一会话。目标：黄碗两红、薄荷绿碗一蓝。",flush=True)
+    elif any(s.deliver for s in plan):
+        print("交付到框且松爪时输入 placed。",flush=True)
     try:
         while True:
             feed.pump()
@@ -260,25 +273,46 @@ def supervise(case,key,feed,journal):
                 journal.event("480 秒整题到时"); return
             group = triplet(feed.lanes,time.time(),last_frame)
             settled = False
-            if group and min(x[0] for x in group) >= last_frame+.2:
+            case3_decision = None
+            case3_active = case == 3 and mode == "running" and feed.state() == 3
+            interval = CASE3_ACTIVE_FRAME_INTERVAL if case3_active else 0.2
+            if group and min(x[0] for x in group) >= last_frame + interval:
                 last_frame = max(x[0] for x in group)
                 last_good = now
-                view = inspect_front(group[0][1],include_mint=True,case2=case==2)
-                counts,note = inventory(view,case==1)
+                view = inspect_front(group[0][1],include_mint=True,case2=case==2,occupied_bowls=case==3)
+                stamp = min(f[0] for f in group)
+                scene = Case3Scene.from_views(view,(group[1][1],group[2][1]),read_grippers=case==3)
+                stock_display.update(stamp,scene)
+                changes = stock_display.confirmed_changes()
+                if changes:
+                    journal.event("库存读数更新　"+" / ".join(changes),source_s=stamp)
+                if case == 3:
+                    counts,note = scene.stock()
+                else:
+                    counts,note = inventory(view,case==1)
                 if case2_start and mode=="ready":
                     case2_start.update(view, min(f[0] for f in group))
-                journal.frame(group,counts,note,step.name)
+                journal.frame(group,counts,note,step.name,scene,stock_display.report(stamp))
                 if counts is not None:
                     last_readable = now
-                if mode in ("running","confirmed_idle") and (note=="碗中出现错误颜色" or
-                        counts is not None and any(a>b for a,b in zip(counts,step.target))):
+                    reported_occlusion = False
+                problem = note if note in ("碗中出现错误颜色","库存超量") else None
+                if counts is not None and any(a>b for a,b in zip(counts,step.target)):
+                    problem = "库存超量"
+                if case!=3 and mode in ("running","confirmed_idle") and problem:
                     journal.event("检测到错色或超量，终止本轮"); return
                 centres = tuple(b.center for b in (view.yellow,view.mint) if b is not None)
                 if mode=="running" and case==2 and counts==step.target and not protected_match(protected, view):
                     journal.event("黄碗已有红块，其余积木的位置或身份未核实，停机复核"); return
-                settled = stable.update(min(f[0] for f in group), centres,
-                    counts==step.target and ((mode=="running" and seen_running and not step.deliver)
-                                            or mode=="confirmed_idle"))
+                if case3_gate is not None:
+                    if case3_active or mode=="check_case3":
+                        case3_decision = case3_gate.update(stamp,view,scene,motion=mode=="running")
+                    elif mode=="running":
+                        case3_gate = Case3Gate()
+                else:
+                    settled = stable.update(stamp, centres,
+                        counts==step.target and ((mode=="running" and seen_running and not step.deliver)
+                                                or mode=="confirmed_idle"))
             if mode=="running":
                 state = feed.state()
                 if state==3:
@@ -299,8 +333,14 @@ def supervise(case,key,feed,journal):
                     journal.event(f"{cause}（耗时 {now-started:.1f}s，ROS={state}，曾进入运行态={seen_running}）",
                                   state=state,exit_code=rc,seen_running=seen_running,elapsed_s=round(now-started,2))
                     return
-                if now-last_good>2 or now-last_readable>8:
-                    journal.event("三路断流或长时间看不清碗，停止本段"); return
+                if now-last_good>2:
+                    journal.event("超过 2 秒未取得新鲜同步三视图，停止本段"); return
+                if now-last_readable>8:
+                    if case!=3:
+                        journal.event("超过 8 秒无法确认碗内库存，停止本段",reason=note); return
+                    if not reported_occlusion:
+                        journal.event("碗内库存暂不可确认，继续分装并观察",reason=note)
+                        reported_occlusion = True
             if mode=="confirmed_idle":
                 if not feed.idle() or now-finish_time>8:
                     journal.event("交付后的静置未确认"); return
@@ -313,7 +353,8 @@ def supervise(case,key,feed,journal):
             if line=="stop":
                 journal.event("操作者结束"); return
             if line=="status":
-                print(f"Case {case} / {step.name} / {mode} / 推理={feed.state()} / (黄红,绿蓝)={counts}",flush=True)
+                print(f"Case {case} / {step.name} / {mode} / 推理={feed.state()}",flush=True)
+                print(stock_display.describe(time.time()),flush=True)
                 if case2_start and view is not None and mode=="ready":
                     print(f"台面积木 {dict(Counter(c for c,_,_ in table_coordinates(view)))} / {note or case2_start.reason}",flush=True)
             expected_start = "start" if index==0 else f"start {index+1}"
@@ -337,6 +378,43 @@ def supervise(case,key,feed,journal):
                 client_watch = watch_client(child.stdout)
                 mode,started,seen_running = "running",now,False
                 stable.reset()
+                if case==3:
+                    case3_gate = Case3Gate()
+                    last_readable = now
+                    reported_occlusion = False
+                continue
+            if case3_decision in ("wrong_destination_blue","wrong_destination_red"):
+                blue = case3_decision == "wrong_destination_blue"
+                route = "蓝块接近黄碗口" if blue else "红块接近薄荷绿碗口"
+                journal.event(f"夹爪仍夹着积木，{route}，请求结束本次推理；现场核对夹持状态",
+                              reason=case3_decision,approach=case3_gate.destination.reason,
+                              placements=scene.placement_report(),bowls=scene.report())
+                return
+            if case3_decision in ("wrong_color","overflow"):
+                reason = "确认错色" if case3_decision=="wrong_color" else "确认超量"
+                journal.event(f"{reason}，终止分装。{scene.describe()}",stage=step.name,bowls=scene.report())
+                return
+            if case3_decision in ("extra_pick_red","extra_pick_blue"):
+                color = "红" if case3_decision=="extra_pick_red" else "蓝"
+                journal.event(f"{color}块数量已够，检测到再次夹取{color}块，结束本次推理；现场核对夹持状态",
+                              stage=step.name,reason=case3_decision,bowls=scene.report(),grasps=scene.grasps)
+                return
+            if mode=="check_case3":
+                if not feed.idle() or now-finish_time>8:
+                    journal.event("停后复核未能确认库存或空闲，现场复核"); return
+                if case3_decision=="complete":
+                    journal.event("停后复核：黄碗两红、薄荷绿碗一蓝，无额外积木，连续稳定至少 1 秒"); return
+                continue
+            if mode=="running" and case3_decision=="complete":
+                journal.event("两红一蓝达到目标库存，结束当前 Client 并复核",stage=step.name)
+                stopped = halt(child,feed,journal.event)
+                child = None
+                if not stopped:
+                    return
+                mode,finish_time = "check_case3",time.monotonic()
+                case3_gate = Case3Gate()
+                counts = None
+                last_frame = time.time()
                 continue
             placed = line=="placed" and mode=="running" and seen_running and step.deliver
             if mode=="running" and (settled or placed):

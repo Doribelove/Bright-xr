@@ -1,6 +1,6 @@
 # Bright-xr
 
-[D1 Case 1、Case 2 的实机版本、启动命令与故障对照](d1_harness/README.md)
+[D1 六个 Case 的工单、425 安装脚本与启动命令](d1_harness/README.md) · [7 轮三路实机记录](d1_harness/runs) · [Case 3 松爪前错碗判定的录像验证](d1_harness/runs/local-observation-20261128190914-VcaEFL/case3-prerelease-replay.json)
 
 425 号机的 D4 Case 1 方巾对折 harness。它读取 EX001 的主视角和左右腕相机，按时间戳配对三路画面，记录夹角、翻边、放下和重抓的时刻。WALL-X Client 接收的官方任务指令为 **「把方巾对折一次。」**
 

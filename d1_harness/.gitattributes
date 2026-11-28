@@ -1,4 +1,3 @@
-*.bash text eol=lf
+# Preserve the exact bytes indexed by the 106 snapshot manifest.
+* -text !eol
 *.pyz binary
-rsi_vision.py text eol=crlf
-official_d1.json text eol=crlf

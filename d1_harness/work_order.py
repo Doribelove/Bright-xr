@@ -1,13 +1,15 @@
 """D1 tabletop orders and deterministic observation rules. No network dependencies."""
 
 from dataclasses import dataclass
-from collections import Counter
+from collections import Counter, deque
 import json
 import math
 import pkgutil
+from case3_counts import BOWLS, Case3Scene
 
 
 CASES = json.loads(pkgutil.get_data(__name__, "official_d1.json").decode())
+CASE3_ACTIVE_FRAME_INTERVAL = 0.10
 
 
 @dataclass(frozen=True)
@@ -40,8 +42,32 @@ def steps(case):
     return [Step("分装", pack, (0, 0), (2, 1)), delivery]
 
 
-def inventory(view, single):
+def case3_stock(view, limits=(2, 1)):
+    """A known wrong block is evidence even if a neighbour cannot be counted."""
+    counts, faults = [], []
+    for index,(bowl,color,limit) in enumerate(zip((view.yellow,view.mint), ("red","blue"), limits)):
+        if bowl is None or not bowl.readable or bowl.coverage < .82:
+            counts.append(None)
+            continue
+        cubes = bowl.cubes
+        ambiguous = any(c in ("cluster","uncertain") for c in cubes)
+        if any(c not in (color,"cluster","uncertain") for c in cubes):
+            faults.append((index, "wrong_color"))
+        if cubes.count(color) > limit:
+            faults.append((index, "overflow"))
+        counts.append(None if ambiguous else cubes.count(color))
+    return tuple(counts), faults
+
+
+def inventory(view, single, limits=None):
     """Return (verified counts, ambiguity/fault). An obscured bowl has unknown inventory."""
+    if limits is not None:
+        counts, faults = case3_stock(view, limits)
+        if faults:
+            return None, "碗中出现错误颜色" if faults[0][1] == "wrong_color" else "库存超量"
+        if None in counts:
+            return None, "碗沿遮挡或颜色不确定"
+        return counts, None
     bowls = [(view.yellow, "red")]
     if not single or view.mint is not None:
         bowls.append((view.mint, "blue"))
@@ -59,12 +85,14 @@ def inventory(view, single):
 class Stable:
     """Require distinct source frames with continuous timing and stationary bowl centres."""
 
-    def __init__(self):
+    def __init__(self, duration=1.0):
+        self.duration = duration
         self.reset()
 
     def reset(self):
         self.first = self.last = None
         self.centres = ()
+        self.samples = 0
 
     def update(self, stamp, centres, matches):
         if not matches:
@@ -74,9 +102,113 @@ class Stable:
             return False
         if (self.last is None or stamp - self.last > .65 or len(centres) != len(self.centres)
                 or any(math.dist(a,b) > .015 for a,b in zip(centres,self.centres))):
-            self.first, self.centres = stamp, centres
+            self.first, self.centres, self.samples = stamp, centres, 0
         self.last = stamp
-        return stamp - self.first >= 1.0
+        self.samples += 1
+        return self.samples >= 3 and stamp - self.first >= self.duration
+
+
+class DestinationApproach:
+    """Track an uninterrupted held-cube approach in one moving wrist view."""
+
+    def __init__(self):
+        self.tracks = {hand:deque() for hand in ("left","right")}
+        self.last = None
+        self.reason = None
+
+    def update(self, stamp, scene):
+        self.reason = None
+        if self.last is not None and stamp <= self.last:
+            return None
+        gap = self.last is None or stamp-self.last > .65
+        self.last = stamp
+        for hand, track in self.tracks.items():
+            reading = scene.placements.get(hand)
+            if gap:
+                track.clear()
+            if (reading is None or (reading.cube,reading.bowl) not in
+                    (("blue","yellow"),("red","mint"))
+                    or scene.grasps.get(hand) not in (None,reading.cube)):
+                track.clear()
+                continue
+            if track and track[-1][1].cube != reading.cube:
+                track.clear()
+            while track and stamp-track[0][0] > 2:
+                track.popleft()
+            track.append((stamp,reading))
+            if len(track) < 3:
+                continue
+            previous = track[-2][1]
+            # Two distinct projections inside the rim, with continued motion
+            # into the bowl and a growing apparent rim, rule out a single crossing.
+            if (previous.distance > 1 or reading.distance > 1 or
+                    reading.distance > previous.distance or reading.diameter < .95*previous.diameter):
+                continue
+            for t, start in track:
+                if stamp-t >= .5 and start.distance >= 1.2 and reading.diameter >= 1.15*start.diameter:
+                    self.reason = {"hand":hand, "cube":reading.cube, "bowl":reading.bowl,
+                                   "first_source_s":t, "last_source_s":stamp,
+                                   "first_distance":start.distance, "last_distance":reading.distance,
+                                   "diameter_ratio":reading.diameter/start.diameter}
+                    return "wrong_destination_"+reading.cube
+        return None
+
+
+class Case3Gate:
+    """Use continuous source-time evidence from the same bowl for each decision."""
+
+    def __init__(self):
+        self.windows = {}
+        self.empty_windows = {}
+        self.opened = {}
+        self.destination = DestinationApproach()
+
+    def update(self, stamp, view, scene=None, *, motion=True):
+        if scene is None:
+            scene = Case3Scene.from_views(view)
+        if motion:
+            approach = self.destination.update(stamp,scene)
+            if approach:
+                return approach
+        counts, _ = scene.stock()
+        evidence = {}
+        for name, color, quota in BOWLS:
+            for camera, readings in scene.sources.items():
+                if name not in readings:
+                    continue
+                lower = readings[name].lower
+                if any(c != color and n > 0 for c,n in lower.items()):
+                    evidence[("wrong_color", name, camera)] = ()
+                if lower.get(color, 0) > quota:
+                    evidence[("overflow", name, camera)] = ()
+
+            for hand, grasp in (scene.grasps.items() if motion else ()):
+                pair = (hand,color)
+                quota_visible = any(readings[name].lower.get(color,0) >= quota
+                                    for camera,readings in scene.sources.items()
+                                    if camera != hand and name in readings)
+                if pair not in self.empty_windows:
+                    self.empty_windows[pair] = Stable(.5)
+                if self.empty_windows[pair].update(stamp, (), quota_visible and grasp == "empty"):
+                    self.opened[pair] = stamp
+                known = scene.bowls[name]
+                if known.exact and known.lower.get(color,0) < quota:
+                    self.opened.pop(pair, None)
+                # Only a new same-colour grasp counts. Require a recently seen
+                # open gripper plus independent evidence of a full bowl.
+                if quota_visible and grasp == color and 0 < stamp-self.opened.get(pair,float("-inf")) <= 5:
+                    evidence[("extra_pick_"+color, name, hand)] = ()
+
+        if not evidence and counts == (2,1):
+            evidence[("complete",)] = tuple(b.center for b in (view.yellow, view.mint) if b is not None)
+        for key in self.windows.keys() - evidence.keys():
+            del self.windows[key]
+        for key, centres in evidence.items():
+            if key not in self.windows:
+                self.windows[key] = Stable(.5 if key[0].startswith("extra_pick_") else 1.0)
+            if self.windows[key].update(stamp, centres, True):
+                return key[0]
+        return None
 
 
 def table_coordinates(view):
