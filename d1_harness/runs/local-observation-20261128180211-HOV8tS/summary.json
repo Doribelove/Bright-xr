@@ -1,0 +1,153 @@
+{
+  "startUtc": "2026-11-28T10:02:11.831Z",
+  "endUtc": "2026-11-28T10:02:30.600Z",
+  "reason": "idle with post-roll",
+  "waitForRun": true,
+  "sawRun": true,
+  "counts": {
+    "head": 29,
+    "left": 29,
+    "right": 29,
+    "inference": 37,
+    "recording": 11
+  },
+  "states": {
+    "inference": 0,
+    "recording": 1
+  },
+  "errors": [
+    {
+      "atUtc": "2026-11-28T10:02:13.396Z",
+      "stream": "robot-feedback",
+      "event": "connection error"
+    },
+    {
+      "atUtc": "2026-11-28T10:02:13.397Z",
+      "stream": "robot-feedback",
+      "event": "disconnected"
+    },
+    {
+      "atUtc": "2026-11-28T10:02:13.397Z",
+      "stream": "camera",
+      "event": "connection error"
+    },
+    {
+      "atUtc": "2026-11-28T10:02:13.397Z",
+      "stream": "camera",
+      "event": "disconnected",
+      "cameraEpoch": 1,
+      "nextIntervalMs": 200,
+      "delayMs": 250
+    },
+    {
+      "atUtc": "2026-11-28T10:02:13.397Z",
+      "stream": "status",
+      "event": "connection error"
+    },
+    {
+      "atUtc": "2026-11-28T10:02:13.397Z",
+      "stream": "status",
+      "event": "disconnected"
+    },
+    {
+      "atUtc": "2026-11-28T10:02:17.702Z",
+      "stream": "camera",
+      "event": "camera silence",
+      "trigger": "head",
+      "silentMs": 4054,
+      "cameraEpoch": 2,
+      "nextIntervalMs": 400,
+      "delayMs": 500
+    }
+  ],
+  "feedbackCounts": {
+    "/left_gripper/joint_states": 160,
+    "/left_arm/end_pose": 159,
+    "/right_gripper/joint_states": 158,
+    "/right_arm/end_pose": 158
+  },
+  "cameraRequestedIntervalMs": 200,
+  "cameraReceiveFPS": {
+    "head": 1.53,
+    "left": 1.53,
+    "right": 1.53
+  },
+  "bridgeAddress": "10.230.20.24",
+  "cameraEncoding": "cbor",
+  "cameraFreshness": {
+    "maxSourceAgeMs": 1500,
+    "maxFutureMs": 500
+  },
+  "cameraTransport": {
+    "head": {
+      "connections": 3,
+      "finalIntervalMs": 400,
+      "freshFrames": 29,
+      "staleFrames": 0
+    },
+    "left": {
+      "connections": 3,
+      "finalIntervalMs": 400,
+      "freshFrames": 29,
+      "staleFrames": 0
+    },
+    "right": {
+      "connections": 3,
+      "finalIntervalMs": 400,
+      "freshFrames": 29,
+      "staleFrames": 0
+    }
+  },
+  "coverageGaps": {
+    "head": {
+      "thresholdMs": 750,
+      "gaps": [
+        {
+          "fromUtc": "2026-11-28T10:02:12.904Z",
+          "toUtc": "2026-11-28T10:02:21.431Z",
+          "intervalMs": 8527
+        }
+      ]
+    },
+    "left": {
+      "thresholdMs": 750,
+      "gaps": [
+        {
+          "fromUtc": "2026-11-28T10:02:12.931Z",
+          "toUtc": "2026-11-28T10:02:21.429Z",
+          "intervalMs": 8498
+        }
+      ]
+    },
+    "right": {
+      "thresholdMs": 750,
+      "gaps": [
+        {
+          "fromUtc": "2026-11-28T10:02:12.955Z",
+          "toUtc": "2026-11-28T10:02:21.416Z",
+          "intervalMs": 8461
+        }
+      ]
+    },
+    "inference": {
+      "thresholdMs": 2200,
+      "gaps": [
+        {
+          "fromUtc": "2026-11-28T10:02:12.765Z",
+          "toUtc": "2026-11-28T10:02:21.022Z",
+          "intervalMs": 8257
+        }
+      ]
+    },
+    "recording": {
+      "thresholdMs": 2200,
+      "gaps": [
+        {
+          "fromUtc": "2026-11-28T10:02:12.857Z",
+          "toUtc": "2026-11-28T10:02:21.865Z",
+          "intervalMs": 9008
+        }
+      ]
+    }
+  }
+}
