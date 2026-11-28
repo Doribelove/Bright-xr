@@ -1,0 +1,372 @@
+"""Local EX001 session supervisor. Import ROS only inside the field entry point."""
+
+from collections import Counter, deque
+from contextlib import contextmanager
+from datetime import datetime
+from itertools import product
+from pathlib import Path
+import getpass
+import json
+import os
+import re
+import select
+import signal
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+from rsi_vision import inspect_front
+from work_order import CASES, Case2Start, Stable, inventory, steps, protected_match, table_coordinates
+
+CLIENT = Path("/opt/xr/bot/x2robot_client/share/x2robot_client/scripts/start_ex001.sh")
+MODEL = "wss://maas-api.x2robot.com/v1/vla/wallx"
+TOPICS = {"head": "/camera_head_front/color/image_raw/compressed",
+          "left": "/camera1/usb_cam1/image_raw/image_compressed",
+          "right": "/camera3/usb_cam3/image_raw/image_compressed"}
+STATUS = "/x2robot_infer/inference_status"
+
+
+def triplet(lanes, now, after):
+    valid = [[f for f in lane if f[0] > after and -.1 <= now-f[0] <= 1.2]
+             for lane in lanes.values()]
+    for head in reversed(valid[0]):
+        for left, right in product(reversed(valid[1]), reversed(valid[2])):
+            group = (head, left, right)
+            ts = [f[0] for f in group]
+            if max(ts)-min(ts) <= .080:
+                return group
+    return None
+
+
+class Feed:
+    def __init__(self):
+        import rclpy
+        from rclpy.signals import SignalHandlerOptions
+        from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
+        from sensor_msgs.msg import CompressedImage
+        from protocol.msg import InferenceStatus
+        self.ros = rclpy
+        # Allow the supervisor's finally block to verify idle before ROS shuts down.
+        rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
+        self.node = rclpy.create_node("d1_case_observer_" + str(os.getpid()))
+        self.lanes = {k: deque(maxlen=12) for k in TOPICS}
+        self.states = deque(maxlen=20)
+        qos = QoSProfile(depth=1, history=HistoryPolicy.KEEP_LAST, reliability=ReliabilityPolicy.BEST_EFFORT)
+        def callback(lane, msg):
+            ts = msg.header.stamp.sec + msg.header.stamp.nanosec / 1e9
+            if -.1 <= time.time()-ts <= 1.2 and (not lane or ts > lane[-1][0]):
+                lane.append((ts, bytes(msg.data)))
+        for key, topic in TOPICS.items():
+            self.node.create_subscription(CompressedImage, topic,
+                lambda msg,lane=self.lanes[key]:callback(lane,msg), qos)
+        self.node.create_subscription(InferenceStatus, STATUS,
+            lambda msg:self.states.append((time.monotonic(),msg.infer_state)), qos)
+
+    def pump(self):
+        self.ros.spin_once(self.node, timeout_sec=.025)
+        for _ in range(9):
+            self.ros.spin_once(self.node, timeout_sec=0)
+
+    def state(self):
+        if self.states and time.monotonic()-self.states[-1][0] <= 2:
+            return self.states[-1][1]
+        return None
+
+    def idle(self, after=0):
+        recent = [s for s in self.states if s[0] > max(after,time.monotonic()-2)]
+        since = None
+        for stamp,state in recent:
+            if state not in (0,5):
+                since = None
+            elif since is None:
+                since = stamp
+        return since is not None and recent[-1][0]-since >= .15
+
+    def close(self):
+        self.node.destroy_node()
+        self.ros.try_shutdown()
+
+
+def command(step, key):
+    params = {"action_horizon":32, "control_dt":.005, "interpolate_multiplier":7,
+              "async_params":{"algorithm":"sync", "api_key":key}}
+    return ["bash", str(CLIENT), "--attach", "--model-address", MODEL,
+            "--embodiment", "quanta_x1_pro/gripper-g", "--infer-type", "sync",
+            "--return-body", '{"car_pose":false,"head_pose":false,"lift":false}',
+            "--instruction", step.instruction, "--infer-params", json.dumps(params,ensure_ascii=False)]
+
+
+def client_marker(line):
+    # Only fixed descriptions and a one-digit mode can leave the pipe.
+    # Model metadata and unrecognised output can contain credentials.
+    if b"model info:" in line:
+        return None
+    mode = re.search(rb"\b(?:switch_controller_mode|controller mode)\s+([0-9])\b",line)
+    if mode:
+        number = int(mode[1])
+        return f"控制模式 {number} 切换失败" if b"failed" in line else f"请求控制模式 {number}"
+    for token, label in ((b"hardware enable","硬件使能阶段"),(b"inference running","官方 Client 报告运行中"),
+                         (b"session failed","官方 Client 报告会话失败"),(b"unauthorized","鉴权被拒绝"),
+                         (b"connection refused","连接被拒绝"),(b"connection timed out","连接超时")):
+        if token in line.lower():
+            return label
+    return None
+
+
+def watch_client(stream):
+    markers = deque(maxlen=10)
+    def read():
+        with stream:
+            for line in iter(lambda: stream.readline(4096), b""):
+                label = client_marker(line)
+                if label and (not markers or markers[-1]!=label):
+                    markers.append(label)
+    reader = threading.Thread(target=read,daemon=True)
+    reader.start()
+    return reader, markers
+
+
+@contextmanager
+def exclusive():
+    import fcntl
+    with (Path.home()/".bright-d1-control.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError("本容器已有 D1 harness 占控") from None
+        yield
+
+
+def halt(child, feed, log):
+    cutoff = time.monotonic()
+    if child.poll() is None:
+        try:
+            os.killpg(child.pid, signal.SIGINT)
+        except ProcessLookupError:
+            pass
+    end = cutoff + 12
+    exited_at = None
+    while time.monotonic() < end:
+        feed.pump()
+        if exited_at is None and child.poll() is not None:
+            exited_at = time.monotonic()
+        if exited_at is not None and feed.idle(exited_at):
+            log("本段 Client 已退出，收到两次新空闲状态")
+            return True
+    log("停机未确认，请在现场按工位停机流程处理；此次会话锁定结束")
+    return False
+
+
+def prerequisite():
+    if os.name != "posix" or not CLIENT.is_file() or not re.search(r"(?:^|-)425(?:$|\.)",socket.gethostname()):
+        raise RuntimeError("此入口需在 425 的 EX001 Client 容器运行，并 source /opt/xr/bot/setup.bash")
+
+
+def preflight(feed):
+    end = time.monotonic()+7
+    while time.monotonic()<end:
+        feed.pump()
+        group = triplet(feed.lanes,time.time(),0)
+        if group and feed.idle():
+            print("425 空闲，头部及双腕源时间已核对。",flush=True)
+            return
+    raise RuntimeError(f"未取得新鲜三视图或设备空闲状态（当前 {feed.state()}）")
+
+
+class Journal:
+    def __init__(self, case):
+        base = Path.home()/"d1-runs"
+        base.mkdir(exist_ok=True)
+        self.path = Path(tempfile.mkdtemp(prefix=f"{datetime.now():%Y%m%d-%H%M%S}-c{case}-",dir=base))
+        self.file = (self.path/"events.jsonl").open("x",encoding="utf8",buffering=1)
+        self.frames = (self.path/"frames.jsonl").open("x",encoding="utf8",buffering=1)
+        print(f"三路证据与运行记录：{self.path}",flush=True)
+
+    def event(self, message, **meta):
+        self.file.write(json.dumps({"utc":time.time(),"event":message,**meta},ensure_ascii=False)+"\n")
+        print(message,flush=True)
+
+    def frame(self, group, counts, note, phase):
+        views = {}
+        for name,(ts,data) in zip(TOPICS,group):
+            filename = f"{name}-{round(ts*1e6)}.jpg"
+            (self.path/filename).write_bytes(data)
+            views[name] = {"source":ts,"file":filename}
+        self.frames.write(json.dumps({"views":views,"counts":counts,"note":note,"phase":phase},
+                                     ensure_ascii=False)+"\n")
+
+    def close(self):
+        self.file.close()
+        self.frames.close()
+
+
+def run(case, check=False):
+    prerequisite()
+    if not check and not sys.stdin.isatty():
+        raise RuntimeError("请在现场交互终端启动")
+    def interrupt(signum, frame):
+        raise KeyboardInterrupt
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, interrupt)
+    with exclusive():
+        feed = Feed()
+        try:
+            preflight(feed)
+            if check:
+                return
+            key = os.getenv("WALLX_API_KEY") or getpass.getpass("WALL-X key（隐藏输入）: ")
+            if not re.fullmatch(r"sk-[A-Za-z0-9_-]+", key):
+                raise RuntimeError("WALL-X 密钥格式不符")
+            journal = Journal(case)
+            try:
+                supervise(case,key,feed,journal)
+            finally:
+                journal.close()
+        finally:
+            feed.close()
+
+
+def supervise(case,key,feed,journal):
+    plan = steps(case)
+    index = 0
+    child = None
+    mode = "ready"
+    deadline = None
+    last_frame = 0
+    stable = Stable()
+    acquisition = time.monotonic()
+    last_good = acquisition
+    last_readable = acquisition
+    started = 0
+    seen_running = False
+    client_watch = None
+    finish_time = 0
+    counts = None
+    protected = None
+    view = None
+    note = "等待新画面"
+    case2_start = Case2Start() if case == 2 else None
+    journal.event("工单已载入",case=case,official=CASES[str(case)]["instruction"],stage=plan[0].name)
+    print("start＝确认摆场、已松爪停稳、现场净空后启动本段；stop 或 Ctrl+C＝结束；status＝查看。交付到框且松爪时输入 placed。",flush=True)
+    try:
+        while True:
+            feed.pump()
+            now = time.monotonic()
+            step = plan[index]
+            if deadline is not None and now >= deadline:
+                journal.event("480 秒整题到时"); return
+            group = triplet(feed.lanes,time.time(),last_frame)
+            settled = False
+            if group and min(x[0] for x in group) >= last_frame+.2:
+                last_frame = max(x[0] for x in group)
+                last_good = now
+                view = inspect_front(group[0][1],include_mint=True,case2=case==2)
+                counts,note = inventory(view,case==1)
+                if case2_start and mode=="ready":
+                    case2_start.update(view, min(f[0] for f in group))
+                journal.frame(group,counts,note,step.name)
+                if counts is not None:
+                    last_readable = now
+                if mode in ("running","confirmed_idle") and (note=="碗中出现错误颜色" or
+                        counts is not None and any(a>b for a,b in zip(counts,step.target))):
+                    journal.event("检测到错色或超量，终止本轮"); return
+                centres = tuple(b.center for b in (view.yellow,view.mint) if b is not None)
+                if mode=="running" and case==2 and counts==step.target and not protected_match(protected, view):
+                    journal.event("黄碗已有红块，其余积木的位置或身份未核实，停机复核"); return
+                settled = stable.update(min(f[0] for f in group), centres,
+                    counts==step.target and ((mode=="running" and seen_running and not step.deliver)
+                                            or mode=="confirmed_idle"))
+            if mode=="running":
+                state = feed.state()
+                if state==3:
+                    seen_running=True
+                rc = child.poll()
+                cause = None
+                if rc is not None:
+                    cause = f"Client 自行退出，退出码 {rc}"
+                elif state is None:
+                    cause = "推理状态回报超过 2 秒未更新"
+                elif state in (4,6,7):
+                    cause = f"收到停止或异常状态 {state}"
+                elif seen_running and state in (0,5):
+                    cause = "进入推理后提前回到空闲"
+                elif not seen_running and now-started>30:
+                    cause = "启动后 30 秒内未收到运行态"
+                if cause:
+                    journal.event(f"{cause}（耗时 {now-started:.1f}s，ROS={state}，曾进入运行态={seen_running}）",
+                                  state=state,exit_code=rc,seen_running=seen_running,elapsed_s=round(now-started,2))
+                    return
+                if now-last_good>2 or now-last_readable>8:
+                    journal.event("三路断流或长时间看不清碗，停止本段"); return
+            if mode=="confirmed_idle":
+                if not feed.idle() or now-finish_time>8:
+                    journal.event("交付后的静置未确认"); return
+                if settled:
+                    journal.event("现场已确认松手入框，碗与库存连续稳定至少 1 秒，等录像复核"); return
+            line = None
+            if select.select([sys.stdin],[],[],0)[0]:
+                value = sys.stdin.readline()
+                line = value.strip().lower() if value else "stop"
+            if line=="stop":
+                journal.event("操作者结束"); return
+            if line=="status":
+                print(f"Case {case} / {step.name} / {mode} / 推理={feed.state()} / (黄红,绿蓝)={counts}",flush=True)
+                if case2_start and view is not None and mode=="ready":
+                    print(f"台面积木 {dict(Counter(c for c,_,_ in table_coordinates(view)))} / {note or case2_start.reason}",flush=True)
+            expected_start = "start" if index==0 else f"start {index+1}"
+            if line==expected_start and mode=="ready":
+                if (now-last_good>.75 or time.time()-last_frame>1.2 or counts!=step.initial or
+                        not feed.idle() or deadline is not None and now>=deadline):
+                    journal.event(f"未启动：需要库存 {step.initial}，当前 {counts}，{note or '请核对画面新鲜度与空闲回报'}",required=step.initial,observed=counts); continue
+                if case==2:
+                    protected = case2_start.reference
+                    if protected is None:
+                        journal.event(f"未启动：{case2_start.reason}，输入 status 查看识别数量"); continue
+                if index==0 and case==1 and view.loose_red!=1:
+                    journal.event("Case 1 起点须辨清一块台面红积木，未启动"); continue
+                if index==0 and case==6 and not any(p[0]=="orange" for p in table_coordinates(view)):
+                    journal.event("未辨清台面的橙色干扰块，未启动"); continue
+                if deadline is None:
+                    deadline = now+CASES[str(case)]["timeout"]
+                journal.event("现场启动本段",stage=step.name,instruction=step.instruction)
+                child = subprocess.Popen(command(step,key),stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
+                                         stderr=subprocess.STDOUT,start_new_session=True)
+                client_watch = watch_client(child.stdout)
+                mode,started,seen_running = "running",now,False
+                stable.reset()
+                continue
+            placed = line=="placed" and mode=="running" and seen_running and step.deliver
+            if mode=="running" and (settled or placed):
+                journal.event("现场报告已松手入框" if placed else "碗内目标库存持续 1 秒，请复核夹爪已脱离")
+                stopped = halt(child,feed,journal.event)
+                child = None
+                if not stopped:
+                    return
+                stable.reset()
+                counts = None
+                last_frame = time.time()
+                if placed:
+                    mode,finish_time = "confirmed_idle",time.monotonic()
+                elif index+1 == len(plan):
+                    journal.event("目标库存触发停机，比赛分项留待复核"); return
+                else:
+                    index += 1
+                    mode = "ready"
+                    if case==5 and index==1:
+                        journal.event("裁判窗口：现场确认无待执行动作、双臂停稳且夹爪离开后，裁判移回一块红积木。人员离开后输入 start 2")
+                    else:
+                        journal.event(f"进入下一段：{plan[index].name}。确认积木放稳、夹爪脱离并核对新画面，再输入 start {index+1}")
+    finally:
+        if child is not None:
+            try:
+                halt(child,feed,journal.event)
+            finally:
+                if client_watch:
+                    reader, markers = client_watch
+                    reader.join(timeout=.5)
+                    summary = list(markers)
+                    if summary:
+                        journal.event("Client 阶段记录："+" → ".join(summary))

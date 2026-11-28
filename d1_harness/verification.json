@@ -1,0 +1,43 @@
+{
+  "case1_head_replay": {
+    "case": 1,
+    "video": "script_infer_D1_direct_red_yellow_20261127_155254_d9ae6e70-head.mp4",
+    "stage": "入黄碗",
+    "views": [
+      "head"
+    ],
+    "sampled": 136,
+    "readable": 128,
+    "start_s": 0.202,
+    "inventory_stop_candidate_s": 27.259
+  },
+  "case2_visual_regression": {
+    "package_sha256": "e883ab0866a519bcf0627c0dad6f910fb907eacf20a2c5f727873b9beac800eb",
+    "date": "2026-11-28",
+    "source": "425 头部相机，17:45 及 17:47 的两个摆场",
+    "original_frames": 12,
+    "expected_counts": {
+      "red": 3,
+      "blue": 3,
+      "green": 1
+    },
+    "correct_counts_and_empty_bowls": 12,
+    "offline_variants": [
+      "向右 26 像素及向上 12 像素平移",
+      "亮度乘 0.86",
+      "亮度乘 1.10"
+    ],
+    "correct_variant_frames": 36,
+    "negative_scene": "17:50 的方巾画面按实际源时间抽取 27 帧，全部未通过 Case 2 起点检查",
+    "unit_tests_passed": 15
+  },
+  "case2_field": {
+    "run": "20261128-180128-c2-_mt7v5cv",
+    "triplets": 82,
+    "first_yellow_red_seconds_since_start": 15.718,
+    "final_counts_yellow_red_mint_blue": [
+      1,
+      0
+    ]
+  }
+}
