@@ -1,0 +1,1055 @@
+{
+  "run": "20261128-203912-c4-8f5tjmb5",
+  "start_utc": 1795869596.522467,
+  "stop_receipts_utc": [
+    1795869930.0222652
+  ],
+  "category_counts": {
+    "start": 1,
+    "bridge_unavailable": 47,
+    "bridge_connected": 46,
+    "requested": 28,
+    "inventory_update": 15,
+    "reviewed": 4,
+    "inventory_unclear": 3,
+    "expired": 20,
+    "error": 3,
+    "idle_confirmed": 1,
+    "client_stage_summary": 1
+  },
+  "events": [
+    {
+      "utc": 1795869596.522467,
+      "kind": "start"
+    },
+    {
+      "utc": 1795869600.426212,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869603.3634925,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869603.3635817,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869603.1161768,
+        1795869603.1173406,
+        1795869603.1013656
+      ]
+    },
+    {
+      "utc": 1795869603.3636324,
+      "kind": "inventory_update"
+    },
+    {
+      "utc": 1795869603.5887005,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869605.668353,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869605.898393,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869607.0267837,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869607.2524295,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869608.3984616,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869608.3985567,
+      "kind": "reviewed",
+      "phase": "initial",
+      "returned_at": 1795869607.409623,
+      "source_stamps": [
+        1795869603.1161768,
+        1795869603.1173406,
+        1795869603.1013656
+      ]
+    },
+    {
+      "utc": 1795869608.3985963,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869608.132137,
+        1795869608.1173642,
+        1795869608.1294322
+      ]
+    },
+    {
+      "utc": 1795869608.618473,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869610.0149558,
+      "kind": "inventory_unclear"
+    },
+    {
+      "utc": 1795869610.674891,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869610.913811,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869617.9679255,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869617.9680135,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869611.7686229,
+      "source_stamps": [
+        1795869608.132137,
+        1795869608.1173642,
+        1795869608.1294322
+      ]
+    },
+    {
+      "utc": 1795869617.9680858,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869617.692103,
+        1795869617.6773465,
+        1795869617.6933568
+      ]
+    },
+    {
+      "utc": 1795869618.2002397,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869618.6625488,
+      "kind": "inventory_unclear"
+    },
+    {
+      "utc": 1795869621.6166918,
+      "kind": "inventory_update"
+    },
+    {
+      "utc": 1795869623.212182,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869623.2123039,
+      "kind": "reviewed",
+      "phase": "initial",
+      "returned_at": 1795869621.503623,
+      "source_stamps": [
+        1795869617.692103,
+        1795869617.6773465,
+        1795869617.6933568
+      ]
+    },
+    {
+      "utc": 1795869623.2123556,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869622.944153,
+        1795869622.9453516,
+        1795869622.9253652
+      ]
+    },
+    {
+      "utc": 1795869623.657172,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869626.6192226,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869626.846992,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869631.4261527,
+      "kind": "inventory_update"
+    },
+    {
+      "utc": 1795869631.8910353,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869631.8911545,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869627.503623,
+      "source_stamps": [
+        1795869622.944153,
+        1795869622.9453516,
+        1795869622.9253652
+      ]
+    },
+    {
+      "utc": 1795869631.891194,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869631.6281111,
+        1795869631.6093442,
+        1795869631.6213512
+      ]
+    },
+    {
+      "utc": 1795869632.123953,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869634.181366,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869634.4251068,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869635.1233504,
+      "kind": "inventory_update"
+    },
+    {
+      "utc": 1795869635.3376133,
+      "kind": "inventory_update"
+    },
+    {
+      "utc": 1795869635.564438,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869635.7872143,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869639.4747474,
+      "kind": "inventory_update"
+    },
+    {
+      "utc": 1795869644.7898495,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869644.789964,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869636.0976229,
+      "source_stamps": [
+        1795869631.6281111,
+        1795869631.6093442,
+        1795869631.6213512
+      ]
+    },
+    {
+      "utc": 1795869644.7900162,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869644.516118,
+        1795869644.5013587,
+        1795869644.5173678
+      ]
+    },
+    {
+      "utc": 1795869645.2576008,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869646.0636125,
+      "kind": "inventory_unclear"
+    },
+    {
+      "utc": 1795869669.17886,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869669.1790156,
+      "kind": "error",
+      "phase": "initial",
+      "returned_at": 1795869649.565623,
+      "source_stamps": [
+        1795869644.516118,
+        1795869644.5013587,
+        1795869644.5173678
+      ]
+    },
+    {
+      "utc": 1795869669.1791008,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869668.888128,
+        1795869668.89336,
+        1795869668.9094167
+      ]
+    },
+    {
+      "utc": 1795869669.6448445,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869670.5605638,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869670.796024,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869673.936018,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869673.93613,
+      "kind": "reviewed",
+      "phase": "initial",
+      "returned_at": 1795869672.3936229,
+      "source_stamps": [
+        1795869668.888128,
+        1795869668.89336,
+        1795869668.9094167
+      ]
+    },
+    {
+      "utc": 1795869673.9361677,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869673.668131,
+        1795869673.661354,
+        1795869673.641385
+      ]
+    },
+    {
+      "utc": 1795869674.1628697,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869674.163025,
+      "kind": "inventory_update"
+    },
+    {
+      "utc": 1795869675.5404897,
+      "kind": "inventory_update"
+    },
+    {
+      "utc": 1795869677.1370778,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869677.1372807,
+      "kind": "inventory_update"
+    },
+    {
+      "utc": 1795869677.8477275,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869679.9316614,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869679.9317942,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869677.628623,
+      "source_stamps": [
+        1795869673.668131,
+        1795869673.661354,
+        1795869673.641385
+      ]
+    },
+    {
+      "utc": 1795869679.931912,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869679.660138,
+        1795869679.6573563,
+        1795869679.6374104
+      ]
+    },
+    {
+      "utc": 1795869680.1614885,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869686.0850353,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869686.0851638,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869683.003623,
+      "source_stamps": [
+        1795869679.660138,
+        1795869679.6573563,
+        1795869679.6374104
+      ]
+    },
+    {
+      "utc": 1795869686.0852206,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869685.81616,
+        1795869685.8213818,
+        1795869685.8053901
+      ]
+    },
+    {
+      "utc": 1795869686.52582,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869690.921695,
+      "kind": "inventory_update"
+    },
+    {
+      "utc": 1795869695.5150373,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869695.5151875,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869692.4726229,
+      "source_stamps": [
+        1795869685.81616,
+        1795869685.8213818,
+        1795869685.8053901
+      ]
+    },
+    {
+      "utc": 1795869695.51523,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869695.244145,
+        1795869695.217383,
+        1795869695.2333918
+      ]
+    },
+    {
+      "utc": 1795869695.7367277,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869696.8808546,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869697.118639,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869697.5652883,
+      "kind": "inventory_update"
+    },
+    {
+      "utc": 1795869703.0861056,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869703.0862389,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869698.878623,
+      "source_stamps": [
+        1795869695.244145,
+        1795869695.217383,
+        1795869695.2333918
+      ]
+    },
+    {
+      "utc": 1795869703.08629,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869702.816118,
+        1795869702.8173668,
+        1795869702.7973812
+      ]
+    },
+    {
+      "utc": 1795869703.52753,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869704.441884,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869704.665866,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869711.731857,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869711.7319481,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869707.034623,
+      "source_stamps": [
+        1795869702.816118,
+        1795869702.8173668,
+        1795869702.7973812
+      ]
+    },
+    {
+      "utc": 1795869711.731981,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869711.468162,
+        1795869711.4453757,
+        1795869711.4613857
+      ]
+    },
+    {
+      "utc": 1795869712.1956437,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869714.02477,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869714.4926715,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869718.3589346,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869718.3591087,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869717.362623,
+      "source_stamps": [
+        1795869711.468162,
+        1795869711.4453757,
+        1795869711.4613857
+      ]
+    },
+    {
+      "utc": 1795869718.3592048,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869718.064139,
+        1795869718.077395,
+        1795869718.0934353
+      ]
+    },
+    {
+      "utc": 1795869718.8123076,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869720.8573258,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869721.0913467,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869731.1681888,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869731.1682777,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869721.8476229,
+      "source_stamps": [
+        1795869718.064139,
+        1795869718.077395,
+        1795869718.0934353
+      ]
+    },
+    {
+      "utc": 1795869731.1683109,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869730.920128,
+        1795869730.9054024,
+        1795869730.9213758
+      ]
+    },
+    {
+      "utc": 1795869731.4021618,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869734.3933852,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869735.0841227,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869749.0667562,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869749.0668612,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869735.300623,
+      "source_stamps": [
+        1795869730.920128,
+        1795869730.9054024,
+        1795869730.9213758
+      ]
+    },
+    {
+      "utc": 1795869749.066901,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869748.7961311,
+        1795869748.8013904,
+        1795869748.7813904
+      ]
+    },
+    {
+      "utc": 1795869749.518327,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869749.7463038,
+      "kind": "inventory_update"
+    },
+    {
+      "utc": 1795869751.349796,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869751.8001661,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869768.771059,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869768.7711542,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869752.925623,
+      "source_stamps": [
+        1795869748.7961311,
+        1795869748.8013904,
+        1795869748.7813904
+      ]
+    },
+    {
+      "utc": 1795869768.771197,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869768.520177,
+        1795869768.4934032,
+        1795869768.5094132
+      ]
+    },
+    {
+      "utc": 1795869769.0058684,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869772.1754587,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869772.3862555,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869774.479548,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869774.479644,
+      "kind": "reviewed",
+      "phase": "initial",
+      "returned_at": 1795869772.362623,
+      "source_stamps": [
+        1795869768.520177,
+        1795869768.4934032,
+        1795869768.5094132
+      ]
+    },
+    {
+      "utc": 1795869774.4796817,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869774.2081642,
+        1795869774.1894186,
+        1795869774.2054694
+      ]
+    },
+    {
+      "utc": 1795869774.7165816,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869780.6700783,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869780.6701772,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869778.034623,
+      "source_stamps": [
+        1795869774.2081642,
+        1795869774.1894186,
+        1795869774.2054694
+      ]
+    },
+    {
+      "utc": 1795869780.6702135,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869780.400162,
+        1795869780.4213915,
+        1795869780.4053955
+      ]
+    },
+    {
+      "utc": 1795869781.1385922,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869800.832218,
+      "kind": "inventory_update"
+    },
+    {
+      "utc": 1795869808.1106653,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869808.1107593,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869784.206623,
+      "source_stamps": [
+        1795869780.400162,
+        1795869780.4213915,
+        1795869780.4053955
+      ]
+    },
+    {
+      "utc": 1795869808.1107922,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869807.83218,
+        1795869807.8454583,
+        1795869807.8614373
+      ]
+    },
+    {
+      "utc": 1795869809.2807496,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869825.4818153,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869825.4819057,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869813.4726229,
+      "source_stamps": [
+        1795869807.83218,
+        1795869807.8454583,
+        1795869807.8614373
+      ]
+    },
+    {
+      "utc": 1795869825.4819481,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869825.2001889,
+        1795869825.2054296,
+        1795869825.2214687
+      ]
+    },
+    {
+      "utc": 1795869825.481987,
+      "kind": "inventory_update"
+    },
+    {
+      "utc": 1795869825.7119787,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869828.699225,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869829.1422694,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869844.0155947,
+      "kind": "inventory_update"
+    },
+    {
+      "utc": 1795869855.158099,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869855.1581924,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869829.362623,
+      "source_stamps": [
+        1795869825.2001889,
+        1795869825.2054296,
+        1795869825.2214687
+      ]
+    },
+    {
+      "utc": 1795869855.1582258,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869854.8882,
+        1795869854.8974764,
+        1795869854.8774366
+      ]
+    },
+    {
+      "utc": 1795869855.3901691,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869858.57875,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869858.7901704,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869863.8731122,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869863.8731964,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869859.2686229,
+      "source_stamps": [
+        1795869854.8882,
+        1795869854.8974764,
+        1795869854.8774366
+      ]
+    },
+    {
+      "utc": 1795869863.8732343,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869863.6081789,
+        1795869863.5934615,
+        1795869863.6094394
+      ]
+    },
+    {
+      "utc": 1795869864.0865283,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869877.1526153,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869877.1527145,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869866.440623,
+      "source_stamps": [
+        1795869863.6081789,
+        1795869863.5934615,
+        1795869863.6094394
+      ]
+    },
+    {
+      "utc": 1795869877.1527746,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869876.868177,
+        1795869876.8894405,
+        1795869876.8694744
+      ]
+    },
+    {
+      "utc": 1795869878.073133,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869882.1505635,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869882.150687,
+      "kind": "error",
+      "phase": "initial",
+      "returned_at": 1795869878.206623,
+      "source_stamps": [
+        1795869876.868177,
+        1795869876.8894405,
+        1795869876.8694744
+      ]
+    },
+    {
+      "utc": 1795869882.1507418,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869881.884222,
+        1795869881.8854423,
+        1795869881.901466
+      ]
+    },
+    {
+      "utc": 1795869882.619349,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869891.8244085,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869891.8245814,
+      "kind": "error",
+      "phase": "initial",
+      "returned_at": 1795869883.487623,
+      "source_stamps": [
+        1795869881.884222,
+        1795869881.8854423,
+        1795869881.901466
+      ]
+    },
+    {
+      "utc": 1795869891.8246655,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869891.5441961,
+        1795869891.5494847,
+        1795869891.5294816
+      ]
+    },
+    {
+      "utc": 1795869892.057288,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869917.245682,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869917.2457983,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869895.206623,
+      "source_stamps": [
+        1795869891.5441961,
+        1795869891.5494847,
+        1795869891.5294816
+      ]
+    },
+    {
+      "utc": 1795869917.2458386,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869916.988209,
+        1795869916.9734633,
+        1795869916.9894865
+      ]
+    },
+    {
+      "utc": 1795869918.1367762,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869919.0703974,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869919.2906609,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869927.3180325,
+      "kind": "bridge_connected"
+    },
+    {
+      "utc": 1795869927.3181362,
+      "kind": "expired",
+      "phase": "initial",
+      "returned_at": 1795869920.940623,
+      "source_stamps": [
+        1795869916.988209,
+        1795869916.9734633,
+        1795869916.9894865
+      ]
+    },
+    {
+      "utc": 1795869927.3181655,
+      "kind": "requested",
+      "phase": "initial",
+      "source_stamps": [
+        1795869927.052279,
+        1795869927.0374541,
+        1795869927.0534775
+      ]
+    },
+    {
+      "utc": 1795869927.769113,
+      "kind": "bridge_unavailable"
+    },
+    {
+      "utc": 1795869930.0222652,
+      "kind": "idle_confirmed"
+    },
+    {
+      "utc": 1795869930.0223718,
+      "kind": "client_stage_summary"
+    }
+  ]
+}

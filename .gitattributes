@@ -7,3 +7,4 @@
 *.txt text eol=lf
 Bright425Link/*.cjs -text !eol
 bright-xr-harness-records-328d325/instructions/official_a.json -text !eol
+field_pack/425_d4/** -text !eol

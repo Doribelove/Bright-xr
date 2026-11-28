@@ -1,0 +1,454 @@
+{
+  "case": 4,
+  "run": "20261128-203912-c4-8f5tjmb5",
+  "timezone": "Asia/Shanghai",
+  "type": "offline_local_replay",
+  "method": "三路源时间组帧；只使用保存的 sourceFresh 帧；相隔不超过 0.65 秒且连续满 1 秒才计稳定下限。旧版和新版接收同一组图像。表中蓝2指可见至少两块蓝色，不等价于碗中恰好两块。",
+  "original_manual_record": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/case4-manual-evidence.json",
+  "start": {
+    "note": "两碗空。桌面三红、三蓝、一绿，比官方 Case 4 多一块蓝。",
+    "frames": {
+      "head": {
+        "time": "2026-11-28T20:39:55.848",
+        "file": "head-1795869596565-1428.jpg"
+      },
+      "left": {
+        "time": "2026-11-28T20:39:55.885",
+        "file": "left-1795869596587-1428.jpg"
+      },
+      "right": {
+        "time": "2026-11-28T20:39:55.901",
+        "file": "right-1795869596604-1427.jpg"
+      }
+    }
+  },
+  "recorded_second_blue": {
+    "note": "右爪张开，薄荷碗中一红、一绿、两蓝；黄碗两红。",
+    "frames": {
+      "head": {
+        "time": "2026-11-28T20:41:38.944",
+        "file": "head-1795869699673-1634.jpg"
+      },
+      "left": {
+        "time": "2026-11-28T20:41:38.985",
+        "file": "left-1795869699698-1634.jpg"
+      },
+      "right": {
+        "time": "2026-11-28T20:41:38.997",
+        "file": "right-1795869699711-1633.jpg"
+      }
+    }
+  },
+  "second_blue_comparison": {
+    "previous_first_stable_source": "20:42:01.496",
+    "revised_first_stable_source": "20:41:39.956",
+    "revised_first_stable_received": "20:41:40.711",
+    "improvement_s": 21.54,
+    "physical_release_to_stable_source_s": 1.012,
+    "physical_release_to_stable_received_s": 1.767
+  },
+  "inventory_windows": [
+    {
+      "recording": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq",
+      "source_interval": [
+        "20:39:53",
+        "20:42:02"
+      ],
+      "synchronized_triplets": 257,
+      "added_processing_median_ms": 5.44,
+      "previous": {
+        "red1": {
+          "first": "20:40:52.900",
+          "stable_src": null,
+          "stable_received": null,
+          "frames": 1
+        },
+        "green1": {
+          "first": "20:41:59.476",
+          "stable_src": null,
+          "stable_received": null,
+          "frames": 1
+        },
+        "blue1": {
+          "first": "20:41:29.956",
+          "stable_src": "20:41:30.968",
+          "stable_received": "20:41:31.703",
+          "frames": 21
+        },
+        "blue2": {
+          "first": "20:41:56.480",
+          "stable_src": "20:42:01.496",
+          "stable_received": "20:42:02.238",
+          "frames": 6
+        }
+      },
+      "revised": {
+        "red1": {
+          "first": "20:40:38.392",
+          "stable_src": "20:40:39.400",
+          "stable_received": "20:40:40.147",
+          "frames": 143
+        },
+        "green1": {
+          "first": "20:41:01.416",
+          "stable_src": "20:41:02.424",
+          "stable_received": "20:41:03.175",
+          "frames": 103
+        },
+        "blue1": {
+          "first": "20:41:26.953",
+          "stable_src": "20:41:28.444",
+          "stable_received": "20:41:29.203",
+          "frames": 56
+        },
+        "blue2": {
+          "first": "20:41:38.944",
+          "stable_src": "20:41:39.956",
+          "stable_received": "20:41:40.711",
+          "frames": 31
+        }
+      }
+    },
+    {
+      "recording": "../../../field_pack/425_d4/local-observation-20261128204228-JaFJMq",
+      "source_interval": [
+        "20:42:28",
+        "20:43:07"
+      ],
+      "synchronized_triplets": 90,
+      "added_processing_median_ms": 5.43,
+      "previous": {
+        "red1": {
+          "first": null,
+          "stable_src": null,
+          "stable_received": null,
+          "frames": 0
+        },
+        "green1": {
+          "first": null,
+          "stable_src": null,
+          "stable_received": null,
+          "frames": 0
+        },
+        "blue1": {
+          "first": null,
+          "stable_src": null,
+          "stable_received": null,
+          "frames": 0
+        },
+        "blue2": {
+          "first": null,
+          "stable_src": null,
+          "stable_received": null,
+          "frames": 0
+        }
+      },
+      "revised": {
+        "red1": {
+          "first": "20:42:28.020",
+          "stable_src": "20:42:30.812",
+          "stable_received": "20:42:31.578",
+          "frames": 76
+        },
+        "green1": {
+          "first": "20:42:28.020",
+          "stable_src": "20:42:30.812",
+          "stable_received": "20:42:31.578",
+          "frames": 77
+        },
+        "blue1": {
+          "first": "20:42:28.020",
+          "stable_src": "20:42:30.812",
+          "stable_received": "20:42:31.578",
+          "frames": 77
+        },
+        "blue2": {
+          "first": "20:42:28.020",
+          "stable_src": "20:42:40.744",
+          "stable_received": "20:42:41.461",
+          "frames": 73
+        }
+      }
+    },
+    {
+      "recording": "../20261128-195506-c4-retry",
+      "source_interval": [
+        "19:55:06",
+        "19:56:23.700"
+      ],
+      "synchronized_triplets": 182,
+      "added_processing_median_ms": 7.44,
+      "previous": {
+        "red1": {
+          "first": "19:55:34.203",
+          "stable_src": "19:55:35.379",
+          "stable_received": "19:55:36.131",
+          "frames": 107
+        },
+        "green1": {
+          "first": null,
+          "stable_src": null,
+          "stable_received": null,
+          "frames": 0
+        },
+        "blue1": {
+          "first": null,
+          "stable_src": null,
+          "stable_received": null,
+          "frames": 0
+        },
+        "blue2": {
+          "first": null,
+          "stable_src": null,
+          "stable_received": null,
+          "frames": 0
+        }
+      },
+      "revised": {
+        "red1": {
+          "first": "19:55:34.203",
+          "stable_src": "19:55:35.379",
+          "stable_received": "19:55:36.131",
+          "frames": 107
+        },
+        "green1": {
+          "first": null,
+          "stable_src": null,
+          "stable_received": null,
+          "frames": 0
+        },
+        "blue1": {
+          "first": null,
+          "stable_src": null,
+          "stable_received": null,
+          "frames": 0
+        },
+        "blue2": {
+          "first": null,
+          "stable_src": null,
+          "stable_received": null,
+          "frames": 0
+        }
+      }
+    }
+  ],
+  "continuation": {
+    "verified_at_least_two_blue_groups": 73,
+    "groups": 90,
+    "previous_groups": 0,
+    "observed": "黄碗两红；薄荷碗三蓝、一红、一绿，超出目标四块。桌上无散块，两碗在框外。录像缺口内的入碗方式无法归因。",
+    "algorithm_claim": "检测到堆叠形状时报告至少两蓝；看不清总数时保留下限。"
+  },
+  "previous_case4_validation": "19:55:06 至 19:56:23.700，源时间同步182组。红错入的稳定时刻保持19:55:35.379，整段薄荷碗未报绿或蓝。",
+  "recovery": {
+    "active_triplets": 667,
+    "start_reference": {
+      "source": "2026-11-28T20:39:57.868+08:00",
+      "head_file": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/head-1795869598567-1432.jpg",
+      "sites_observed": 7,
+      "rule": "最后一组读到空闲且两碗确空的开场画面，作为回放起点参考。"
+    },
+    "triplets_with_observed_return_site": 8,
+    "first_plan": {
+      "source_time": "2026-11-28T20:40:39.400+08:00",
+      "received_time": "2026-11-28T20:40:40.147+08:00",
+      "policy_event": {
+        "event": "plan",
+        "source": "mint",
+        "color": "red",
+        "destination": "yellow",
+        "source_minimum": 1,
+        "source_exact": false,
+        "other_before": 1,
+        "source_s": 1795869639.4001222,
+        "reason": "wrong_color",
+        "instruction": "只从薄荷绿碗取出一块红色积木，放到黄碗并松开。",
+        "orange_was_in_bowl": false
+      },
+      "detected_bowls": {
+        "yellow": {
+          "minimum": {
+            "red": 1
+          },
+          "exact": true
+        },
+        "mint": {
+          "minimum": {
+            "red": 1
+          },
+          "exact": false
+        }
+      },
+      "grippers": {
+        "left": null,
+        "right": null
+      },
+      "free_table_site_count": 0,
+      "table_release_observed": false,
+      "frames": {
+        "head": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/head-1795869640106-1515.jpg",
+        "left": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/left-1795869640130-1515.jpg",
+        "right": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/right-1795869640147-1514.jpg"
+      }
+    },
+    "events_count": {
+      "plan": 1,
+      "waiting": 3,
+      "additional_fault": 1
+    },
+    "selected_events": [
+      {
+        "source_time": "2026-11-28T20:40:39.400+08:00",
+        "received_time": "2026-11-28T20:40:40.147+08:00",
+        "policy_event": {
+          "event": "plan",
+          "source": "mint",
+          "color": "red",
+          "destination": "yellow",
+          "source_minimum": 1,
+          "source_exact": false,
+          "other_before": 1,
+          "source_s": 1795869639.4001222,
+          "reason": "wrong_color",
+          "instruction": "只从薄荷绿碗取出一块红色积木，放到黄碗并松开。",
+          "orange_was_in_bowl": false
+        },
+        "detected_bowls": {
+          "yellow": {
+            "minimum": {
+              "red": 1
+            },
+            "exact": true
+          },
+          "mint": {
+            "minimum": {
+              "red": 1
+            },
+            "exact": false
+          }
+        },
+        "grippers": {
+          "left": null,
+          "right": null
+        },
+        "free_table_site_count": 0,
+        "table_release_observed": false,
+        "frames": {
+          "head": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/head-1795869640106-1515.jpg",
+          "left": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/left-1795869640130-1515.jpg",
+          "right": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/right-1795869640147-1514.jpg"
+        }
+      },
+      {
+        "source_time": "2026-11-28T20:40:39.905+08:00",
+        "received_time": "2026-11-28T20:40:40.646+08:00",
+        "policy_event": {
+          "event": "waiting",
+          "reason": "postcondition_occluded"
+        },
+        "detected_bowls": {
+          "yellow": {
+            "minimum": {
+              "red": 1
+            },
+            "exact": true
+          },
+          "mint": {
+            "minimum": {
+              "red": 1
+            },
+            "exact": false
+          }
+        },
+        "grippers": {
+          "left": null,
+          "right": null
+        },
+        "free_table_site_count": 0,
+        "table_release_observed": false,
+        "frames": {
+          "head": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/head-1795869640612-1516.jpg",
+          "left": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/left-1795869640627-1516.jpg",
+          "right": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/right-1795869640646-1515.jpg"
+        }
+      },
+      {
+        "source_time": "2026-11-28T20:40:52.900+08:00",
+        "received_time": "2026-11-28T20:40:53.663+08:00",
+        "policy_event": {
+          "event": "waiting",
+          "reason": "source_was_only_a_lower_bound"
+        },
+        "detected_bowls": {
+          "yellow": {
+            "minimum": {
+              "red": 1
+            },
+            "exact": true
+          },
+          "mint": {
+            "minimum": {
+              "red": 1
+            },
+            "exact": true
+          }
+        },
+        "grippers": {
+          "left": null,
+          "right": null
+        },
+        "free_table_site_count": 1,
+        "table_release_observed": false,
+        "frames": {
+          "head": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/head-1795869653619-1542.jpg",
+          "left": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/left-1795869653643-1542.jpg",
+          "right": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/right-1795869653663-1541.jpg"
+        }
+      },
+      {
+        "source_time": "2026-11-28T20:41:39.956+08:00",
+        "received_time": "2026-11-28T20:41:40.711+08:00",
+        "policy_event": {
+          "event": "additional_fault",
+          "reason": "overflow",
+          "source": "mint",
+          "color": "blue",
+          "minimum": 2,
+          "source_s": 1795869699.956188
+        },
+        "detected_bowls": {
+          "yellow": {
+            "minimum": {
+              "red": 2
+            },
+            "exact": true
+          },
+          "mint": {
+            "minimum": {
+              "blue": 2,
+              "green": 1,
+              "red": 1
+            },
+            "exact": false
+          }
+        },
+        "grippers": {
+          "left": null,
+          "right": null
+        },
+        "free_table_site_count": 0,
+        "table_release_observed": false,
+        "frames": {
+          "head": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/head-1795869700673-1636.jpg",
+          "left": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/left-1795869700698-1636.jpg",
+          "right": "../../../field_pack/425_d4/local-observation-20261128203202-07DxVq/right-1795869700711-1635.jpg"
+        }
+      }
+    ],
+    "policy": "沿用本地现场路径：Case3Gate、DeliveryRecovery、ReturnSurface。计划仅在运行态计算，桌面空位以本组画面为依据。未启用百炼。",
+    "original_recorded_outcome": "ROS 在 20:45:29.335 转4，20:45:30.236 转0。黄碗两红；薄荷碗三蓝一红一绿，框内没有碗。",
+    "recorded_verified_transfers": 0
+  },
+  "capture_gap": "主采集20:42:02到时，续录始于20:42:28，间隔约26秒。",
+  "limitations": "原轮有人手介入且实摆多一蓝。计划是离线代码在原片上得到的建议；验证取回依赖新视觉证据。"
+}
