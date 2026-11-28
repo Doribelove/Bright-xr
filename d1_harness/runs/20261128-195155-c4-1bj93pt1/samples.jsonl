@@ -1,0 +1,284 @@
+{"rxUtc": "2026-11-28T11:52:07.013Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:07.112Z", "stream": "head", "file": "head-1795866727112-1516.jpg", "sourceStamp": {"sec": 1795866726, "nanosec": 423076096}, "sourceAgeMs": 688.923828125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:07.137Z", "stream": "left", "file": "left-1795866727137-1516.jpg", "sourceStamp": {"sec": 1795866726, "nanosec": 464319812}, "sourceAgeMs": 672.68017578125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:07.140Z", "stream": "right", "file": "right-1795866727140-1516.jpg", "sourceStamp": {"sec": 1795866726, "nanosec": 444330804}, "sourceAgeMs": 695.669189453125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:07.312Z", "stream": "head", "file": "head-1795866727312-1517.jpg", "sourceStamp": {"sec": 1795866726, "nanosec": 627066880}, "sourceAgeMs": 684.93310546875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:07.313Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:07.337Z", "stream": "left", "file": "left-1795866727337-1517.jpg", "sourceStamp": {"sec": 1795866726, "nanosec": 664295942}, "sourceAgeMs": 672.7041015625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:07.340Z", "stream": "right", "file": "right-1795866727340-1517.jpg", "sourceStamp": {"sec": 1795866726, "nanosec": 644312106}, "sourceAgeMs": 695.68798828125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:07.512Z", "stream": "head", "file": "head-1795866727512-1518.jpg", "sourceStamp": {"sec": 1795866726, "nanosec": 827048960}, "sourceAgeMs": 684.950927734375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:07.537Z", "stream": "left", "file": "left-1795866727537-1518.jpg", "sourceStamp": {"sec": 1795866726, "nanosec": 864414376}, "sourceAgeMs": 672.585693359375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:07.540Z", "stream": "right", "file": "right-1795866727540-1518.jpg", "sourceStamp": {"sec": 1795866726, "nanosec": 844312435}, "sourceAgeMs": 695.6875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:07.614Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:07.713Z", "stream": "head", "file": "head-1795866727713-1519.jpg", "sourceStamp": {"sec": 1795866727, "nanosec": 31075072}, "sourceAgeMs": 681.925048828125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:07.737Z", "stream": "left", "file": "left-1795866727737-1519.jpg", "sourceStamp": {"sec": 1795866727, "nanosec": 64314683}, "sourceAgeMs": 672.685302734375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:07.740Z", "stream": "right", "file": "right-1795866727740-1519.jpg", "sourceStamp": {"sec": 1795866727, "nanosec": 44315881}, "sourceAgeMs": 695.68408203125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:07.908Z", "stream": "recording", "state": 1}
+{"rxUtc": "2026-11-28T11:52:07.913Z", "stream": "head", "file": "head-1795866727913-1520.jpg", "sourceStamp": {"sec": 1795866727, "nanosec": 231070976}, "sourceAgeMs": 681.928955078125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:07.915Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:07.938Z", "stream": "left", "file": "left-1795866727938-1520.jpg", "sourceStamp": {"sec": 1795866727, "nanosec": 264331023}, "sourceAgeMs": 673.6689453125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:07.940Z", "stream": "right", "file": "right-1795866727940-1520.jpg", "sourceStamp": {"sec": 1795866727, "nanosec": 244335945}, "sourceAgeMs": 695.6640625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:08.113Z", "stream": "head", "file": "head-1795866728113-1521.jpg", "sourceStamp": {"sec": 1795866727, "nanosec": 435047936}, "sourceAgeMs": 677.9521484375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:08.138Z", "stream": "left", "file": "left-1795866728138-1521.jpg", "sourceStamp": {"sec": 1795866727, "nanosec": 464443901}, "sourceAgeMs": 673.55615234375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:08.140Z", "stream": "right", "file": "right-1795866728140-1521.jpg", "sourceStamp": {"sec": 1795866727, "nanosec": 444348225}, "sourceAgeMs": 695.65185546875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:08.213Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:08.313Z", "stream": "head", "file": "head-1795866728313-1522.jpg", "sourceStamp": {"sec": 1795866727, "nanosec": 635076096}, "sourceAgeMs": 677.923828125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:08.338Z", "stream": "left", "file": "left-1795866728338-1522.jpg", "sourceStamp": {"sec": 1795866727, "nanosec": 664295667}, "sourceAgeMs": 673.704345703125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:08.342Z", "stream": "right", "file": "right-1795866728342-1522.jpg", "sourceStamp": {"sec": 1795866727, "nanosec": 644348538}, "sourceAgeMs": 697.6513671875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:08.513Z", "stream": "head", "file": "head-1795866728513-1523.jpg", "sourceStamp": {"sec": 1795866727, "nanosec": 839078912}, "sourceAgeMs": 673.921142578125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:08.515Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:08.537Z", "stream": "left", "file": "left-1795866728537-1523.jpg", "sourceStamp": {"sec": 1795866727, "nanosec": 860318771}, "sourceAgeMs": 676.68115234375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:08.540Z", "stream": "right", "file": "right-1795866728540-1523.jpg", "sourceStamp": {"sec": 1795866727, "nanosec": 844431195}, "sourceAgeMs": 695.56884765625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:08.713Z", "stream": "head", "file": "head-1795866728713-1524.jpg", "sourceStamp": {"sec": 1795866728, "nanosec": 39055104}, "sourceAgeMs": 673.94482421875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:08.739Z", "stream": "left", "file": "left-1795866728739-1524.jpg", "sourceStamp": {"sec": 1795866728, "nanosec": 60332001}, "sourceAgeMs": 678.66796875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:08.740Z", "stream": "right", "file": "right-1795866728740-1524.jpg", "sourceStamp": {"sec": 1795866728, "nanosec": 44321658}, "sourceAgeMs": 695.67822265625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:08.814Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:08.909Z", "stream": "recording", "state": 1}
+{"rxUtc": "2026-11-28T11:52:08.913Z", "stream": "head", "file": "head-1795866728913-1525.jpg", "sourceStamp": {"sec": 1795866728, "nanosec": 243056128}, "sourceAgeMs": 669.94384765625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:08.940Z", "stream": "left", "file": "left-1795866728940-1525.jpg", "sourceStamp": {"sec": 1795866728, "nanosec": 260315817}, "sourceAgeMs": 679.68408203125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:08.941Z", "stream": "right", "file": "right-1795866728941-1525.jpg", "sourceStamp": {"sec": 1795866728, "nanosec": 244320572}, "sourceAgeMs": 696.679443359375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:09.113Z", "stream": "head", "file": "head-1795866729113-1526.jpg", "sourceStamp": {"sec": 1795866728, "nanosec": 443038976}, "sourceAgeMs": 669.9609375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:09.115Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:09.139Z", "stream": "left", "file": "left-1795866729139-1526.jpg", "sourceStamp": {"sec": 1795866728, "nanosec": 460294100}, "sourceAgeMs": 678.705810546875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:09.141Z", "stream": "right", "file": "right-1795866729141-1526.jpg", "sourceStamp": {"sec": 1795866728, "nanosec": 444306109}, "sourceAgeMs": 696.69384765625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:09.314Z", "stream": "head", "file": "head-1795866729314-1527.jpg", "sourceStamp": {"sec": 1795866728, "nanosec": 643077120}, "sourceAgeMs": 670.9228515625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:09.339Z", "stream": "left", "file": "left-1795866729339-1527.jpg", "sourceStamp": {"sec": 1795866728, "nanosec": 660316098}, "sourceAgeMs": 678.683837890625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:09.341Z", "stream": "right", "file": "right-1795866729341-1527.jpg", "sourceStamp": {"sec": 1795866728, "nanosec": 644306475}, "sourceAgeMs": 696.693603515625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:09.415Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:09.514Z", "stream": "head", "file": "head-1795866729514-1528.jpg", "sourceStamp": {"sec": 1795866728, "nanosec": 815055872}, "sourceAgeMs": 698.944091796875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:09.540Z", "stream": "left", "file": "left-1795866729540-1528.jpg", "sourceStamp": {"sec": 1795866728, "nanosec": 860318923}, "sourceAgeMs": 679.68115234375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:09.541Z", "stream": "right", "file": "right-1795866729541-1528.jpg", "sourceStamp": {"sec": 1795866728, "nanosec": 844310142}, "sourceAgeMs": 696.68994140625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:09.714Z", "stream": "head", "file": "head-1795866729714-1529.jpg", "sourceStamp": {"sec": 1795866729, "nanosec": 15077120}, "sourceAgeMs": 698.9228515625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:09.715Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:09.740Z", "stream": "left", "file": "left-1795866729740-1529.jpg", "sourceStamp": {"sec": 1795866729, "nanosec": 60323083}, "sourceAgeMs": 679.677001953125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:09.741Z", "stream": "right", "file": "right-1795866729741-1529.jpg", "sourceStamp": {"sec": 1795866729, "nanosec": 44305672}, "sourceAgeMs": 696.6943359375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:09.909Z", "stream": "recording", "state": 1}
+{"rxUtc": "2026-11-28T11:52:09.914Z", "stream": "head", "file": "head-1795866729914-1530.jpg", "sourceStamp": {"sec": 1795866729, "nanosec": 219059968}, "sourceAgeMs": 694.93994140625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:09.939Z", "stream": "left", "file": "left-1795866729939-1530.jpg", "sourceStamp": {"sec": 1795866729, "nanosec": 260321871}, "sourceAgeMs": 678.67822265625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:09.941Z", "stream": "right", "file": "right-1795866729941-1530.jpg", "sourceStamp": {"sec": 1795866729, "nanosec": 244340601}, "sourceAgeMs": 696.659423828125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:10.017Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:10.114Z", "stream": "head", "file": "head-1795866730114-1531.jpg", "sourceStamp": {"sec": 1795866729, "nanosec": 419059968}, "sourceAgeMs": 694.93994140625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:10.139Z", "stream": "left", "file": "left-1795866730139-1531.jpg", "sourceStamp": {"sec": 1795866729, "nanosec": 460324804}, "sourceAgeMs": 678.67529296875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:10.141Z", "stream": "right", "file": "right-1795866730141-1531.jpg", "sourceStamp": {"sec": 1795866729, "nanosec": 444395698}, "sourceAgeMs": 696.604248046875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:10.314Z", "stream": "head", "file": "head-1795866730314-1532.jpg", "sourceStamp": {"sec": 1795866729, "nanosec": 623077888}, "sourceAgeMs": 690.922119140625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:10.316Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:10.340Z", "stream": "left", "file": "left-1795866730340-1532.jpg", "sourceStamp": {"sec": 1795866729, "nanosec": 660302218}, "sourceAgeMs": 679.69775390625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:10.341Z", "stream": "right", "file": "right-1795866730341-1532.jpg", "sourceStamp": {"sec": 1795866729, "nanosec": 644323121}, "sourceAgeMs": 696.6767578125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:10.514Z", "stream": "head", "file": "head-1795866730514-1533.jpg", "sourceStamp": {"sec": 1795866729, "nanosec": 823043072}, "sourceAgeMs": 690.95703125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:10.540Z", "stream": "left", "file": "left-1795866730540-1533.jpg", "sourceStamp": {"sec": 1795866729, "nanosec": 860417440}, "sourceAgeMs": 679.58251953125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:10.545Z", "stream": "right", "file": "right-1795866730545-1533.jpg", "sourceStamp": {"sec": 1795866729, "nanosec": 844428976}, "sourceAgeMs": 700.571044921875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:10.616Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:10.715Z", "stream": "head", "file": "head-1795866730715-1534.jpg", "sourceStamp": {"sec": 1795866730, "nanosec": 23081984}, "sourceAgeMs": 691.91796875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:10.740Z", "stream": "left", "file": "left-1795866730740-1534.jpg", "sourceStamp": {"sec": 1795866730, "nanosec": 60490509}, "sourceAgeMs": 679.509521484375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:10.742Z", "stream": "right", "file": "right-1795866730742-1534.jpg", "sourceStamp": {"sec": 1795866730, "nanosec": 44313379}, "sourceAgeMs": 697.6865234375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:10.909Z", "stream": "recording", "state": 1}
+{"rxUtc": "2026-11-28T11:52:10.915Z", "stream": "head", "file": "head-1795866730915-1535.jpg", "sourceStamp": {"sec": 1795866730, "nanosec": 227054080}, "sourceAgeMs": 687.94580078125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:10.916Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:10.940Z", "stream": "left", "file": "left-1795866730940-1535.jpg", "sourceStamp": {"sec": 1795866730, "nanosec": 260314594}, "sourceAgeMs": 679.685302734375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:10.943Z", "stream": "right", "file": "right-1795866730943-1535.jpg", "sourceStamp": {"sec": 1795866730, "nanosec": 244318201}, "sourceAgeMs": 698.681884765625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:11.116Z", "stream": "head", "file": "head-1795866731116-1536.jpg", "sourceStamp": {"sec": 1795866730, "nanosec": 427098112}, "sourceAgeMs": 688.90185546875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:11.142Z", "stream": "left", "file": "left-1795866731142-1536.jpg", "sourceStamp": {"sec": 1795866730, "nanosec": 460316756}, "sourceAgeMs": 681.683349609375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:11.144Z", "stream": "right", "file": "right-1795866731144-1536.jpg", "sourceStamp": {"sec": 1795866730, "nanosec": 444323734}, "sourceAgeMs": 699.67626953125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:11.216Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:11.316Z", "stream": "head", "file": "head-1795866731316-1537.jpg", "sourceStamp": {"sec": 1795866730, "nanosec": 631057920}, "sourceAgeMs": 684.942138671875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:11.340Z", "stream": "left", "file": "left-1795866731340-1537.jpg", "sourceStamp": {"sec": 1795866730, "nanosec": 660321590}, "sourceAgeMs": 679.678466796875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:11.344Z", "stream": "right", "file": "right-1795866731344-1537.jpg", "sourceStamp": {"sec": 1795866730, "nanosec": 644465116}, "sourceAgeMs": 699.534912109375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:11.515Z", "stream": "head", "file": "head-1795866731515-1538.jpg", "sourceStamp": {"sec": 1795866730, "nanosec": 831052032}, "sourceAgeMs": 683.947998046875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:11.516Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:11.540Z", "stream": "left", "file": "left-1795866731540-1538.jpg", "sourceStamp": {"sec": 1795866730, "nanosec": 860298870}, "sourceAgeMs": 679.701171875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:11.544Z", "stream": "right", "file": "right-1795866731544-1538.jpg", "sourceStamp": {"sec": 1795866730, "nanosec": 876329486}, "sourceAgeMs": 667.67041015625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:11.716Z", "stream": "head", "file": "head-1795866731716-1539.jpg", "sourceStamp": {"sec": 1795866731, "nanosec": 35122944}, "sourceAgeMs": 680.876953125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:11.741Z", "stream": "left", "file": "left-1795866731741-1539.jpg", "sourceStamp": {"sec": 1795866731, "nanosec": 60343037}, "sourceAgeMs": 680.656982421875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:11.744Z", "stream": "right", "file": "right-1795866731744-1539.jpg", "sourceStamp": {"sec": 1795866731, "nanosec": 76318392}, "sourceAgeMs": 667.681640625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:11.817Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:11.909Z", "stream": "recording", "state": 1}
+{"rxUtc": "2026-11-28T11:52:11.916Z", "stream": "head", "file": "head-1795866731916-1540.jpg", "sourceStamp": {"sec": 1795866731, "nanosec": 235057920}, "sourceAgeMs": 680.942138671875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:11.940Z", "stream": "left", "file": "left-1795866731940-1540.jpg", "sourceStamp": {"sec": 1795866731, "nanosec": 260322217}, "sourceAgeMs": 679.677734375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:11.945Z", "stream": "right", "file": "right-1795866731945-1540.jpg", "sourceStamp": {"sec": 1795866731, "nanosec": 276326266}, "sourceAgeMs": 668.673828125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:12.116Z", "stream": "head", "file": "head-1795866732116-1541.jpg", "sourceStamp": {"sec": 1795866731, "nanosec": 439086080}, "sourceAgeMs": 676.913818359375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:12.117Z", "stream": "inference", "state": 1}
+{"rxUtc": "2026-11-28T11:52:12.140Z", "stream": "left", "file": "left-1795866732140-1541.jpg", "sourceStamp": {"sec": 1795866731, "nanosec": 460312004}, "sourceAgeMs": 679.68798828125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:12.144Z", "stream": "right", "file": "right-1795866732144-1541.jpg", "sourceStamp": {"sec": 1795866731, "nanosec": 476317073}, "sourceAgeMs": 667.682861328125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:12.316Z", "stream": "head", "file": "head-1795866732316-1542.jpg", "sourceStamp": {"sec": 1795866731, "nanosec": 639084032}, "sourceAgeMs": 676.916015625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:12.341Z", "stream": "left", "file": "left-1795866732341-1542.jpg", "sourceStamp": {"sec": 1795866731, "nanosec": 660337061}, "sourceAgeMs": 680.662841796875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:12.345Z", "stream": "right", "file": "right-1795866732345-1542.jpg", "sourceStamp": {"sec": 1795866731, "nanosec": 676330503}, "sourceAgeMs": 668.66943359375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:12.420Z", "stream": "inference", "state": 1}
+{"rxUtc": "2026-11-28T11:52:12.516Z", "stream": "head", "file": "head-1795866732516-1543.jpg", "sourceStamp": {"sec": 1795866731, "nanosec": 843041024}, "sourceAgeMs": 672.958984375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:12.542Z", "stream": "left", "file": "left-1795866732542-1543.jpg", "sourceStamp": {"sec": 1795866731, "nanosec": 860341684}, "sourceAgeMs": 681.658203125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:12.546Z", "stream": "right", "file": "right-1795866732546-1543.jpg", "sourceStamp": {"sec": 1795866731, "nanosec": 844350348}, "sourceAgeMs": 701.649658203125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:12.716Z", "stream": "head", "file": "head-1795866732716-1544.jpg", "sourceStamp": {"sec": 1795866732, "nanosec": 43045888}, "sourceAgeMs": 672.9541015625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:12.718Z", "stream": "inference", "state": 1}
+{"rxUtc": "2026-11-28T11:52:12.742Z", "stream": "left", "file": "left-1795866732742-1544.jpg", "sourceStamp": {"sec": 1795866732, "nanosec": 60346438}, "sourceAgeMs": 681.653564453125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:12.745Z", "stream": "right", "file": "right-1795866732745-1544.jpg", "sourceStamp": {"sec": 1795866732, "nanosec": 76350890}, "sourceAgeMs": 668.649169921875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:12.911Z", "stream": "recording", "state": 1}
+{"rxUtc": "2026-11-28T11:52:12.917Z", "stream": "head", "file": "head-1795866732917-1545.jpg", "sourceStamp": {"sec": 1795866732, "nanosec": 247129088}, "sourceAgeMs": 669.870849609375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:12.947Z", "stream": "left", "file": "left-1795866732947-1545.jpg", "sourceStamp": {"sec": 1795866732, "nanosec": 260373411}, "sourceAgeMs": 686.626708984375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:12.949Z", "stream": "right", "file": "right-1795866732949-1545.jpg", "sourceStamp": {"sec": 1795866732, "nanosec": 276391656}, "sourceAgeMs": 672.6083984375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:13.020Z", "stream": "inference", "state": 1}
+{"rxUtc": "2026-11-28T11:52:13.118Z", "stream": "head", "file": "head-1795866733118-1546.jpg", "sourceStamp": {"sec": 1795866732, "nanosec": 447052032}, "sourceAgeMs": 670.947998046875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:13.149Z", "stream": "left", "file": "left-1795866733149-1546.jpg", "sourceStamp": {"sec": 1795866732, "nanosec": 460354247}, "sourceAgeMs": 688.645751953125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:13.150Z", "stream": "right", "file": "right-1795866733150-1546.jpg", "sourceStamp": {"sec": 1795866732, "nanosec": 444343671}, "sourceAgeMs": 705.65625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:13.318Z", "stream": "head", "file": "head-1795866733318-1547.jpg", "sourceStamp": {"sec": 1795866732, "nanosec": 615108096}, "sourceAgeMs": 702.891845703125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:13.320Z", "stream": "inference", "state": 2}
+{"rxUtc": "2026-11-28T11:52:13.344Z", "stream": "left", "file": "left-1795866733344-1547.jpg", "sourceStamp": {"sec": 1795866732, "nanosec": 660316099}, "sourceAgeMs": 683.683837890625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:13.348Z", "stream": "right", "file": "right-1795866733348-1547.jpg", "sourceStamp": {"sec": 1795866732, "nanosec": 676310190}, "sourceAgeMs": 671.689697265625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:13.517Z", "stream": "head", "file": "head-1795866733517-1548.jpg", "sourceStamp": {"sec": 1795866732, "nanosec": 819060992}, "sourceAgeMs": 697.93896484375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:13.544Z", "stream": "left", "file": "left-1795866733544-1548.jpg", "sourceStamp": {"sec": 1795866732, "nanosec": 860714205}, "sourceAgeMs": 683.285888671875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:13.547Z", "stream": "right", "file": "right-1795866733547-1548.jpg", "sourceStamp": {"sec": 1795866732, "nanosec": 876401086}, "sourceAgeMs": 670.598876953125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:13.719Z", "stream": "head", "file": "head-1795866733719-1549.jpg", "sourceStamp": {"sec": 1795866733, "nanosec": 19048960}, "sourceAgeMs": 699.950927734375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:13.744Z", "stream": "left", "file": "left-1795866733744-1549.jpg", "sourceStamp": {"sec": 1795866733, "nanosec": 60413823}, "sourceAgeMs": 683.586181640625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:13.748Z", "stream": "right", "file": "right-1795866733748-1549.jpg", "sourceStamp": {"sec": 1795866733, "nanosec": 76416505}, "sourceAgeMs": 671.58349609375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:13.909Z", "stream": "recording", "state": 1}
+{"rxUtc": "2026-11-28T11:52:13.917Z", "stream": "head", "file": "head-1795866733917-1550.jpg", "sourceStamp": {"sec": 1795866733, "nanosec": 223054080}, "sourceAgeMs": 693.94580078125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:13.945Z", "stream": "left", "file": "left-1795866733945-1550.jpg", "sourceStamp": {"sec": 1795866733, "nanosec": 260298904}, "sourceAgeMs": 684.701171875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:13.948Z", "stream": "right", "file": "right-1795866733948-1550.jpg", "sourceStamp": {"sec": 1795866733, "nanosec": 276341964}, "sourceAgeMs": 671.657958984375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:14.118Z", "stream": "head", "file": "head-1795866734118-1551.jpg", "sourceStamp": {"sec": 1795866733, "nanosec": 423041024}, "sourceAgeMs": 694.958984375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:14.145Z", "stream": "left", "file": "left-1795866734145-1551.jpg", "sourceStamp": {"sec": 1795866733, "nanosec": 460326700}, "sourceAgeMs": 684.67333984375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:14.148Z", "stream": "right", "file": "right-1795866734148-1551.jpg", "sourceStamp": {"sec": 1795866733, "nanosec": 476315235}, "sourceAgeMs": 671.684814453125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:14.318Z", "stream": "head", "file": "head-1795866734318-1552.jpg", "sourceStamp": {"sec": 1795866733, "nanosec": 627075072}, "sourceAgeMs": 690.925048828125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:14.344Z", "stream": "left", "file": "left-1795866734344-1552.jpg", "sourceStamp": {"sec": 1795866733, "nanosec": 660307430}, "sourceAgeMs": 683.692626953125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:14.349Z", "stream": "right", "file": "right-1795866734349-1552.jpg", "sourceStamp": {"sec": 1795866733, "nanosec": 676307430}, "sourceAgeMs": 672.692626953125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:14.518Z", "stream": "head", "file": "head-1795866734518-1553.jpg", "sourceStamp": {"sec": 1795866733, "nanosec": 827087104}, "sourceAgeMs": 690.912841796875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:14.545Z", "stream": "left", "file": "left-1795866734545-1553.jpg", "sourceStamp": {"sec": 1795866733, "nanosec": 860338789}, "sourceAgeMs": 684.6611328125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:14.549Z", "stream": "right", "file": "right-1795866734549-1553.jpg", "sourceStamp": {"sec": 1795866733, "nanosec": 876322943}, "sourceAgeMs": 672.677001953125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:14.718Z", "stream": "head", "file": "head-1795866734718-1554.jpg", "sourceStamp": {"sec": 1795866734, "nanosec": 31077888}, "sourceAgeMs": 686.922119140625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:14.745Z", "stream": "left", "file": "left-1795866734745-1554.jpg", "sourceStamp": {"sec": 1795866734, "nanosec": 60359171}, "sourceAgeMs": 684.640869140625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:14.749Z", "stream": "right", "file": "right-1795866734749-1554.jpg", "sourceStamp": {"sec": 1795866734, "nanosec": 76316297}, "sourceAgeMs": 672.68359375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:14.910Z", "stream": "recording", "state": 1}
+{"rxUtc": "2026-11-28T11:52:14.918Z", "stream": "head", "file": "head-1795866734918-1555.jpg", "sourceStamp": {"sec": 1795866734, "nanosec": 231084032}, "sourceAgeMs": 686.916015625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:14.945Z", "stream": "left", "file": "left-1795866734945-1555.jpg", "sourceStamp": {"sec": 1795866734, "nanosec": 260320782}, "sourceAgeMs": 684.67919921875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:14.949Z", "stream": "right", "file": "right-1795866734949-1555.jpg", "sourceStamp": {"sec": 1795866734, "nanosec": 276316822}, "sourceAgeMs": 672.68310546875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:15.118Z", "stream": "head", "file": "head-1795866735118-1556.jpg", "sourceStamp": {"sec": 1795866734, "nanosec": 435087104}, "sourceAgeMs": 682.912841796875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:15.145Z", "stream": "left", "file": "left-1795866735145-1556.jpg", "sourceStamp": {"sec": 1795866734, "nanosec": 460339461}, "sourceAgeMs": 684.66064453125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:15.149Z", "stream": "right", "file": "right-1795866735149-1556.jpg", "sourceStamp": {"sec": 1795866734, "nanosec": 476347311}, "sourceAgeMs": 672.652587890625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:15.318Z", "stream": "head", "file": "head-1795866735318-1557.jpg", "sourceStamp": {"sec": 1795866734, "nanosec": 635122944}, "sourceAgeMs": 682.876953125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:15.344Z", "stream": "left", "file": "left-1795866735344-1557.jpg", "sourceStamp": {"sec": 1795866734, "nanosec": 660311421}, "sourceAgeMs": 683.6884765625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:15.349Z", "stream": "right", "file": "right-1795866735349-1557.jpg", "sourceStamp": {"sec": 1795866734, "nanosec": 676353393}, "sourceAgeMs": 672.646728515625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:15.421Z", "stream": "inference", "state": 4}
+{"rxUtc": "2026-11-28T11:52:15.519Z", "stream": "head", "file": "head-1795866735519-1558.jpg", "sourceStamp": {"sec": 1795866734, "nanosec": 839070976}, "sourceAgeMs": 679.928955078125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:15.545Z", "stream": "left", "file": "left-1795866735545-1558.jpg", "sourceStamp": {"sec": 1795866734, "nanosec": 860304584}, "sourceAgeMs": 684.6953125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:15.549Z", "stream": "right", "file": "right-1795866735549-1558.jpg", "sourceStamp": {"sec": 1795866734, "nanosec": 876323928}, "sourceAgeMs": 672.676025390625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:15.719Z", "stream": "head", "file": "head-1795866735719-1559.jpg", "sourceStamp": {"sec": 1795866735, "nanosec": 39058944}, "sourceAgeMs": 679.941162109375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:15.720Z", "stream": "inference", "state": 4}
+{"rxUtc": "2026-11-28T11:52:15.745Z", "stream": "left", "file": "left-1795866735745-1559.jpg", "sourceStamp": {"sec": 1795866735, "nanosec": 60299587}, "sourceAgeMs": 684.700439453125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:15.749Z", "stream": "right", "file": "right-1795866735749-1559.jpg", "sourceStamp": {"sec": 1795866735, "nanosec": 76313954}, "sourceAgeMs": 672.68603515625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:15.909Z", "stream": "recording", "state": 1}
+{"rxUtc": "2026-11-28T11:52:15.919Z", "stream": "head", "file": "head-1795866735919-1560.jpg", "sourceStamp": {"sec": 1795866735, "nanosec": 243101952}, "sourceAgeMs": 675.89794921875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:15.945Z", "stream": "left", "file": "left-1795866735945-1560.jpg", "sourceStamp": {"sec": 1795866735, "nanosec": 260309554}, "sourceAgeMs": 684.6904296875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:15.950Z", "stream": "right", "file": "right-1795866735950-1560.jpg", "sourceStamp": {"sec": 1795866735, "nanosec": 276319380}, "sourceAgeMs": 673.6806640625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:16.021Z", "stream": "inference", "state": 4}
+{"rxUtc": "2026-11-28T11:52:16.120Z", "stream": "head", "file": "head-1795866736120-1561.jpg", "sourceStamp": {"sec": 1795866735, "nanosec": 443069952}, "sourceAgeMs": 676.929931640625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:16.145Z", "stream": "left", "file": "left-1795866736145-1561.jpg", "sourceStamp": {"sec": 1795866735, "nanosec": 460313768}, "sourceAgeMs": 684.686279296875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:16.149Z", "stream": "right", "file": "right-1795866736149-1561.jpg", "sourceStamp": {"sec": 1795866735, "nanosec": 476322242}, "sourceAgeMs": 672.677734375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:16.320Z", "stream": "head", "file": "head-1795866736320-1562.jpg", "sourceStamp": {"sec": 1795866735, "nanosec": 647060992}, "sourceAgeMs": 672.93896484375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:16.322Z", "stream": "inference", "state": 4}
+{"rxUtc": "2026-11-28T11:52:16.345Z", "stream": "left", "file": "left-1795866736345-1562.jpg", "sourceStamp": {"sec": 1795866735, "nanosec": 660364472}, "sourceAgeMs": 684.635498046875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:16.349Z", "stream": "right", "file": "right-1795866736349-1562.jpg", "sourceStamp": {"sec": 1795866735, "nanosec": 676357897}, "sourceAgeMs": 672.64208984375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:16.520Z", "stream": "head", "file": "head-1795866736520-1563.jpg", "sourceStamp": {"sec": 1795866735, "nanosec": 847059968}, "sourceAgeMs": 672.93994140625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:16.545Z", "stream": "left", "file": "left-1795866736545-1563.jpg", "sourceStamp": {"sec": 1795866735, "nanosec": 860341442}, "sourceAgeMs": 684.658447265625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:16.549Z", "stream": "right", "file": "right-1795866736549-1563.jpg", "sourceStamp": {"sec": 1795866735, "nanosec": 876342112}, "sourceAgeMs": 672.657958984375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:16.622Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:16.720Z", "stream": "head", "file": "head-1795866736720-1564.jpg", "sourceStamp": {"sec": 1795866736, "nanosec": 51053056}, "sourceAgeMs": 668.947021484375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:16.745Z", "stream": "left", "file": "left-1795866736745-1564.jpg", "sourceStamp": {"sec": 1795866736, "nanosec": 60298642}, "sourceAgeMs": 684.701416015625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:16.750Z", "stream": "right", "file": "right-1795866736750-1564.jpg", "sourceStamp": {"sec": 1795866736, "nanosec": 76400822}, "sourceAgeMs": 673.59912109375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:16.909Z", "stream": "recording", "state": 1}
+{"rxUtc": "2026-11-28T11:52:16.920Z", "stream": "head", "file": "head-1795866736920-1565.jpg", "sourceStamp": {"sec": 1795866736, "nanosec": 251091968}, "sourceAgeMs": 668.907958984375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:16.921Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:16.945Z", "stream": "left", "file": "left-1795866736945-1565.jpg", "sourceStamp": {"sec": 1795866736, "nanosec": 260322580}, "sourceAgeMs": 684.677490234375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:16.950Z", "stream": "right", "file": "right-1795866736950-1565.jpg", "sourceStamp": {"sec": 1795866736, "nanosec": 276342061}, "sourceAgeMs": 673.657958984375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:17.120Z", "stream": "head", "file": "head-1795866737120-1566.jpg", "sourceStamp": {"sec": 1795866736, "nanosec": 419098880}, "sourceAgeMs": 700.901123046875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:17.145Z", "stream": "left", "file": "left-1795866737145-1566.jpg", "sourceStamp": {"sec": 1795866736, "nanosec": 460317733}, "sourceAgeMs": 684.682373046875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:17.150Z", "stream": "right", "file": "right-1795866737150-1566.jpg", "sourceStamp": {"sec": 1795866736, "nanosec": 476311796}, "sourceAgeMs": 673.688232421875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:17.225Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:17.321Z", "stream": "head", "file": "head-1795866737321-1567.jpg", "sourceStamp": {"sec": 1795866736, "nanosec": 623122944}, "sourceAgeMs": 697.876953125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:17.346Z", "stream": "left", "file": "left-1795866737346-1567.jpg", "sourceStamp": {"sec": 1795866736, "nanosec": 660331581}, "sourceAgeMs": 685.66845703125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:17.350Z", "stream": "right", "file": "right-1795866737350-1567.jpg", "sourceStamp": {"sec": 1795866736, "nanosec": 676323043}, "sourceAgeMs": 673.677001953125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:17.521Z", "stream": "head", "file": "head-1795866737521-1568.jpg", "sourceStamp": {"sec": 1795866736, "nanosec": 823051008}, "sourceAgeMs": 697.948974609375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:17.523Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:17.546Z", "stream": "left", "file": "left-1795866737546-1568.jpg", "sourceStamp": {"sec": 1795866736, "nanosec": 860311843}, "sourceAgeMs": 685.688232421875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:17.550Z", "stream": "right", "file": "right-1795866737550-1568.jpg", "sourceStamp": {"sec": 1795866736, "nanosec": 872342812}, "sourceAgeMs": 677.6572265625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:17.720Z", "stream": "head", "file": "head-1795866737720-1569.jpg", "sourceStamp": {"sec": 1795866737, "nanosec": 27115008}, "sourceAgeMs": 692.885009765625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:17.746Z", "stream": "left", "file": "left-1795866737746-1569.jpg", "sourceStamp": {"sec": 1795866737, "nanosec": 60309653}, "sourceAgeMs": 685.6904296875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:17.750Z", "stream": "right", "file": "right-1795866737750-1569.jpg", "sourceStamp": {"sec": 1795866737, "nanosec": 72341994}, "sourceAgeMs": 677.657958984375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:17.823Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:17.910Z", "stream": "recording", "state": 1}
+{"rxUtc": "2026-11-28T11:52:17.921Z", "stream": "head", "file": "head-1795866737921-1570.jpg", "sourceStamp": {"sec": 1795866737, "nanosec": 227056896}, "sourceAgeMs": 693.943115234375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:17.947Z", "stream": "left", "file": "left-1795866737947-1570.jpg", "sourceStamp": {"sec": 1795866737, "nanosec": 260330113}, "sourceAgeMs": 686.669921875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:17.951Z", "stream": "right", "file": "right-1795866737951-1570.jpg", "sourceStamp": {"sec": 1795866737, "nanosec": 272304412}, "sourceAgeMs": 678.695556640625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:18.121Z", "stream": "head", "file": "head-1795866738121-1571.jpg", "sourceStamp": {"sec": 1795866737, "nanosec": 431159040}, "sourceAgeMs": 689.841064453125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:18.123Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:18.147Z", "stream": "left", "file": "left-1795866738147-1571.jpg", "sourceStamp": {"sec": 1795866737, "nanosec": 460311052}, "sourceAgeMs": 686.68896484375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:18.151Z", "stream": "right", "file": "right-1795866738151-1571.jpg", "sourceStamp": {"sec": 1795866737, "nanosec": 472329556}, "sourceAgeMs": 678.67041015625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:18.321Z", "stream": "head", "file": "head-1795866738321-1572.jpg", "sourceStamp": {"sec": 1795866737, "nanosec": 631086080}, "sourceAgeMs": 689.913818359375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:18.347Z", "stream": "left", "file": "left-1795866738347-1572.jpg", "sourceStamp": {"sec": 1795866737, "nanosec": 660397880}, "sourceAgeMs": 686.60205078125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:18.351Z", "stream": "right", "file": "right-1795866738351-1572.jpg", "sourceStamp": {"sec": 1795866737, "nanosec": 672306607}, "sourceAgeMs": 678.693359375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:18.424Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:18.521Z", "stream": "head", "file": "head-1795866738521-1573.jpg", "sourceStamp": {"sec": 1795866737, "nanosec": 835054080}, "sourceAgeMs": 685.94580078125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:18.547Z", "stream": "left", "file": "left-1795866738547-1573.jpg", "sourceStamp": {"sec": 1795866737, "nanosec": 860319604}, "sourceAgeMs": 686.680419921875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:18.552Z", "stream": "right", "file": "right-1795866738552-1573.jpg", "sourceStamp": {"sec": 1795866737, "nanosec": 872490182}, "sourceAgeMs": 679.509765625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:18.721Z", "stream": "head", "file": "head-1795866738721-1574.jpg", "sourceStamp": {"sec": 1795866738, "nanosec": 35053056}, "sourceAgeMs": 685.947021484375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:18.724Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:18.747Z", "stream": "left", "file": "left-1795866738747-1574.jpg", "sourceStamp": {"sec": 1795866738, "nanosec": 60431976}, "sourceAgeMs": 686.568115234375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:18.751Z", "stream": "right", "file": "right-1795866738751-1574.jpg", "sourceStamp": {"sec": 1795866738, "nanosec": 72403993}, "sourceAgeMs": 678.595947265625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:18.910Z", "stream": "recording", "state": 1}
+{"rxUtc": "2026-11-28T11:52:18.921Z", "stream": "head", "file": "head-1795866738921-1575.jpg", "sourceStamp": {"sec": 1795866738, "nanosec": 239109120}, "sourceAgeMs": 681.890869140625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:18.947Z", "stream": "left", "file": "left-1795866738947-1575.jpg", "sourceStamp": {"sec": 1795866738, "nanosec": 260325678}, "sourceAgeMs": 686.67431640625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:18.952Z", "stream": "right", "file": "right-1795866738952-1575.jpg", "sourceStamp": {"sec": 1795866738, "nanosec": 272309398}, "sourceAgeMs": 679.690673828125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:19.024Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:19.121Z", "stream": "head", "file": "head-1795866739121-1576.jpg", "sourceStamp": {"sec": 1795866738, "nanosec": 439148032}, "sourceAgeMs": 681.85205078125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:19.147Z", "stream": "left", "file": "left-1795866739147-1576.jpg", "sourceStamp": {"sec": 1795866738, "nanosec": 460337399}, "sourceAgeMs": 686.66259765625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:19.151Z", "stream": "right", "file": "right-1795866739151-1576.jpg", "sourceStamp": {"sec": 1795866738, "nanosec": 472350726}, "sourceAgeMs": 678.649169921875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:19.321Z", "stream": "head", "file": "head-1795866739321-1577.jpg", "sourceStamp": {"sec": 1795866738, "nanosec": 643081984}, "sourceAgeMs": 677.91796875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:19.324Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:19.348Z", "stream": "left", "file": "left-1795866739348-1577.jpg", "sourceStamp": {"sec": 1795866738, "nanosec": 660330392}, "sourceAgeMs": 687.669677734375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:19.352Z", "stream": "right", "file": "right-1795866739352-1577.jpg", "sourceStamp": {"sec": 1795866738, "nanosec": 672307006}, "sourceAgeMs": 679.693115234375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:19.521Z", "stream": "head", "file": "head-1795866739521-1578.jpg", "sourceStamp": {"sec": 1795866738, "nanosec": 843076096}, "sourceAgeMs": 677.923828125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:19.548Z", "stream": "left", "file": "left-1795866739548-1578.jpg", "sourceStamp": {"sec": 1795866738, "nanosec": 860447692}, "sourceAgeMs": 687.55224609375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:19.552Z", "stream": "right", "file": "right-1795866739552-1578.jpg", "sourceStamp": {"sec": 1795866738, "nanosec": 872301599}, "sourceAgeMs": 679.698486328125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:19.625Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:19.721Z", "stream": "head", "file": "head-1795866739721-1579.jpg", "sourceStamp": {"sec": 1795866739, "nanosec": 47084032}, "sourceAgeMs": 673.916015625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:19.748Z", "stream": "left", "file": "left-1795866739748-1579.jpg", "sourceStamp": {"sec": 1795866739, "nanosec": 60306443}, "sourceAgeMs": 687.693603515625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:19.752Z", "stream": "right", "file": "right-1795866739752-1579.jpg", "sourceStamp": {"sec": 1795866739, "nanosec": 72323733}, "sourceAgeMs": 679.67626953125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:19.909Z", "stream": "recording", "state": 1}
+{"rxUtc": "2026-11-28T11:52:19.922Z", "stream": "head", "file": "head-1795866739922-1580.jpg", "sourceStamp": {"sec": 1795866739, "nanosec": 247078912}, "sourceAgeMs": 674.921142578125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:19.925Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:19.948Z", "stream": "left", "file": "left-1795866739948-1580.jpg", "sourceStamp": {"sec": 1795866739, "nanosec": 256418883}, "sourceAgeMs": 691.5810546875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:19.952Z", "stream": "right", "file": "right-1795866739952-1580.jpg", "sourceStamp": {"sec": 1795866739, "nanosec": 272316264}, "sourceAgeMs": 679.683837890625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:20.122Z", "stream": "head", "file": "head-1795866740122-1581.jpg", "sourceStamp": {"sec": 1795866739, "nanosec": 451048960}, "sourceAgeMs": 670.950927734375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:20.147Z", "stream": "left", "file": "left-1795866740147-1581.jpg", "sourceStamp": {"sec": 1795866739, "nanosec": 456436208}, "sourceAgeMs": 690.563720703125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:20.152Z", "stream": "right", "file": "right-1795866740152-1581.jpg", "sourceStamp": {"sec": 1795866739, "nanosec": 472351943}, "sourceAgeMs": 679.64794921875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:20.225Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:20.323Z", "stream": "head", "file": "head-1795866740323-1582.jpg", "sourceStamp": {"sec": 1795866739, "nanosec": 651056128}, "sourceAgeMs": 671.94384765625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:20.348Z", "stream": "left", "file": "left-1795866740348-1582.jpg", "sourceStamp": {"sec": 1795866739, "nanosec": 656309018}, "sourceAgeMs": 691.69091796875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:20.352Z", "stream": "right", "file": "right-1795866740352-1582.jpg", "sourceStamp": {"sec": 1795866739, "nanosec": 672308738}, "sourceAgeMs": 679.691162109375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:20.524Z", "stream": "head", "file": "head-1795866740524-1583.jpg", "sourceStamp": {"sec": 1795866739, "nanosec": 819066880}, "sourceAgeMs": 704.93310546875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:20.526Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:20.548Z", "stream": "left", "file": "left-1795866740548-1583.jpg", "sourceStamp": {"sec": 1795866739, "nanosec": 856310173}, "sourceAgeMs": 691.68994140625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:20.552Z", "stream": "right", "file": "right-1795866740552-1583.jpg", "sourceStamp": {"sec": 1795866739, "nanosec": 872312065}, "sourceAgeMs": 679.68798828125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:20.724Z", "stream": "head", "file": "head-1795866740724-1584.jpg", "sourceStamp": {"sec": 1795866740, "nanosec": 55054080}, "sourceAgeMs": 668.94580078125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:20.748Z", "stream": "left", "file": "left-1795866740748-1584.jpg", "sourceStamp": {"sec": 1795866740, "nanosec": 56301782}, "sourceAgeMs": 691.6982421875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:20.752Z", "stream": "right", "file": "right-1795866740752-1584.jpg", "sourceStamp": {"sec": 1795866740, "nanosec": 72307305}, "sourceAgeMs": 679.692626953125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:20.825Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:20.909Z", "stream": "recording", "state": 1}
+{"rxUtc": "2026-11-28T11:52:20.924Z", "stream": "head", "file": "head-1795866740924-1585.jpg", "sourceStamp": {"sec": 1795866740, "nanosec": 223055872}, "sourceAgeMs": 700.944091796875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:20.948Z", "stream": "left", "file": "left-1795866740948-1585.jpg", "sourceStamp": {"sec": 1795866740, "nanosec": 256313280}, "sourceAgeMs": 691.686767578125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:20.952Z", "stream": "right", "file": "right-1795866740952-1585.jpg", "sourceStamp": {"sec": 1795866740, "nanosec": 272335624}, "sourceAgeMs": 679.664306640625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:21.124Z", "stream": "head", "file": "head-1795866741124-1586.jpg", "sourceStamp": {"sec": 1795866740, "nanosec": 427070976}, "sourceAgeMs": 696.928955078125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:21.125Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:21.148Z", "stream": "left", "file": "left-1795866741148-1586.jpg", "sourceStamp": {"sec": 1795866740, "nanosec": 456324714}, "sourceAgeMs": 691.67529296875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:21.152Z", "stream": "right", "file": "right-1795866741152-1586.jpg", "sourceStamp": {"sec": 1795866740, "nanosec": 472311466}, "sourceAgeMs": 679.6884765625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:21.324Z", "stream": "head", "file": "head-1795866741324-1587.jpg", "sourceStamp": {"sec": 1795866740, "nanosec": 627096064}, "sourceAgeMs": 696.904052734375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:21.348Z", "stream": "left", "file": "left-1795866741348-1587.jpg", "sourceStamp": {"sec": 1795866740, "nanosec": 656429226}, "sourceAgeMs": 691.57080078125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:21.352Z", "stream": "right", "file": "right-1795866741352-1587.jpg", "sourceStamp": {"sec": 1795866740, "nanosec": 672335193}, "sourceAgeMs": 679.664794921875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:21.425Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:21.524Z", "stream": "head", "file": "head-1795866741524-1588.jpg", "sourceStamp": {"sec": 1795866740, "nanosec": 831086080}, "sourceAgeMs": 692.913818359375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:21.549Z", "stream": "left", "file": "left-1795866741549-1588.jpg", "sourceStamp": {"sec": 1795866740, "nanosec": 856336121}, "sourceAgeMs": 692.663818359375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:21.553Z", "stream": "right", "file": "right-1795866741553-1588.jpg", "sourceStamp": {"sec": 1795866740, "nanosec": 872406450}, "sourceAgeMs": 680.593505859375, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:21.724Z", "stream": "head", "file": "head-1795866741724-1589.jpg", "sourceStamp": {"sec": 1795866741, "nanosec": 31055104}, "sourceAgeMs": 692.94482421875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:21.725Z", "stream": "inference", "state": 0}
+{"rxUtc": "2026-11-28T11:52:21.749Z", "stream": "left", "file": "left-1795866741749-1589.jpg", "sourceStamp": {"sec": 1795866741, "nanosec": 56727917}, "sourceAgeMs": 692.27197265625, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:21.753Z", "stream": "right", "file": "right-1795866741753-1589.jpg", "sourceStamp": {"sec": 1795866741, "nanosec": 72526754}, "sourceAgeMs": 680.47314453125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:21.909Z", "stream": "recording", "state": 1}
+{"rxUtc": "2026-11-28T11:52:21.924Z", "stream": "head", "file": "head-1795866741924-1590.jpg", "sourceStamp": {"sec": 1795866741, "nanosec": 235054080}, "sourceAgeMs": 688.94580078125, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:21.949Z", "stream": "left", "file": "left-1795866741949-1590.jpg", "sourceStamp": {"sec": 1795866741, "nanosec": 256311750}, "sourceAgeMs": 692.688232421875, "sourceFresh": true, "cameraEpoch": 1}
+{"rxUtc": "2026-11-28T11:52:21.953Z", "stream": "right", "file": "right-1795866741953-1590.jpg", "sourceStamp": {"sec": 1795866741, "nanosec": 272345547}, "sourceAgeMs": 680.654541015625, "sourceFresh": true, "cameraEpoch": 1}

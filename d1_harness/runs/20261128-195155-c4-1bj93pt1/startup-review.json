@@ -1,0 +1,21 @@
+{
+  "case": 4,
+  "container_run": "20261128-195155-c4-1bj93pt1",
+  "capture": "local-observation-20261128194703-CiquiR",
+  "window_utc": [
+    "2026-11-28T11:52:07.013Z",
+    "2026-11-28T11:52:21.953Z"
+  ],
+  "classification": "启动中止",
+  "client_elapsed_s": 4.8,
+  "reported_by_client": "硬件使能阶段 → 请求控制模式 1 → 请求控制模式 6 → 官方 Client 报告运行中",
+  "harness_observed_state3": false,
+  "monitor_inference_gap_utc": [
+    "2026-11-28T11:52:13.320Z",
+    "2026-11-28T11:52:15.421Z"
+  ],
+  "monitor_gap_s": 2.101,
+  "idle_received_utc": "2026-11-28T11:52:16.622Z",
+  "other_evidence": "三路画面持续更新，录制状态持续回报；停后两碗与交付框均空。",
+  "stop_reason": "425本轮终端报告超过2秒未收到新推理状态后停止，随后收到两次新空闲状态。"
+}
