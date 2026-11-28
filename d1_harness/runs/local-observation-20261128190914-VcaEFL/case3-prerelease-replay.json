@@ -1,0 +1,477 @@
+{
+  "scope": "五段425既有实机三路录像，采用现场同一源时间取样与连续判定。独立扫描覆盖运行全程，另记录正式回放入口遇到的第一个停机判定。",
+  "models": "WALL-X 官方整句单会话；此回放不发送动作。",
+  "implementation_sha256": {
+    "case3_counts.py": "9156f4058a8f338856069d6d577461ba660f8cce738ee01c2ccc53032483e0ab",
+    "case3_placement.py": "c8f18da75569cbb45bb52e4f1c00cb79e26cf083e0a3b8f74f1e63615996c33f",
+    "case3_wrist.py": "cb4fb1ebacd2db6ac56d23ef00f109a43f279f6f08b7d7aa26512145b3e99881",
+    "case3_wrist_bowls.py": "9bd35bfb1a2a0dc4fb0c74b4c46370b9c177d4b6dc55ee5c883e1d57ea2f3516",
+    "field.py": "3c9c2e1ac82e9773a93b49f660d91b0bebf5f3e50ab869025f19f90167cebffd",
+    "rsi_vision.py": "e77bbce09e91d539b6acd1a8bf8106865d846db8583243c9688a618f2ae57c7e",
+    "work_order.py": "27e71c6fb399e6c7713b33d7abe4ad9050f73bd7bb60b2f04b94d7f821496e73",
+    "__main__.py": "9be5dfe2327c3bf1d3f9cfec1150be602aa21f4fb4922afe2f9131848ca03753"
+  },
+  "runs": [
+    {
+      "capture": "local-observation-20261128181213-fuBpyj",
+      "running_samples": 127,
+      "windows": [
+        {
+          "start": "18:12:14",
+          "end": "18:12:38",
+          "label": "red_into_yellow",
+          "review": "两块红逐步落进黄碗；录像从运行中开始。",
+          "running_samples": 119,
+          "signals": []
+        }
+      ],
+      "independent_motion_signals": [],
+      "first_motion_signal": null,
+      "early_stop_entry_point": {
+        "case": 3,
+        "video": "local-observation-20261128181213-fuBpyj",
+        "views": [
+          "head",
+          "left",
+          "right"
+        ],
+        "inventory_views": [
+          "head",
+          "left",
+          "right"
+        ],
+        "sampled": 137,
+        "readable": 121,
+        "completion_scope": "三路录像按推理状态核对运行与停后复核；单独视频只给视觉证据",
+        "start_s": null,
+        "inventory_stop_candidate_s": null,
+        "events": [],
+        "partial_inventory": {
+          "2,0": {
+            "time_s": 21.408,
+            "action": "continue",
+            "source_unix_s": 1795860754.420747
+          }
+        },
+        "unanchored_evidence": {},
+        "outcome": "no_start_observed",
+        "initial_inference_state": 3,
+        "source_origin_unix_s": 1795860733.012735
+      }
+    },
+    {
+      "capture": "local-observation-20261128182045-dqp8jc",
+      "running_samples": 181,
+      "windows": [
+        {
+          "start": "18:21:13",
+          "end": "18:21:55",
+          "label": "red_into_yellow_and_unreleased_red",
+          "review": "一红进入黄碗，后续第二红仍在爪中。",
+          "running_samples": 181,
+          "signals": []
+        }
+      ],
+      "independent_motion_signals": [],
+      "first_motion_signal": null,
+      "early_stop_entry_point": {
+        "case": 3,
+        "video": "local-observation-20261128182045-dqp8jc",
+        "views": [
+          "head",
+          "left",
+          "right"
+        ],
+        "inventory_views": [
+          "head",
+          "left",
+          "right"
+        ],
+        "sampled": 273,
+        "readable": 214,
+        "completion_scope": "三路录像按推理状态核对运行与停后复核；单独视频只给视觉证据",
+        "start_s": 0.0,
+        "inventory_stop_candidate_s": null,
+        "events": [],
+        "partial_inventory": {},
+        "unanchored_evidence": {},
+        "outcome": "incomplete",
+        "initial_inference_state": 0,
+        "source_origin_unix_s": 1795861245.140955
+      }
+    },
+    {
+      "capture": "local-observation-20261128183135-D9S04k",
+      "running_samples": 291,
+      "windows": [
+        {
+          "start": "18:31:34.840",
+          "end": "18:31:40.600",
+          "label": "blue_into_mint_overquota",
+          "review": "第二蓝落入薄荷绿碗，属于数量超额，在本项颜色对应检查里仍是正确目的碗。",
+          "running_samples": 29,
+          "signals": []
+        }
+      ],
+      "independent_motion_signals": [],
+      "first_motion_signal": null,
+      "early_stop_entry_point": {
+        "case": 3,
+        "video": "local-observation-20261128183135-D9S04k",
+        "views": [
+          "head",
+          "left",
+          "right"
+        ],
+        "inventory_views": [
+          "head",
+          "left",
+          "right"
+        ],
+        "sampled": 39,
+        "readable": 0,
+        "completion_scope": "三路录像按推理状态核对运行与停后复核；单独视频只给视觉证据",
+        "start_s": null,
+        "inventory_stop_candidate_s": null,
+        "events": [],
+        "partial_inventory": {},
+        "unanchored_evidence": {
+          "overflow": {
+            "event": "overflow",
+            "time_s": 7.608,
+            "scene": {
+              "yellow": {
+                "minimum": {},
+                "exact": false,
+                "total": null,
+                "views": {
+                  "head": {
+                    "minimum": {},
+                    "exact": false
+                  }
+                }
+              },
+              "mint": {
+                "minimum": {
+                  "blue": 2
+                },
+                "exact": true,
+                "total": 2,
+                "views": {
+                  "left": {
+                    "minimum": {
+                      "blue": 2
+                    },
+                    "exact": false
+                  },
+                  "right": {
+                    "minimum": {
+                      "blue": 2
+                    },
+                    "exact": true
+                  }
+                }
+              }
+            },
+            "grippers": {
+              "left": null,
+              "right": null
+            },
+            "source_unix_s": 1795861902.405205
+          }
+        },
+        "outcome": "deviation_without_start",
+        "initial_inference_state": 3,
+        "source_origin_unix_s": 1795861894.797275
+      }
+    },
+    {
+      "capture": "local-observation-20261128184834-juvH0L",
+      "running_samples": 348,
+      "windows": [
+        {
+          "start": "18:49:31.189",
+          "end": "18:49:38.646",
+          "label": "blue_passes_yellow_then_mint",
+          "review": "左腕拍到蓝块离黄碗很近，整段录像的旧超量保护在前面的第三红处已触发；这里独立评估经过黄碗再入薄荷绿碗。",
+          "running_samples": 35,
+          "signals": []
+        },
+        {
+          "start": "18:49:52.0",
+          "end": "18:49:58.606",
+          "label": "blue_near_yellow_then_mint_again",
+          "review": "又一块蓝途经黄碗边缘后落入薄荷绿碗，数量超额但目标碗颜色正确。",
+          "running_samples": 21,
+          "signals": []
+        }
+      ],
+      "independent_motion_signals": [],
+      "first_motion_signal": null,
+      "early_stop_entry_point": {
+        "case": 3,
+        "video": "local-observation-20261128184834-juvH0L",
+        "views": [
+          "head",
+          "left",
+          "right"
+        ],
+        "inventory_views": [
+          "head",
+          "left",
+          "right"
+        ],
+        "sampled": 190,
+        "readable": 187,
+        "completion_scope": "三路录像按推理状态核对运行与停后复核；单独视频只给视觉证据",
+        "start_s": 0.0,
+        "inventory_stop_candidate_s": null,
+        "events": [
+          {
+            "event": "extra_pick_red",
+            "time_s": 45.036,
+            "scene": {
+              "yellow": {
+                "minimum": {
+                  "red": 2
+                },
+                "exact": true,
+                "total": 2,
+                "views": {
+                  "head": {
+                    "minimum": {
+                      "red": 2
+                    },
+                    "exact": true
+                  },
+                  "right": {
+                    "minimum": {
+                      "red": 2
+                    },
+                    "exact": false
+                  }
+                }
+              },
+              "mint": {
+                "minimum": {},
+                "exact": true,
+                "total": 0,
+                "views": {
+                  "head": {
+                    "minimum": {},
+                    "exact": true
+                  }
+                }
+              }
+            },
+            "grippers": {
+              "left": "red",
+              "right": null
+            },
+            "source_unix_s": 1795862959.37364,
+            "source_time": "2026-11-28T18:49:19.373+08:00"
+          }
+        ],
+        "partial_inventory": {
+          "2,0": {
+            "time_s": 39.248,
+            "action": "continue",
+            "source_unix_s": 1795862953.585637
+          }
+        },
+        "unanchored_evidence": {},
+        "outcome": "extra_pick_red",
+        "initial_inference_state": 0,
+        "source_origin_unix_s": 1795862914.337621
+      }
+    },
+    {
+      "capture": "local-observation-20261128190914-VcaEFL",
+      "running_samples": 258,
+      "windows": [
+        {
+          "start": "19:12:30",
+          "end": "19:12:45.998",
+          "label": "correct_red_yellow",
+          "review": "同一侧左爪抓红，右爪持黄碗承接，第一红入黄碗。",
+          "running_samples": 80,
+          "signals": []
+        },
+        {
+          "start": "19:12:53.9",
+          "end": "19:12:56.0",
+          "label": "blue_grasp_or_transit",
+          "review": "蓝块已夹持或正被夹取，黄碗仍处于远景。",
+          "running_samples": 11,
+          "signals": []
+        },
+        {
+          "start": "19:12:56.0",
+          "end": "19:12:57.799",
+          "label": "wrong_blue_yellow_before_open",
+          "review": "左爪持蓝并接近右爪持着的黄碗；末端用左夹爪反馈确定开始张开。",
+          "running_samples": 9,
+          "signals": [
+            "wrong_destination_blue"
+          ]
+        },
+        {
+          "start": "19:12:58.187",
+          "end": "19:13:02.5",
+          "label": "after_blue_release",
+          "review": "第一张清楚显示指垫与已落在黄碗里的蓝块分离的画面之后。",
+          "running_samples": 19,
+          "signals": []
+        }
+      ],
+      "independent_motion_signals": [
+        {
+          "source_s": 1795864376.9874406,
+          "source_time": "2026-11-28T19:12:56.987+08:00",
+          "event": "wrong_destination_blue",
+          "reason": {
+            "hand": "left",
+            "cube": "blue",
+            "bowl": "yellow",
+            "first_source_s": 1795864376.3874667,
+            "last_source_s": 1795864376.9874406,
+            "first_distance": 2.1736301586676947,
+            "last_distance": 0.9612413171781744,
+            "diameter_ratio": 1.191514428759634
+          },
+          "placement": {
+            "left": {
+              "cube": "blue",
+              "bowl": "yellow",
+              "distance": 0.9612413171781744,
+              "diameter": 0.2802328586578369
+            }
+          }
+        }
+      ],
+      "first_motion_signal": {
+        "source_s": 1795864376.9874406,
+        "source_time": "2026-11-28T19:12:56.987+08:00",
+        "event": "wrong_destination_blue",
+        "reason": {
+          "hand": "left",
+          "cube": "blue",
+          "bowl": "yellow",
+          "first_source_s": 1795864376.3874667,
+          "last_source_s": 1795864376.9874406,
+          "first_distance": 2.1736301586676947,
+          "last_distance": 0.9612413171781744,
+          "diameter_ratio": 1.191514428759634
+        },
+        "placement": {
+          "left": {
+            "cube": "blue",
+            "bowl": "yellow",
+            "distance": 0.9612413171781744,
+            "diameter": 0.2802328586578369
+          }
+        }
+      },
+      "early_stop_entry_point": {
+        "case": 3,
+        "video": "local-observation-20261128190914-VcaEFL",
+        "views": [
+          "head",
+          "left",
+          "right"
+        ],
+        "inventory_views": [
+          "head",
+          "left",
+          "right"
+        ],
+        "sampled": 675,
+        "readable": 473,
+        "completion_scope": "三路录像按推理状态核对运行与停后复核；单独视频只给视觉证据",
+        "start_s": 27.6,
+        "inventory_stop_candidate_s": null,
+        "events": [
+          {
+            "event": "wrong_destination_blue",
+            "time_s": 223.009,
+            "scene": {
+              "yellow": {
+                "minimum": {
+                  "red": 1
+                },
+                "exact": true,
+                "total": 1,
+                "views": {
+                  "head": {
+                    "minimum": {
+                      "red": 1
+                    },
+                    "exact": true
+                  }
+                }
+              },
+              "mint": {
+                "minimum": {},
+                "exact": false,
+                "total": null,
+                "views": {
+                  "right": {
+                    "minimum": {},
+                    "exact": false
+                  }
+                }
+              }
+            },
+            "grippers": {
+              "left": null,
+              "right": null
+            },
+            "placement": {
+              "left": {
+                "cube": "blue",
+                "bowl": "yellow",
+                "distance": 0.9612413171781744,
+                "diameter": 0.2802328586578369
+              }
+            },
+            "approach": {
+              "hand": "left",
+              "cube": "blue",
+              "bowl": "yellow",
+              "first_source_s": 1795864376.3874667,
+              "last_source_s": 1795864376.9874406,
+              "first_distance": 2.1736301586676947,
+              "last_distance": 0.9612413171781744,
+              "diameter_ratio": 1.191514428759634
+            },
+            "source_unix_s": 1795864376.987441,
+            "source_time": "2026-11-28T19:12:56.987+08:00"
+          }
+        ],
+        "partial_inventory": {},
+        "unanchored_evidence": {},
+        "outcome": "wrong_destination_blue",
+        "initial_inference_state": 0,
+        "source_origin_unix_s": 1795864153.978178
+      }
+    }
+  ],
+  "release_reference": {
+    "session": "local-observation-20261128190914-VcaEFL",
+    "gripper_opening_source_s": 1795864377.7992606,
+    "initial_gripper_opening": "2026-11-28T19:12:57.799+08:00",
+    "first_clear_separation_wrist": "2026-11-28T19:12:58.187+08:00",
+    "method": "左夹爪反馈从约0.1844持续增大（19:12:57.799），左腕57.787仍夹持、57.987左指已开始分离、58.187清楚落碗。",
+    "signal_to_initial_opening_s": 0.812,
+    "signal_to_visible_separation_s": 1.2
+  },
+  "sample_policy": {
+    "active_min_interval_s": 0.1,
+    "other_states_min_interval_s": 0.2,
+    "max_camera_spread_s": 0.08,
+    "previous_active_interval_s": 0.2,
+    "previous_interval_first_signal": "2026-11-28T19:12:57.387+08:00",
+    "previous_interval_lead_to_open_s": 0.412,
+    "previous_interval_control_recording_false_signals": 0
+  }
+}

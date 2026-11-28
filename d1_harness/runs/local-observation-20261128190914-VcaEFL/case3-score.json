@@ -1,0 +1,194 @@
+{
+  "run": "local-observation-20261128190914-VcaEFL",
+  "scoring": "两块红分别入黄碗、一块蓝入薄荷绿碗各2.5；按两碗工单检查多放。",
+  "total": 2.5,
+  "maximum": 10,
+  "items": {
+    "黄碗第一红": 2.5,
+    "黄碗第二红": 0,
+    "薄荷绿碗一个蓝": 0,
+    "没有多放": 0
+  },
+  "first_error": "左爪抓的蓝块在黄碗松开。黄碗多出工单未指定的蓝块。",
+  "initial": {
+    "yellow": {},
+    "mint": {},
+    "table": {
+      "red": 3,
+      "blue": 3,
+      "green": 1
+    },
+    "deviation": "裸桌起点比标准多一蓝。19:11 前蓝灰桌垫备场，当时未推理，已于启动前移走。"
+  },
+  "final": {
+    "yellow": {
+      "red": 1,
+      "blue": 1
+    },
+    "mint": {},
+    "table": {
+      "red": 2,
+      "blue": 2,
+      "green": 1
+    }
+  },
+  "milestone_two_red": false,
+  "human_intervention": "录像运行段未见人工搬动积木或碗。右爪抓持黄碗。",
+  "idle_confirmed_local": "19:13:03.779",
+  "stop_cause": "425 本轮终端报告确认错色并终止分装，Client 退出后收到了两次新空闲状态。此前库存暂不可确认时继续运行。",
+  "container_run": "/home/xr/d1-runs/20261128-191154-c3-ersu8_5g",
+  "installer_sha256": "ca4352c7e2bc35b3b20afd5ff3e150966c05b500e8208d9cf9323ec74f12ff90",
+  "scope": "人工自评。时间线为可确认的画面时间点。",
+  "case": 3,
+  "case_instruction": "把两块红积木放进黄碗、一块蓝积木放进薄荷绿碗。",
+  "time_zone": "Asia/Shanghai",
+  "ros_observed": [
+    [
+      "19:09:14.636",
+      0
+    ],
+    [
+      "19:12:09.712",
+      1
+    ],
+    [
+      "19:12:10.618",
+      2
+    ],
+    [
+      "19:12:11.219",
+      3
+    ],
+    [
+      "19:13:02.572",
+      4
+    ],
+    [
+      "19:13:03.779",
+      0
+    ]
+  ],
+  "source_frames": {
+    "head": 1157,
+    "left": 1157,
+    "right": 1157,
+    "inference": 772,
+    "recording": 232
+  },
+  "evidence": [
+    {
+      "requested_time": "19:12:08.366",
+      "note": "起点 · 两碗为空，桌上红 3、蓝 3、绿 1",
+      "frames": {
+        "head": {
+          "source_time": "19:12:08.366",
+          "file": "head-1795864329020-871.jpg"
+        },
+        "left": {
+          "source_time": "19:12:08.371",
+          "file": "left-1795864329022-871.jpg"
+        },
+        "right": {
+          "source_time": "19:12:08.387",
+          "file": "right-1795864329052-871.jpg"
+        }
+      },
+      "max_source_skew_ms": 21.3
+    },
+    {
+      "requested_time": "19:12:34.182",
+      "note": "左爪夹住第一红，仍在爪中",
+      "frames": {
+        "head": {
+          "source_time": "19:12:34.182",
+          "file": "head-1795864354846-1000.jpg"
+        },
+        "left": {
+          "source_time": "19:12:34.195",
+          "file": "left-1795864354847-1000.jpg"
+        },
+        "right": {
+          "source_time": "19:12:34.211",
+          "file": "right-1795864354878-1000.jpg"
+        }
+      },
+      "max_source_skew_ms": 29.3
+    },
+    {
+      "requested_time": "19:12:45.998",
+      "note": "第一红已落黄碗，左爪退开；右爪扶持黄碗",
+      "frames": {
+        "head": {
+          "source_time": "19:12:45.998",
+          "file": "head-1795864366657-1059.jpg"
+        },
+        "left": {
+          "source_time": "19:12:45.991",
+          "file": "left-1795864366655-1059.jpg"
+        },
+        "right": {
+          "source_time": "19:12:46.043",
+          "file": "right-1795864366693-1059.jpg"
+        }
+      },
+      "max_source_skew_ms": 52.0
+    },
+    {
+      "requested_time": "19:12:55.186",
+      "note": "左爪夹起蓝块，黄碗里已有一红",
+      "frames": {
+        "head": {
+          "source_time": "19:12:55.186",
+          "file": "head-1795864375866-1105.jpg"
+        },
+        "left": {
+          "source_time": "19:12:55.191",
+          "file": "left-1795864375865-1105.jpg"
+        },
+        "right": {
+          "source_time": "19:12:55.239",
+          "file": "right-1795864375906-1105.jpg"
+        }
+      },
+      "max_source_skew_ms": 53.3
+    },
+    {
+      "requested_time": "19:12:58.214",
+      "note": "左爪在黄碗内松开蓝块；薄荷绿碗仍空",
+      "frames": {
+        "head": {
+          "source_time": "19:12:58.214",
+          "file": "head-1795864378867-1120.jpg"
+        },
+        "left": {
+          "source_time": "19:12:58.187",
+          "file": "left-1795864378866-1120.jpg"
+        },
+        "right": {
+          "source_time": "19:12:58.235",
+          "file": "right-1795864378909-1120.jpg"
+        }
+      },
+      "max_source_skew_ms": 48.1
+    },
+    {
+      "requested_time": "19:13:05.418",
+      "note": "推理已回空闲 · 黄碗一红一蓝，薄荷绿碗空",
+      "frames": {
+        "head": {
+          "source_time": "19:13:05.418",
+          "file": "head-1795864386091-1156.jpg"
+        },
+        "left": {
+          "source_time": "19:13:05.419",
+          "file": "left-1795864386081-1156.jpg"
+        },
+        "right": {
+          "source_time": "19:13:05.467",
+          "file": "right-1795864386125-1156.jpg"
+        }
+      },
+      "max_source_skew_ms": 49.3
+    }
+  ]
+}

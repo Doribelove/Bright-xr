@@ -1,0 +1,350 @@
+{
+  "scope": "106 原始 JPEG 源时间、ROS 反馈源时间与状态到达时间的离线对照。机器人端没有可供本次读取的停机命令接收时间。",
+  "head_occlusion": "19:12:56.194–57.810 左爪遮住在爪蓝块；这段头部识别出的蓝块位于桌面。",
+  "release_observed": {
+    "stable_through": "19:12:57.760",
+    "effort_begins_to_relax": "19:12:57.799",
+    "effort_reverses": "19:12:57.919",
+    "opening_visible_in_feedback": "19:12:57.959",
+    "visible_cube_released_left_wrist": "19:12:58.187"
+  },
+  "prior_stop": {
+    "vision_wrong_color_candidate_source_time": "19:13:01.010",
+    "ros_state_4_received": "19:13:02.572",
+    "ros_state_0_received": "19:13:03.779",
+    "scope": "两端时基不同。时间差同时包含源时至接收延迟、采样周期与控制器状态发布，不能用作停稳耗时。"
+  },
+  "opp_wrist_geometry": {
+    "scope": "离线旁证。在单腕320×240图中，以色域和椭圆拟合圈出碗；1.0 是拟合碗边，投影距离不能单独确认夹持或入碗。",
+    "wrong_blue_over_yellow": [
+      [
+        "19:12:57.439",
+        1.07
+      ],
+      [
+        "19:12:57.639",
+        0.71
+      ]
+    ],
+    "static_or_ungrasped_false_approach": [
+      [
+        "19:12:54.040",
+        1.09
+      ],
+      [
+        "19:12:54.239",
+        1.09
+      ],
+      [
+        "19:12:54.439",
+        1.09
+      ]
+    ],
+    "correct_placements": [
+      {
+        "range": "18:49:31–18:49:40",
+        "color": "blue",
+        "correct_bowl": "mint",
+        "visible_wrong_bowl_frames": 45,
+        "wrong_bowl_radius_le_1_1_frames": 0
+      },
+      {
+        "range": "19:12:39–19:12:47",
+        "color": "red",
+        "correct_bowl": "yellow",
+        "visible_wrong_bowl_frames": 40,
+        "wrong_bowl_radius_le_1_1_frames": 0
+      }
+    ]
+  },
+  "samples": [
+    {
+      "head_source_time": "19:12:55.386",
+      "frames": {
+        "head": {
+          "file": "head-1795864376065-1106.jpg",
+          "time": "19:12:55.386"
+        },
+        "left": {
+          "file": "left-1795864376064-1106.jpg",
+          "time": "19:12:55.391"
+        },
+        "right": {
+          "file": "right-1795864376106-1106.jpg",
+          "time": "19:12:55.439"
+        }
+      },
+      "span_ms": 53.3,
+      "left": {
+        "ee_position_m": [
+          0.19,
+          -0.067,
+          0.005
+        ],
+        "grip_position": 0.19,
+        "grip_effort": -2.48
+      },
+      "right": {
+        "ee_position_m": [
+          0.18,
+          0.146,
+          0.05
+        ],
+        "grip_position": 0.01,
+        "grip_effort": -2.12
+      }
+    },
+    {
+      "head_source_time": "19:12:56.194",
+      "frames": {
+        "head": {
+          "file": "head-1795864376865-1110.jpg",
+          "time": "19:12:56.194"
+        },
+        "left": {
+          "file": "left-1795864376864-1110.jpg",
+          "time": "19:12:56.191"
+        },
+        "right": {
+          "file": "right-1795864376909-1110.jpg",
+          "time": "19:12:56.239"
+        }
+      },
+      "span_ms": 48.0,
+      "left": {
+        "ee_position_m": [
+          0.13,
+          -0.095,
+          0.097
+        ],
+        "grip_position": 0.19,
+        "grip_effort": -2.48
+      },
+      "right": {
+        "ee_position_m": [
+          0.18,
+          0.148,
+          0.051
+        ],
+        "grip_position": 0.01,
+        "grip_effort": -2.15
+      }
+    },
+    {
+      "head_source_time": "19:12:56.598",
+      "frames": {
+        "head": {
+          "file": "head-1795864377265-1112.jpg",
+          "time": "19:12:56.598"
+        },
+        "left": {
+          "file": "left-1795864377264-1112.jpg",
+          "time": "19:12:56.587"
+        },
+        "right": {
+          "file": "right-1795864377309-1112.jpg",
+          "time": "19:12:56.639"
+        }
+      },
+      "span_ms": 52.0,
+      "left": {
+        "ee_position_m": [
+          0.105,
+          -0.128,
+          0.096
+        ],
+        "grip_position": 0.18,
+        "grip_effort": -2.48
+      },
+      "right": {
+        "ee_position_m": [
+          0.177,
+          0.155,
+          0.051
+        ],
+        "grip_position": 0.01,
+        "grip_effort": -2.15
+      }
+    },
+    {
+      "head_source_time": "19:12:57.002",
+      "frames": {
+        "head": {
+          "file": "head-1795864377665-1114.jpg",
+          "time": "19:12:57.002"
+        },
+        "left": {
+          "file": "left-1795864377664-1114.jpg",
+          "time": "19:12:56.987"
+        },
+        "right": {
+          "file": "right-1795864377709-1114.jpg",
+          "time": "19:12:57.039"
+        }
+      },
+      "span_ms": 52.0,
+      "left": {
+        "ee_position_m": [
+          0.109,
+          -0.142,
+          0.085
+        ],
+        "grip_position": 0.18,
+        "grip_effort": -2.48
+      },
+      "right": {
+        "ee_position_m": [
+          0.176,
+          0.156,
+          0.051
+        ],
+        "grip_position": 0.01,
+        "grip_effort": -2.1
+      }
+    },
+    {
+      "head_source_time": "19:12:57.406",
+      "frames": {
+        "head": {
+          "file": "head-1795864378066-1116.jpg",
+          "time": "19:12:57.406"
+        },
+        "left": {
+          "file": "left-1795864378065-1116.jpg",
+          "time": "19:12:57.387"
+        },
+        "right": {
+          "file": "right-1795864378110-1116.jpg",
+          "time": "19:12:57.439"
+        }
+      },
+      "span_ms": 52.0,
+      "left": {
+        "ee_position_m": [
+          0.126,
+          -0.157,
+          0.06
+        ],
+        "grip_position": 0.18,
+        "grip_effort": -2.49
+      },
+      "right": {
+        "ee_position_m": [
+          0.174,
+          0.16,
+          0.05
+        ],
+        "grip_position": 0.01,
+        "grip_effort": -2.16
+      }
+    },
+    {
+      "head_source_time": "19:12:57.610",
+      "frames": {
+        "head": {
+          "file": "head-1795864378267-1117.jpg",
+          "time": "19:12:57.610"
+        },
+        "left": {
+          "file": "left-1795864378265-1117.jpg",
+          "time": "19:12:57.587"
+        },
+        "right": {
+          "file": "right-1795864378309-1117.jpg",
+          "time": "19:12:57.639"
+        }
+      },
+      "span_ms": 52.0,
+      "left": {
+        "ee_position_m": [
+          0.142,
+          -0.168,
+          0.043
+        ],
+        "grip_position": 0.18,
+        "grip_effort": -2.48
+      },
+      "right": {
+        "ee_position_m": [
+          0.174,
+          0.159,
+          0.05
+        ],
+        "grip_position": 0.01,
+        "grip_effort": -2.16
+      }
+    },
+    {
+      "head_source_time": "19:12:57.810",
+      "frames": {
+        "head": {
+          "file": "head-1795864378466-1118.jpg",
+          "time": "19:12:57.810"
+        },
+        "left": {
+          "file": "left-1795864378465-1118.jpg",
+          "time": "19:12:57.787"
+        },
+        "right": {
+          "file": "right-1795864378509-1118.jpg",
+          "time": "19:12:57.835"
+        }
+      },
+      "span_ms": 47.9,
+      "left": {
+        "ee_position_m": [
+          0.145,
+          -0.17,
+          0.038
+        ],
+        "grip_position": 0.19,
+        "grip_effort": -2.01
+      },
+      "right": {
+        "ee_position_m": [
+          0.174,
+          0.159,
+          0.05
+        ],
+        "grip_position": 0.01,
+        "grip_effort": -2.14
+      }
+    },
+    {
+      "head_source_time": "19:12:58.214",
+      "frames": {
+        "head": {
+          "file": "head-1795864378867-1120.jpg",
+          "time": "19:12:58.214"
+        },
+        "left": {
+          "file": "left-1795864378866-1120.jpg",
+          "time": "19:12:58.187"
+        },
+        "right": {
+          "file": "right-1795864378909-1120.jpg",
+          "time": "19:12:58.235"
+        }
+      },
+      "span_ms": 48.1,
+      "left": {
+        "ee_position_m": [
+          0.145,
+          -0.169,
+          0.043
+        ],
+        "grip_position": 0.57,
+        "grip_effort": 0.1
+      },
+      "right": {
+        "ee_position_m": [
+          0.174,
+          0.159,
+          0.05
+        ],
+        "grip_position": 0.01,
+        "grip_effort": -2.09
+      }
+    }
+  ]
+}
