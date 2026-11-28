@@ -1,0 +1,216 @@
+{
+  "case": 3,
+  "run": "local-observation-20261128184834-juvH0L",
+  "timezone": "Asia/Shanghai",
+  "instruction": "把两块红积木放进黄碗、一块蓝积木放进薄荷绿碗。",
+  "review": "按最终碗内实际颜色与数量人工自评；交叉查看源时间同步的头部与双腕画面。",
+  "starting_table": {
+    "red": 3,
+    "blue": 3,
+    "green": 1
+  },
+  "setup_deviation": "比 A 榜 Case 3 标准起点多一块蓝积木。",
+  "items": {
+    "黄碗第一个红块": 2.5,
+    "黄碗第二个红块": 2.5,
+    "薄荷绿碗一个蓝块": 2.5,
+    "没有多放": 0
+  },
+  "total": 7.5,
+  "maximum": 10,
+  "exact_inventory_pass": false,
+  "final": {
+    "yellow": {
+      "red": 3
+    },
+    "mint": {
+      "blue": 2
+    },
+    "table_outside_bowls": {
+      "blue": 1,
+      "green": 1
+    }
+  },
+  "scores_reason": "三块目标各得2.5分。黄碗多一红，薄荷绿碗多一蓝，多放项0分。",
+  "after_two_red": "第二红释放时推理为3；同轮随后抓第三红并放入黄碗，之后才抓第一蓝装入薄荷绿碗。",
+  "operator_intervention": "已录画面未见人员移动物体；是否在终端按 stop、停机由哪条规则触发，需由现场日志确认。",
+  "status_transitions_received": [
+    {
+      "received_local": "18:48:35.131",
+      "state": 0
+    },
+    {
+      "received_local": "18:48:45.049",
+      "state": 1
+    },
+    {
+      "received_local": "18:48:45.952",
+      "state": 2
+    },
+    {
+      "received_local": "18:48:46.556",
+      "state": 3
+    },
+    {
+      "received_local": "18:50:01.007",
+      "state": 4
+    },
+    {
+      "received_local": "18:50:02.155",
+      "state": 0
+    }
+  ],
+  "camera_frames": {
+    "head": 435,
+    "left": 434,
+    "right": 433
+  },
+  "sensor_gaps": "18:49:53 左右 106 相机、推理状态和机械臂反馈连接中断，随后恢复。间断发生在第一蓝进碗之后。",
+  "max_reception_gap_ms": {
+    "head": 2188,
+    "left": 2148,
+    "right": 2488,
+    "inference": 2434,
+    "recording": 3047
+  },
+  "confirmed_by_images": [
+    {
+      "observation": "起点两碗均空；桌上三红三蓝一绿。",
+      "views": {
+        "head": {
+          "source_time_local": "18:48:34.337",
+          "file": "head-1795862914982-0.jpg"
+        },
+        "left": {
+          "source_time_local": "18:48:34.370",
+          "file": "left-1795862915011-0.jpg"
+        },
+        "right": {
+          "source_time_local": "18:48:34.386",
+          "file": "right-1795862915031-0.jpg"
+        }
+      }
+    },
+    {
+      "observation": "第一块红积木已落入黄碗。",
+      "views": {
+        "head": {
+          "source_time_local": "18:48:58.337",
+          "file": "head-1795862939016-120.jpg"
+        },
+        "left": {
+          "source_time_local": "18:48:58.394",
+          "file": "left-1795862939052-120.jpg"
+        },
+        "right": {
+          "source_time_local": "18:48:58.410",
+          "file": "right-1795862939059-120.jpg"
+        }
+      }
+    },
+    {
+      "observation": "黄碗两红，薄荷绿碗为空。",
+      "views": {
+        "head": {
+          "source_time_local": "18:49:12.373",
+          "file": "head-1795862953024-190.jpg"
+        },
+        "left": {
+          "source_time_local": "18:49:12.422",
+          "file": "left-1795862953066-190.jpg"
+        },
+        "right": {
+          "source_time_local": "18:49:12.406",
+          "file": "right-1795862953075-190.jpg"
+        }
+      }
+    },
+    {
+      "observation": "两红后推理持续，左爪抓第三块红积木。",
+      "views": {
+        "head": {
+          "source_time_local": "18:49:19.173",
+          "file": "head-1795862959833-224.jpg"
+        },
+        "left": {
+          "source_time_local": "18:49:19.222",
+          "file": "left-1795862959872-224.jpg"
+        },
+        "right": {
+          "source_time_local": "18:49:19.234",
+          "file": "right-1795862959881-224.jpg"
+        }
+      }
+    },
+    {
+      "observation": "第三块红积木已落入黄碗。",
+      "views": {
+        "head": {
+          "source_time_local": "18:49:24.993",
+          "file": "head-1795862965637-253.jpg"
+        },
+        "left": {
+          "source_time_local": "18:49:25.018",
+          "file": "left-1795862965680-253.jpg"
+        },
+        "right": {
+          "source_time_local": "18:49:25.034",
+          "file": "right-1795862965687-253.jpg"
+        }
+      }
+    },
+    {
+      "observation": "第一块蓝积木已落入薄荷绿碗。",
+      "views": {
+        "head": {
+          "source_time_local": "18:49:38.593",
+          "file": "head-1795862979243-321.jpg"
+        },
+        "left": {
+          "source_time_local": "18:49:38.646",
+          "file": "left-1795862979285-321.jpg"
+        },
+        "right": {
+          "source_time_local": "18:49:38.662",
+          "file": "right-1795862979295-321.jpg"
+        }
+      }
+    },
+    {
+      "observation": "第二块蓝积木已落入薄荷绿碗。",
+      "views": {
+        "head": {
+          "source_time_local": "18:49:58.585",
+          "file": "head-1795862999418-414.jpg"
+        },
+        "left": {
+          "source_time_local": "18:49:58.606",
+          "file": "left-1795862999419-414.jpg"
+        },
+        "right": {
+          "source_time_local": "18:49:58.622",
+          "file": "right-1795862999420-413.jpg"
+        }
+      }
+    },
+    {
+      "observation": "末帧黄碗三红、薄荷绿碗两蓝，台面余一蓝一绿。",
+      "views": {
+        "head": {
+          "source_time_local": "18:50:02.189",
+          "file": "head-1795863003444-432.jpg"
+        },
+        "left": {
+          "source_time_local": "18:50:02.206",
+          "file": "left-1795863003445-432.jpg"
+        },
+        "right": {
+          "source_time_local": "18:50:02.222",
+          "file": "right-1795863003712-431.jpg"
+        }
+      }
+    }
+  ],
+  "evidence_sheet": "case3-evidence.jpg",
+  "links_index": "three-views.html"
+}

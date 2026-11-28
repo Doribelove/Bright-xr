@@ -1,0 +1,173 @@
+{
+  "startUtc": "2026-11-28T10:48:34.903Z",
+  "endUtc": "2026-11-28T10:50:04.574Z",
+  "reason": "idle with post-roll",
+  "waitForRun": true,
+  "sawRun": true,
+  "counts": {
+    "head": 435,
+    "left": 434,
+    "right": 433,
+    "inference": 291,
+    "recording": 87
+  },
+  "states": {
+    "inference": 0,
+    "recording": 1
+  },
+  "errors": [
+    {
+      "atUtc": "2026-11-28T10:49:53.295Z",
+      "stream": "robot-feedback",
+      "event": "connection error"
+    },
+    {
+      "atUtc": "2026-11-28T10:49:53.295Z",
+      "stream": "robot-feedback",
+      "event": "disconnected"
+    },
+    {
+      "atUtc": "2026-11-28T10:49:53.297Z",
+      "stream": "status",
+      "event": "connection error"
+    },
+    {
+      "atUtc": "2026-11-28T10:49:53.297Z",
+      "stream": "status",
+      "event": "disconnected"
+    },
+    {
+      "atUtc": "2026-11-28T10:49:53.300Z",
+      "stream": "camera",
+      "event": "connection error"
+    },
+    {
+      "atUtc": "2026-11-28T10:49:53.300Z",
+      "stream": "camera",
+      "event": "disconnected",
+      "cameraEpoch": 1,
+      "nextIntervalMs": 200,
+      "delayMs": 250
+    },
+    {
+      "atUtc": "2026-11-28T10:50:04.512Z",
+      "stream": "camera",
+      "event": "source backlog",
+      "trigger": "head",
+      "sourceAgeMs": 1917.36279296875,
+      "cameraEpoch": 2,
+      "nextIntervalMs": 400,
+      "delayMs": 250
+    }
+  ],
+  "feedbackCounts": {
+    "/left_gripper/joint_states": 2173,
+    "/left_arm/end_pose": 2173,
+    "/right_gripper/joint_states": 2173,
+    "/right_arm/end_pose": 2173
+  },
+  "cameraRequestedIntervalMs": 200,
+  "cameraReceiveFPS": {
+    "head": 4.85,
+    "left": 4.84,
+    "right": 4.83
+  },
+  "bridgeAddress": "10.230.20.24",
+  "cameraEncoding": "cbor",
+  "cameraFreshness": {
+    "maxSourceAgeMs": 1500,
+    "maxFutureMs": 500
+  },
+  "cameraTransport": {
+    "head": {
+      "connections": 2,
+      "finalIntervalMs": 400,
+      "freshFrames": 433,
+      "staleFrames": 2
+    },
+    "left": {
+      "connections": 2,
+      "finalIntervalMs": 400,
+      "freshFrames": 433,
+      "staleFrames": 1
+    },
+    "right": {
+      "connections": 2,
+      "finalIntervalMs": 400,
+      "freshFrames": 432,
+      "staleFrames": 1
+    }
+  },
+  "coverageGaps": {
+    "head": {
+      "thresholdMs": 750,
+      "gaps": [
+        {
+          "fromUtc": "2026-11-28T10:49:52.858Z",
+          "toUtc": "2026-11-28T10:49:55.046Z",
+          "intervalMs": 2188
+        },
+        {
+          "fromUtc": "2026-11-28T10:50:03.444Z",
+          "toUtc": "2026-11-28T10:50:04.508Z",
+          "intervalMs": 1064
+        }
+      ]
+    },
+    "left": {
+      "thresholdMs": 750,
+      "gaps": [
+        {
+          "fromUtc": "2026-11-28T10:49:52.899Z",
+          "toUtc": "2026-11-28T10:49:55.047Z",
+          "intervalMs": 2148
+        },
+        {
+          "fromUtc": "2026-11-28T10:50:03.445Z",
+          "toUtc": "2026-11-28T10:50:04.509Z",
+          "intervalMs": 1064
+        }
+      ]
+    },
+    "right": {
+      "thresholdMs": 750,
+      "gaps": [
+        {
+          "fromUtc": "2026-11-28T10:49:52.707Z",
+          "toUtc": "2026-11-28T10:49:55.195Z",
+          "intervalMs": 2488
+        },
+        {
+          "fromUtc": "2026-11-28T10:50:02.890Z",
+          "toUtc": "2026-11-28T10:50:03.712Z",
+          "intervalMs": 822
+        },
+        {
+          "fromUtc": "2026-11-28T10:50:03.712Z",
+          "toUtc": "2026-11-28T10:50:04.510Z",
+          "intervalMs": 798
+        }
+      ]
+    },
+    "inference": {
+      "thresholdMs": 2200,
+      "gaps": [
+        {
+          "fromUtc": "2026-11-28T10:49:52.613Z",
+          "toUtc": "2026-11-28T10:49:55.047Z",
+          "intervalMs": 2434
+        }
+      ]
+    },
+    "recording": {
+      "thresholdMs": 2200,
+      "gaps": [
+        {
+          "fromUtc": "2026-11-28T10:49:52.871Z",
+          "toUtc": "2026-11-28T10:49:55.918Z",
+          "intervalMs": 3047
+        }
+      ]
+    }
+  }
+}

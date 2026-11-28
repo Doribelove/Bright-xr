@@ -1,0 +1,222 @@
+{
+  "case": 3,
+  "instruction": "把两块红积木放进黄碗、一块蓝积木放进薄荷绿碗。",
+  "recordings": 4,
+  "scope": "离线重放已录制的三路画面；记录的是新策略在各历史时点首次会返回的判定，未重新启动机器人。",
+  "implementation_sha256": {
+    "official_d1.json": "d67089db159098ebbe1d84b130781fed6119e5f55ec4982961fdc4065429f71f",
+    "__main__.py": "70957976f84421ec093eea8f215595c476c7ac2f3f653aeb3e0e69bf9d0cd915",
+    "rsi_vision.py": "d545074ca60ac28aaa5946b6884a5556b3104f5eb72517a9827c73d08a96a13a",
+    "work_order.py": "52f5c25bd46070c4046a03a176c83e5918e83e205e05beb7db9a31aab251a5da",
+    "field.py": "21da46a7c8d564cf799c53764b8ca2250a3550e7a127e47deff657915004cef3",
+    "case3_counts.py": "f7777a8a55f794c89c120632b43636873213bd187f6fae7c6487941bc7af084b",
+    "case3_wrist.py": "cb4fb1ebacd2db6ac56d23ef00f109a43f279f6f08b7d7aa26512145b3e99881",
+    "case3_wrist_bowls.py": "9bd35bfb1a2a0dc4fb0c74b4c46370b9c177d4b6dc55ee5c883e1d57ea2f3516"
+  },
+  "runs": [
+    {
+      "case": 3,
+      "video": "local-observation-20261128181213-fuBpyj",
+      "views": [
+        "head",
+        "left",
+        "right"
+      ],
+      "inventory_views": [
+        "head",
+        "left",
+        "right"
+      ],
+      "sampled": 73,
+      "readable": 66,
+      "completion_scope": "三路录像按推理状态核对运行与停后复核；单独视频只给视觉证据",
+      "start_s": null,
+      "inventory_stop_candidate_s": null,
+      "events": [],
+      "partial_inventory": {
+        "2,0": {
+          "time_s": 21.204,
+          "action": "continue",
+          "source_unix_s": 1795860754.216733,
+          "source_time_local": "2026-11-28T18:12:34.216+08:00"
+        }
+      },
+      "unanchored_evidence": {},
+      "outcome": "no_start_observed",
+      "initial_inference_state": 3,
+      "source_origin_unix_s": 1795860733.012735
+    },
+    {
+      "case": 3,
+      "video": "local-observation-20261128182045-dqp8jc",
+      "views": [
+        "head",
+        "left",
+        "right"
+      ],
+      "inventory_views": [
+        "head",
+        "left",
+        "right"
+      ],
+      "sampled": 183,
+      "readable": 147,
+      "completion_scope": "三路录像按推理状态核对运行与停后复核；单独视频只给视觉证据",
+      "start_s": 0.0,
+      "inventory_stop_candidate_s": null,
+      "events": [],
+      "partial_inventory": {},
+      "unanchored_evidence": {},
+      "outcome": "incomplete",
+      "initial_inference_state": 0,
+      "source_origin_unix_s": 1795861245.140955
+    },
+    {
+      "case": 3,
+      "video": "local-observation-20261128183135-D9S04k",
+      "views": [
+        "head",
+        "left",
+        "right"
+      ],
+      "inventory_views": [
+        "head",
+        "left",
+        "right"
+      ],
+      "sampled": 21,
+      "readable": 0,
+      "completion_scope": "三路录像按推理状态核对运行与停后复核；单独视频只给视觉证据",
+      "start_s": null,
+      "inventory_stop_candidate_s": null,
+      "events": [],
+      "partial_inventory": {},
+      "unanchored_evidence": {
+        "overflow": {
+          "event": "overflow",
+          "time_s": 8.012,
+          "scene": {
+            "yellow": {
+              "minimum": {},
+              "exact": false,
+              "total": null,
+              "views": {
+                "head": {
+                  "minimum": {},
+                  "exact": false
+                }
+              }
+            },
+            "mint": {
+              "minimum": {
+                "blue": 2
+              },
+              "exact": true,
+              "total": 2,
+              "views": {
+                "left": {
+                  "minimum": {
+                    "blue": 2
+                  },
+                  "exact": false
+                },
+                "right": {
+                  "minimum": {
+                    "blue": 2
+                  },
+                  "exact": true
+                }
+              }
+            }
+          },
+          "grippers": {
+            "left": null,
+            "right": null
+          },
+          "source_unix_s": 1795861902.809201,
+          "source_time_local": "2026-11-28T18:31:42.809+08:00"
+        }
+      },
+      "outcome": "deviation_without_start",
+      "initial_inference_state": 3,
+      "source_origin_unix_s": 1795861894.797275
+    },
+    {
+      "case": 3,
+      "video": "local-observation-20261128184834-juvH0L",
+      "views": [
+        "head",
+        "left",
+        "right"
+      ],
+      "inventory_views": [
+        "head",
+        "left",
+        "right"
+      ],
+      "sampled": 112,
+      "readable": 111,
+      "completion_scope": "三路录像按推理状态核对运行与停后复核；单独视频只给视觉证据",
+      "start_s": 0.0,
+      "inventory_stop_candidate_s": null,
+      "events": [
+        {
+          "event": "extra_pick_red",
+          "time_s": 45.44,
+          "scene": {
+            "yellow": {
+              "minimum": {
+                "red": 2
+              },
+              "exact": true,
+              "total": 2,
+              "views": {
+                "head": {
+                  "minimum": {
+                    "red": 2
+                  },
+                  "exact": true
+                },
+                "right": {
+                  "minimum": {
+                    "red": 2
+                  },
+                  "exact": false
+                }
+              }
+            },
+            "mint": {
+              "minimum": {},
+              "exact": true,
+              "total": 0,
+              "views": {
+                "head": {
+                  "minimum": {},
+                  "exact": true
+                }
+              }
+            }
+          },
+          "grippers": {
+            "left": "red",
+            "right": null
+          },
+          "source_unix_s": 1795862959.777604,
+          "source_time_local": "2026-11-28T18:49:19.777+08:00"
+        }
+      ],
+      "partial_inventory": {
+        "2,0": {
+          "time_s": 39.448,
+          "action": "continue",
+          "source_unix_s": 1795862953.785593,
+          "source_time_local": "2026-11-28T18:49:13.785+08:00"
+        }
+      },
+      "unanchored_evidence": {},
+      "outcome": "extra_pick_red",
+      "initial_inference_state": 0,
+      "source_origin_unix_s": 1795862914.337621
+    }
+  ]
+}

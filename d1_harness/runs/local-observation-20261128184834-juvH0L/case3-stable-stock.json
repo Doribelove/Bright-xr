@@ -1,0 +1,1057 @@
+{
+  "case": 3,
+  "time_zone": "Asia/Shanghai",
+  "scope": "两轮完整的三路录像。只读按历史源时间独立逐碗重算，不在反事实首次停机候选处截断。最后已确认值和可见下限分开记录；历史确认值不代表当前可见精确数。",
+  "implementation_sha256": {
+    "official_d1.json": "d67089db159098ebbe1d84b130781fed6119e5f55ec4982961fdc4065429f71f",
+    "__main__.py": "70957976f84421ec093eea8f215595c476c7ac2f3f653aeb3e0e69bf9d0cd915",
+    "rsi_vision.py": "d545074ca60ac28aaa5946b6884a5556b3104f5eb72517a9827c73d08a96a13a",
+    "work_order.py": "52f5c25bd46070c4046a03a176c83e5918e83e205e05beb7db9a31aab251a5da",
+    "field.py": "21da46a7c8d564cf799c53764b8ca2250a3550e7a127e47deff657915004cef3",
+    "case3_counts.py": "f7777a8a55f794c89c120632b43636873213bd187f6fae7c6487941bc7af084b",
+    "case3_wrist.py": "cb4fb1ebacd2db6ac56d23ef00f109a43f279f6f08b7d7aa26512145b3e99881",
+    "case3_wrist_bowls.py": "9bd35bfb1a2a0dc4fb0c74b4c46370b9c177d4b6dc55ee5c883e1d57ea2f3516"
+  },
+  "runs": [
+    {
+      "recording": "local-observation-20261128183135-D9S04k",
+      "source_start_local": "2026-11-28T18:31:34.797+08:00",
+      "sampled_synchronized_groups": 154,
+      "announcements": [
+        {
+          "source_s": 1795861895.977202,
+          "source_time_local": "2026-11-28T18:31:35.977+08:00",
+          "announcements": [
+            "黄碗 总数待确认",
+            "薄荷绿碗 至少1蓝，总数待确认"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            },
+            "mint": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {
+                "blue": 1
+              },
+              "stable_minimum": {
+                "blue": 1
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795861896.381243,
+          "source_time_local": "2026-11-28T18:31:36.381+08:00",
+          "announcements": [
+            "薄荷绿碗 总数待确认"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            },
+            "mint": {
+              "state": "pending",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {
+                "blue": 1
+              },
+              "stable_minimum": {
+                "blue": 1
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795861897.5892081,
+          "source_time_local": "2026-11-28T18:31:37.589+08:00",
+          "announcements": [
+            "薄荷绿碗 1蓝"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {
+                "blue": 1
+              },
+              "confirmed_source_s": 1795861897.5892081,
+              "visible_minimum": {
+                "blue": 1
+              },
+              "stable_minimum": {
+                "blue": 1
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795861898.3972218,
+          "source_time_local": "2026-11-28T18:31:38.397+08:00",
+          "announcements": [
+            "薄荷绿碗 至少1蓝，总数待确认"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            },
+            "mint": {
+              "state": "obscured",
+              "counts": {
+                "blue": 1
+              },
+              "confirmed_source_s": 1795861897.993226,
+              "visible_minimum": {
+                "blue": 1
+              },
+              "stable_minimum": {
+                "blue": 1
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795861902.809201,
+          "source_time_local": "2026-11-28T18:31:42.809+08:00",
+          "announcements": [
+            "薄荷绿碗 2蓝"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {
+                "blue": 2
+              },
+              "confirmed_source_s": 1795861902.809201,
+              "visible_minimum": {
+                "blue": 2
+              },
+              "stable_minimum": {
+                "blue": 2
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795861916.001228,
+          "source_time_local": "2026-11-28T18:31:56.001+08:00",
+          "announcements": [
+            "薄荷绿碗 至少2蓝，总数待确认"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            },
+            "mint": {
+              "state": "obscured",
+              "counts": {
+                "blue": 2
+              },
+              "confirmed_source_s": 1795861915.597229,
+              "visible_minimum": {
+                "blue": 2
+              },
+              "stable_minimum": {
+                "blue": 2
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795861917.213266,
+          "source_time_local": "2026-11-28T18:31:57.213+08:00",
+          "announcements": [
+            "薄荷绿碗 总数待确认，上次确认2蓝"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            },
+            "mint": {
+              "state": "changing",
+              "counts": {
+                "blue": 2
+              },
+              "confirmed_source_s": 1795861915.597229,
+              "visible_minimum": {
+                "blue": 2
+              },
+              "stable_minimum": {
+                "blue": 2
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795861917.617203,
+          "source_time_local": "2026-11-28T18:31:57.617+08:00",
+          "announcements": [
+            "薄荷绿碗 2蓝"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {
+                "blue": 2
+              },
+              "confirmed_source_s": 1795861917.617203,
+              "visible_minimum": {
+                "blue": 2
+              },
+              "stable_minimum": {
+                "blue": 2
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795861919.2011971,
+          "source_time_local": "2026-11-28T18:31:59.201+08:00",
+          "announcements": [
+            "黄碗 至少1绿，总数待确认"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {
+                "green": 1
+              },
+              "stable_minimum": {
+                "green": 1
+              }
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {
+                "blue": 2
+              },
+              "confirmed_source_s": 1795861919.2011971,
+              "visible_minimum": {
+                "blue": 2
+              },
+              "stable_minimum": {
+                "blue": 2
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795861922.801203,
+          "source_time_local": "2026-11-28T18:32:02.801+08:00",
+          "announcements": [
+            "薄荷绿碗 至少1蓝，总数待确认"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {
+                "green": 1
+              },
+              "stable_minimum": {
+                "green": 1
+              }
+            },
+            "mint": {
+              "state": "obscured",
+              "counts": {
+                "blue": 2
+              },
+              "confirmed_source_s": 1795861919.605194,
+              "visible_minimum": {
+                "blue": 1
+              },
+              "stable_minimum": {
+                "blue": 1
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795861934.817232,
+          "source_time_local": "2026-11-28T18:32:14.817+08:00",
+          "announcements": [
+            "薄荷绿碗 总数待确认，上次确认2蓝"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {
+                "green": 1
+              },
+              "stable_minimum": {
+                "green": 1
+              }
+            },
+            "mint": {
+              "state": "changing",
+              "counts": {
+                "blue": 2
+              },
+              "confirmed_source_s": 1795861919.605194,
+              "visible_minimum": {
+                "blue": 2
+              },
+              "stable_minimum": {
+                "blue": 2
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795861935.221198,
+          "source_time_local": "2026-11-28T18:32:15.221+08:00",
+          "announcements": [
+            "薄荷绿碗 2蓝"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {
+                "green": 1
+              },
+              "stable_minimum": {
+                "green": 1
+              }
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {
+                "blue": 2
+              },
+              "confirmed_source_s": 1795861935.221198,
+              "visible_minimum": {
+                "blue": 2
+              },
+              "stable_minimum": {
+                "blue": 2
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795861943.2332191,
+          "source_time_local": "2026-11-28T18:32:23.233+08:00",
+          "announcements": [
+            "薄荷绿碗 至少1蓝，总数待确认"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {
+                "green": 1
+              },
+              "stable_minimum": {
+                "green": 1
+              }
+            },
+            "mint": {
+              "state": "obscured",
+              "counts": {
+                "blue": 2
+              },
+              "confirmed_source_s": 1795861938.421225,
+              "visible_minimum": {
+                "blue": 1
+              },
+              "stable_minimum": {
+                "blue": 1
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795861955.249227,
+          "source_time_local": "2026-11-28T18:32:35.249+08:00",
+          "announcements": [
+            "薄荷绿碗 至少2蓝，总数待确认"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {
+                "green": 1
+              },
+              "stable_minimum": {
+                "green": 1
+              }
+            },
+            "mint": {
+              "state": "obscured",
+              "counts": {
+                "blue": 2
+              },
+              "confirmed_source_s": 1795861938.421225,
+              "visible_minimum": {
+                "blue": 2
+              },
+              "stable_minimum": {
+                "blue": 2
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795861956.057247,
+          "source_time_local": "2026-11-28T18:32:36.057+08:00",
+          "announcements": [
+            "薄荷绿碗 总数待确认，上次确认2蓝"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": null,
+              "confirmed_source_s": null,
+              "visible_minimum": {
+                "green": 1
+              },
+              "stable_minimum": {
+                "green": 1
+              }
+            },
+            "mint": {
+              "state": "changing",
+              "counts": {
+                "blue": 2
+              },
+              "confirmed_source_s": 1795861938.421225,
+              "visible_minimum": {
+                "blue": 2
+              },
+              "stable_minimum": {
+                "blue": 2
+              }
+            }
+          }
+        }
+      ],
+      "last_frame": {
+        "source_s": 1795861956.057247,
+        "source_time_local": "2026-11-28T18:32:36.057+08:00",
+        "inference_state": 0,
+        "per_bowl": {
+          "yellow": {
+            "state": "obscured",
+            "counts": null,
+            "confirmed_source_s": null,
+            "visible_minimum": {
+              "green": 1
+            },
+            "stable_minimum": {
+              "green": 1
+            }
+          },
+          "mint": {
+            "state": "changing",
+            "counts": {
+              "blue": 2
+            },
+            "confirmed_source_s": 1795861938.421225,
+            "visible_minimum": {
+              "blue": 2
+            },
+            "stable_minimum": {
+              "blue": 2
+            }
+          }
+        },
+        "display": "黄碗 遮挡或叠块，待确认，可见至少1绿 / 薄荷绿碗 读数变化，待确认，可见至少2蓝，17.6 秒前确认2蓝"
+      },
+      "manual_review": {
+        "source": "../local-observation-20261128183135-D9S04k/case3-score.json",
+        "final": {
+          "yellow": {
+            "red": 3,
+            "green": 1
+          },
+          "mint": {
+            "blue": 2
+          }
+        },
+        "score": 7.5
+      }
+    },
+    {
+      "recording": "local-observation-20261128184834-juvH0L",
+      "source_start_local": "2026-11-28T18:48:34.337+08:00",
+      "sampled_synchronized_groups": 210,
+      "announcements": [
+        {
+          "source_s": 1795862915.517644,
+          "source_time_local": "2026-11-28T18:48:35.517+08:00",
+          "announcements": [
+            "黄碗 空",
+            "薄荷绿碗 空"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "confirmed",
+              "counts": {},
+              "confirmed_source_s": 1795862915.517644,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {},
+              "confirmed_source_s": 1795862915.517644,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            }
+          }
+        },
+        {
+          "source_s": 1795862939.7496371,
+          "source_time_local": "2026-11-28T18:48:59.749+08:00",
+          "announcements": [
+            "黄碗 1红"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "confirmed",
+              "counts": {
+                "red": 1
+              },
+              "confirmed_source_s": 1795862939.7496371,
+              "visible_minimum": {
+                "red": 1
+              },
+              "stable_minimum": {
+                "red": 1
+              }
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {},
+              "confirmed_source_s": 1795862939.7496371,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            }
+          }
+        },
+        {
+          "source_s": 1795862953.785593,
+          "source_time_local": "2026-11-28T18:49:13.785+08:00",
+          "announcements": [
+            "黄碗 2红"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "confirmed",
+              "counts": {
+                "red": 2
+              },
+              "confirmed_source_s": 1795862953.785593,
+              "visible_minimum": {
+                "red": 2
+              },
+              "stable_minimum": {
+                "red": 2
+              }
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {},
+              "confirmed_source_s": 1795862953.785593,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            }
+          }
+        },
+        {
+          "source_s": 1795862962.977654,
+          "source_time_local": "2026-11-28T18:49:22.977+08:00",
+          "announcements": [
+            "黄碗 总数待确认，上次确认2红"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": {
+                "red": 2
+              },
+              "confirmed_source_s": 1795862961.393655,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {},
+              "confirmed_source_s": 1795862962.977654,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            }
+          }
+        },
+        {
+          "source_s": 1795862974.993679,
+          "source_time_local": "2026-11-28T18:49:34.993+08:00",
+          "announcements": [
+            "黄碗 至少3红，总数待确认"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": {
+                "red": 2
+              },
+              "confirmed_source_s": 1795862961.393655,
+              "visible_minimum": {
+                "red": 3
+              },
+              "stable_minimum": {
+                "red": 3
+              }
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {},
+              "confirmed_source_s": 1795862974.993679,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            }
+          }
+        },
+        {
+          "source_s": 1795862976.609618,
+          "source_time_local": "2026-11-28T18:49:36.609+08:00",
+          "announcements": [
+            "黄碗 总数待确认，上次确认2红"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "changing",
+              "counts": {
+                "red": 2
+              },
+              "confirmed_source_s": 1795862961.393655,
+              "visible_minimum": {
+                "red": 3
+              },
+              "stable_minimum": {
+                "red": 3
+              }
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {},
+              "confirmed_source_s": 1795862976.609618,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            }
+          }
+        },
+        {
+          "source_s": 1795862978.797601,
+          "source_time_local": "2026-11-28T18:49:38.797+08:00",
+          "announcements": [
+            "黄碗 3红"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "confirmed",
+              "counts": {
+                "red": 3
+              },
+              "confirmed_source_s": 1795862978.797601,
+              "visible_minimum": {
+                "red": 3
+              },
+              "stable_minimum": {
+                "red": 3
+              }
+            },
+            "mint": {
+              "state": "changing",
+              "counts": {},
+              "confirmed_source_s": 1795862976.609618,
+              "visible_minimum": {
+                "blue": 1
+              },
+              "stable_minimum": {}
+            }
+          }
+        },
+        {
+          "source_s": 1795862979.1976671,
+          "source_time_local": "2026-11-28T18:49:39.197+08:00",
+          "announcements": [
+            "黄碗 至少3红，总数待确认",
+            "薄荷绿碗 1蓝"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": {
+                "red": 3
+              },
+              "confirmed_source_s": 1795862978.797601,
+              "visible_minimum": {
+                "red": 3
+              },
+              "stable_minimum": {
+                "red": 3
+              }
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {
+                "blue": 1
+              },
+              "confirmed_source_s": 1795862979.1976671,
+              "visible_minimum": {
+                "blue": 1
+              },
+              "stable_minimum": {
+                "blue": 1
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795862983.6096058,
+          "source_time_local": "2026-11-28T18:49:43.609+08:00",
+          "announcements": [
+            "黄碗 至少2红，总数待确认"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": {
+                "red": 3
+              },
+              "confirmed_source_s": 1795862978.797601,
+              "visible_minimum": {
+                "red": 2
+              },
+              "stable_minimum": {
+                "red": 2
+              }
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {
+                "blue": 1
+              },
+              "confirmed_source_s": 1795862983.6096058,
+              "visible_minimum": {
+                "blue": 1
+              },
+              "stable_minimum": {
+                "blue": 1
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795862986.805631,
+          "source_time_local": "2026-11-28T18:49:46.805+08:00",
+          "announcements": [
+            "黄碗 至少3红，总数待确认"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": {
+                "red": 3
+              },
+              "confirmed_source_s": 1795862978.797601,
+              "visible_minimum": {
+                "red": 3
+              },
+              "stable_minimum": {
+                "red": 3
+              }
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {
+                "blue": 1
+              },
+              "confirmed_source_s": 1795862986.805631,
+              "visible_minimum": {
+                "blue": 1
+              },
+              "stable_minimum": {
+                "blue": 1
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795862988.4216151,
+          "source_time_local": "2026-11-28T18:49:48.421+08:00",
+          "announcements": [
+            "黄碗 总数待确认，上次确认3红"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "changing",
+              "counts": {
+                "red": 3
+              },
+              "confirmed_source_s": 1795862978.797601,
+              "visible_minimum": {
+                "red": 3
+              },
+              "stable_minimum": {
+                "red": 3
+              }
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {
+                "blue": 1
+              },
+              "confirmed_source_s": 1795862988.4216151,
+              "visible_minimum": {
+                "blue": 1
+              },
+              "stable_minimum": {
+                "blue": 1
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795862988.793637,
+          "source_time_local": "2026-11-28T18:49:48.793+08:00",
+          "announcements": [
+            "黄碗 至少3红，总数待确认"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": {
+                "red": 3
+              },
+              "confirmed_source_s": 1795862978.797601,
+              "visible_minimum": {
+                "red": 3
+              },
+              "stable_minimum": {
+                "red": 3
+              }
+            },
+            "mint": {
+              "state": "confirmed",
+              "counts": {
+                "blue": 1
+              },
+              "confirmed_source_s": 1795862988.793637,
+              "visible_minimum": {
+                "blue": 1
+              },
+              "stable_minimum": {
+                "blue": 1
+              }
+            }
+          }
+        },
+        {
+          "source_s": 1795862999.193662,
+          "source_time_local": "2026-11-28T18:49:59.193+08:00",
+          "announcements": [
+            "黄碗 总数待确认，上次确认3红"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "changing",
+              "counts": {
+                "red": 3
+              },
+              "confirmed_source_s": 1795862978.797601,
+              "visible_minimum": {
+                "red": 3
+              },
+              "stable_minimum": {
+                "red": 3
+              }
+            },
+            "mint": {
+              "state": "changing",
+              "counts": {
+                "blue": 1
+              },
+              "confirmed_source_s": 1795862998.006909,
+              "visible_minimum": {
+                "blue": 2
+              },
+              "stable_minimum": {}
+            }
+          }
+        },
+        {
+          "source_s": 1795862999.5976372,
+          "source_time_local": "2026-11-28T18:49:59.597+08:00",
+          "announcements": [
+            "黄碗 至少3红，总数待确认"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": {
+                "red": 3
+              },
+              "confirmed_source_s": 1795862978.797601,
+              "visible_minimum": {
+                "red": 3
+              },
+              "stable_minimum": {
+                "red": 3
+              }
+            },
+            "mint": {
+              "state": "obscured",
+              "counts": {
+                "blue": 1
+              },
+              "confirmed_source_s": 1795862998.006909,
+              "visible_minimum": {},
+              "stable_minimum": {}
+            }
+          }
+        },
+        {
+          "source_s": 1795863001.2068832,
+          "source_time_local": "2026-11-28T18:50:01.206+08:00",
+          "announcements": [
+            "薄荷绿碗 至少2蓝，总数待确认"
+          ],
+          "per_bowl": {
+            "yellow": {
+              "state": "obscured",
+              "counts": {
+                "red": 3
+              },
+              "confirmed_source_s": 1795862978.797601,
+              "visible_minimum": {
+                "red": 3
+              },
+              "stable_minimum": {
+                "red": 3
+              }
+            },
+            "mint": {
+              "state": "obscured",
+              "counts": {
+                "blue": 1
+              },
+              "confirmed_source_s": 1795862998.006909,
+              "visible_minimum": {
+                "blue": 2
+              },
+              "stable_minimum": {
+                "blue": 2
+              }
+            }
+          }
+        }
+      ],
+      "last_frame": {
+        "source_s": 1795863001.9856799,
+        "source_time_local": "2026-11-28T18:50:01.985+08:00",
+        "inference_state": 0,
+        "per_bowl": {
+          "yellow": {
+            "state": "obscured",
+            "counts": {
+              "red": 3
+            },
+            "confirmed_source_s": 1795862978.797601,
+            "visible_minimum": {
+              "red": 3
+            },
+            "stable_minimum": {
+              "red": 3
+            }
+          },
+          "mint": {
+            "state": "obscured",
+            "counts": {
+              "blue": 1
+            },
+            "confirmed_source_s": 1795862998.006909,
+            "visible_minimum": {
+              "blue": 2
+            },
+            "stable_minimum": {
+              "blue": 2
+            }
+          }
+        },
+        "display": "黄碗 遮挡或叠块，待确认，可见至少3红，23.2 秒前确认3红 / 薄荷绿碗 遮挡或叠块，待确认，可见至少2蓝，4.0 秒前确认1蓝"
+      },
+      "manual_review": {
+        "source": "../local-observation-20261128184834-juvH0L/case3-score.json",
+        "final": {
+          "yellow": {
+            "red": 3
+          },
+          "mint": {
+            "blue": 2
+          },
+          "table_outside_bowls": {
+            "blue": 1,
+            "green": 1
+          }
+        },
+        "score": 7.5
+      }
+    }
+  ]
+}
