@@ -1,0 +1,86 @@
+{
+  "case": 3,
+  "run": "local-observation-20261128194151-tjRdT2",
+  "container_run": "20261128-194326-c3-r__twwmc",
+  "case_instruction": "把两块红积木放进黄碗、一块蓝积木放进薄荷绿碗。",
+  "scoring": "D1 Case 3 A榜分项，自测",
+  "items": {
+    "三块放对（各 2.5）": 7.5,
+    "没有多放": 2.5
+  },
+  "total": 10.0,
+  "maximum": 10,
+  "initial": {
+    "table": {
+      "red": 3,
+      "blue": 3,
+      "green": 1
+    },
+    "bowls_empty": true,
+    "deviation": "现场比官方起点多一块蓝积木。"
+  },
+  "final": {
+    "yellow": {
+      "red": 2
+    },
+    "mint": {
+      "blue": 1
+    },
+    "table": {
+      "red": 1,
+      "blue": 2,
+      "green": 1
+    }
+  },
+  "ros_observed": {
+    "running_local": "19:43:37.230",
+    "stopping_local": "19:44:16.879",
+    "idle_local": "19:44:18.081"
+  },
+  "stop_cause": "现场终端报告达到目标库存后结束当前 Client，两次新空闲回报，停后连续至少1秒通过。",
+  "time_zone": "Asia/Shanghai",
+  "evidence": [
+    {
+      "view": "head",
+      "source_time": "2026-11-28T19:43:37.122+08:00",
+      "file": "head-1795866217801-530.jpg",
+      "observation": "起点，黄碗与薄荷绿碗均空，桌面三红、三蓝、一绿。"
+    },
+    {
+      "view": "head",
+      "source_time": "2026-11-28T19:43:47.726+08:00",
+      "file": "head-1795866228411-583.jpg",
+      "observation": "第一块红积木已在黄碗。"
+    },
+    {
+      "view": "head",
+      "source_time": "2026-11-28T19:43:58.330+08:00",
+      "file": "head-1795866239021-636.jpg",
+      "observation": "黄碗内可见两红，薄荷绿碗仍空，推理继续。"
+    },
+    {
+      "view": "left",
+      "source_time": "2026-11-28T19:44:12.364+08:00",
+      "file": "left-1795866253053-706.jpg",
+      "observation": "左爪夹持蓝块，薄荷绿碗位于夹点下方。"
+    },
+    {
+      "view": "head",
+      "source_time": "2026-11-28T19:44:15.158+08:00",
+      "file": "head-1795866255841-720.jpg",
+      "observation": "蓝块已留在薄荷绿碗，夹爪撤开。"
+    },
+    {
+      "view": "head",
+      "source_time": "2026-11-28T19:44:19.770+08:00",
+      "file": "head-1795866260460-743.jpg",
+      "observation": "停后两碗库存为两红与一蓝，桌面余一红、两蓝、一绿。"
+    },
+    {
+      "view": "left",
+      "source_time": "2026-11-28T19:44:19.792+08:00",
+      "file": "left-1795866260464-743.jpg",
+      "observation": "打开的左爪、薄荷绿碗一蓝、黄碗两红在同一帧可见。"
+    }
+  ]
+}
