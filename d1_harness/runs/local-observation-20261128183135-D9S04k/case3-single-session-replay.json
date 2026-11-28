@@ -1,0 +1,91 @@
+{
+  "case": 3,
+  "instruction": "把两块红积木放进黄碗、一块蓝积木放进薄荷绿碗。",
+  "client_sessions_per_attempt": 1,
+  "recordings_reviewed": 3,
+  "scope": "三次既有实机录像的离线判定。以源时间对齐三路，用头部画面计数。录像中缺少一次从双空碗到两红一蓝并在停后保持的成功实拍。",
+  "implementation_sha256": {
+    "__main__.py": "88f08d9e32cd363bb7a0fc2c1a92b39d4323d78600d256ca7cdf5940160ef100",
+    "rsi_vision.py": "d545074ca60ac28aaa5946b6884a5556b3104f5eb72517a9827c73d08a96a13a",
+    "work_order.py": "eeafec9b1ac6a065cc4e0b7330f313c70d9f74d06176ac5f99c986a20fd5dcfa"
+  },
+  "runs": [
+    {
+      "case": 3,
+      "video": "local-observation-20261128181213-fuBpyj",
+      "views": [
+        "head",
+        "left",
+        "right"
+      ],
+      "inventory_view": "head",
+      "sampled": 73,
+      "readable": 59,
+      "completion_scope": "三路录像按推理状态核对运行与停后复核；单独视频只给视觉证据",
+      "start_s": null,
+      "inventory_stop_candidate_s": null,
+      "events": [],
+      "partial_inventory": {
+        "2,0": {
+          "time_s": 21.204,
+          "action": "continue",
+          "source_unix_s": 1795860754.216733,
+          "source_time_local": "2026-11-28T18:12:34.216+08:00"
+        }
+      },
+      "unanchored_evidence": {},
+      "outcome": "no_start_observed",
+      "initial_inference_state": 3,
+      "source_origin_unix_s": 1795860733.012735
+    },
+    {
+      "case": 3,
+      "video": "local-observation-20261128182045-dqp8jc",
+      "views": [
+        "head",
+        "left",
+        "right"
+      ],
+      "inventory_view": "head",
+      "sampled": 183,
+      "readable": 137,
+      "completion_scope": "三路录像按推理状态核对运行与停后复核；单独视频只给视觉证据",
+      "start_s": 0.0,
+      "inventory_stop_candidate_s": null,
+      "events": [],
+      "partial_inventory": {},
+      "unanchored_evidence": {},
+      "outcome": "incomplete",
+      "initial_inference_state": 0,
+      "source_origin_unix_s": 1795861245.140955
+    },
+    {
+      "case": 3,
+      "video": "local-observation-20261128183135-D9S04k",
+      "views": [
+        "head",
+        "left",
+        "right"
+      ],
+      "inventory_view": "head",
+      "sampled": 33,
+      "readable": 0,
+      "completion_scope": "三路录像按推理状态核对运行与停后复核；单独视频只给视觉证据",
+      "start_s": null,
+      "inventory_stop_candidate_s": null,
+      "events": [],
+      "partial_inventory": {},
+      "unanchored_evidence": {
+        "overflow": {
+          "event": "overflow",
+          "time_s": 12.792,
+          "source_unix_s": 1795861907.589229,
+          "source_time_local": "2026-11-28T18:31:47.589+08:00"
+        }
+      },
+      "outcome": "deviation_without_start",
+      "initial_inference_state": 3,
+      "source_origin_unix_s": 1795861894.797275
+    }
+  ]
+}

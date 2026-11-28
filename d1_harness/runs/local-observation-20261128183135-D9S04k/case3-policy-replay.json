@@ -1,0 +1,98 @@
+{
+  "case": 3,
+  "evaluation": "三次实机录像的离线政策回放",
+  "views": "头部、左腕、右腕源时间同步≤80毫秒，算法读头部，人工评分复核双腕。",
+  "scope": "只对已录画面作判定。中途开始的录像不作完整通过；录像中没有完成两段实机启停的有效满分正例。",
+  "implementation_sha256": {
+    "__main__.py": "fdd9d5cb45f062ed936a2fa76a03a1341a89b870aed83af3face1aabe6b349fb",
+    "rsi_vision.py": "d545074ca60ac28aaa5946b6884a5556b3104f5eb72517a9827c73d08a96a13a",
+    "work_order.py": "228486e514bc6290189d6b6ec5da060b0c02b6f6e6cf85cd402a8334d2babd08"
+  },
+  "runs": [
+    {
+      "case": 3,
+      "video": "local-observation-20261128181213-fuBpyj",
+      "views": [
+        "head",
+        "left",
+        "right"
+      ],
+      "inventory_view": "head",
+      "sampled": 73,
+      "readable": 59,
+      "completion_scope": "离线库存复核；现场须停机、确认空闲后再复核稳定至少一秒",
+      "start_s": null,
+      "inventory_stop_candidate_s": null,
+      "events": [],
+      "unanchored_evidence": {
+        "red_ready": {
+          "event": "red_ready",
+          "time_s": 20.028,
+          "phase": 1,
+          "source_unix_s": 1795860753.040748,
+          "source_time_local": "18:12:33.040"
+        }
+      },
+      "outcome": "no_start_observed",
+      "initial_inference_state": 3,
+      "source_origin_unix_s": 1795860733.012735,
+      "previous_behavior_and_review": "上一版因读碗或相机条件中止。当时终局黄碗两红、薄荷绿碗空；可验证单独红阶段。",
+      "final_self_score": 7.5,
+      "manual_score_record": "C:\\Users\\27215\\BrightFinal\\d1_harness\\runs\\local-observation-20261128181213-fuBpyj\\case3-score.json"
+    },
+    {
+      "case": 3,
+      "video": "local-observation-20261128182045-dqp8jc",
+      "views": [
+        "head",
+        "left",
+        "right"
+      ],
+      "inventory_view": "head",
+      "sampled": 183,
+      "readable": 137,
+      "completion_scope": "离线库存复核；现场须停机、确认空闲后再复核稳定至少一秒",
+      "start_s": 0.0,
+      "inventory_stop_candidate_s": null,
+      "events": [],
+      "unanchored_evidence": {},
+      "outcome": "incomplete",
+      "initial_inference_state": 0,
+      "source_origin_unix_s": 1795861245.140955,
+      "previous_behavior_and_review": "上一版因八秒库存不确定中止。一块红已放入黄碗，第二块留在夹爪，薄荷绿碗空；不能算第二块已放。",
+      "final_self_score": 5.0,
+      "manual_score_record": "C:\\Users\\27215\\BrightFinal\\d1_harness\\runs\\local-observation-20261128182045-dqp8jc\\case3-score.json"
+    },
+    {
+      "case": 3,
+      "video": "local-observation-20261128183135-D9S04k",
+      "views": [
+        "head",
+        "left",
+        "right"
+      ],
+      "inventory_view": "head",
+      "sampled": 33,
+      "readable": 0,
+      "completion_scope": "离线库存复核；现场须停机、确认空闲后再复核稳定至少一秒",
+      "start_s": null,
+      "inventory_stop_candidate_s": null,
+      "events": [],
+      "unanchored_evidence": {
+        "overflow": {
+          "event": "overflow",
+          "time_s": 12.792,
+          "phase": 1,
+          "source_unix_s": 1795861907.589229,
+          "source_time_local": "18:31:47.589"
+        }
+      },
+      "outcome": "deviation_without_start",
+      "initial_inference_state": 3,
+      "source_origin_unix_s": 1795861894.797275,
+      "previous_behavior_and_review": "旧版在多放后继续抓，终局黄碗三红一绿，薄荷绿碗两蓝；粗看头部两红时有相互遮挡。",
+      "final_self_score": 7.5,
+      "manual_score_record": "C:\\Users\\27215\\BrightFinal\\d1_harness\\runs\\local-observation-20261128183135-D9S04k\\case3-score.json"
+    }
+  ]
+}

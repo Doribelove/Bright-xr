@@ -1,0 +1,129 @@
+{
+  "case": 3,
+  "capture": "local-observation-20261128183135-D9S04k",
+  "time_zone": "Asia/Shanghai",
+  "instruction": "把两块红积木放进黄碗、一块蓝积木放进薄荷绿碗。",
+  "review": "三路录像人工自评，按最终碗内实物计分",
+  "items": {
+    "黄碗第一个红块": 2.5,
+    "黄碗第二个红块": 2.5,
+    "薄荷绿碗一个蓝块": 2.5,
+    "没有多放": 0
+  },
+  "total": 7.5,
+  "maximum": 10,
+  "exact_inventory_pass": false,
+  "final": {
+    "yellow": {
+      "red": 3,
+      "green": 1
+    },
+    "mint": {
+      "blue": 2
+    }
+  },
+  "extras": {
+    "yellow": {
+      "red": 1,
+      "green": 1
+    },
+    "mint": {
+      "blue": 1
+    }
+  },
+  "inference_idle_received_local": "18:32:34.680",
+  "evidence_scope": "录像首个状态已是运行中，未拍到从双空碗开局。头部角度两块红有重叠，借助左腕侧视区分。",
+  "timeline": [
+    {
+      "source_time_local": "18:31:34.797",
+      "annotation": "拍摄开始时，薄荷绿碗已有一蓝，另一蓝在爪边。",
+      "frames": {
+        "head": {
+          "source_time_local": "18:31:34.797",
+          "file": "head-1795861895429-0.jpg"
+        },
+        "left": {
+          "source_time_local": "18:31:34.830",
+          "file": "left-1795861895461-0.jpg"
+        },
+        "right": {
+          "source_time_local": "18:31:34.842",
+          "file": "right-1795861895473-0.jpg"
+        }
+      }
+    },
+    {
+      "source_time_local": "18:31:40.585",
+      "annotation": "第二块蓝已松开，头部画面可见两蓝。",
+      "frames": {
+        "head": {
+          "source_time_local": "18:31:40.585",
+          "file": "head-1795861901236-29.jpg"
+        },
+        "left": {
+          "source_time_local": "18:31:40.626",
+          "file": "left-1795861901265-29.jpg"
+        },
+        "right": {
+          "source_time_local": "18:31:40.642",
+          "file": "right-1795861901278-29.jpg"
+        }
+      }
+    },
+    {
+      "source_time_local": "18:31:49.809",
+      "annotation": "左腕侧视可分出三块红；右腕同时可见两蓝。",
+      "frames": {
+        "head": {
+          "source_time_local": "18:31:49.809",
+          "file": "head-1795861910449-75.jpg"
+        },
+        "left": {
+          "source_time_local": "18:31:49.822",
+          "file": "left-1795861910478-75.jpg"
+        },
+        "right": {
+          "source_time_local": "18:31:49.838",
+          "file": "right-1795861910490-75.jpg"
+        }
+      }
+    },
+    {
+      "source_time_local": "18:31:57.821",
+      "annotation": "绿块也已落入黄碗，夹爪离开。",
+      "frames": {
+        "head": {
+          "source_time_local": "18:31:57.821",
+          "file": "head-1795861918456-115.jpg"
+        },
+        "left": {
+          "source_time_local": "18:31:57.854",
+          "file": "left-1795861918485-115.jpg"
+        },
+        "right": {
+          "source_time_local": "18:31:57.870",
+          "file": "right-1795861918497-115.jpg"
+        }
+      }
+    },
+    {
+      "source_time_local": "18:32:36.461",
+      "annotation": "停稳后，黄碗三红一绿，薄荷绿碗两蓝。",
+      "frames": {
+        "head": {
+          "source_time_local": "18:32:36.461",
+          "file": "head-1795861957096-308.jpg"
+        },
+        "left": {
+          "source_time_local": "18:32:36.274",
+          "file": "left-1795861956933-307.jpg"
+        },
+        "right": {
+          "source_time_local": "18:32:36.290",
+          "file": "right-1795861956934-307.jpg"
+        }
+      }
+    }
+  ],
+  "contact_sheet": "case3-reviewed.jpg"
+}
