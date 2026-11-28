@@ -1,0 +1,79 @@
+{
+  "startUtc": "2026-11-28T11:47:03.596Z",
+  "endUtc": "2026-11-28T11:56:24.434Z",
+  "reason": "idle with post-roll",
+  "waitForRun": true,
+  "sawRun": true,
+  "counts": {
+    "head": 2802,
+    "left": 2802,
+    "right": 2802,
+    "inference": 1862,
+    "recording": 561
+  },
+  "states": {
+    "inference": 0,
+    "recording": 1
+  },
+  "errors": [],
+  "feedbackCounts": {
+    "/left_gripper/joint_states": 13960,
+    "/left_arm/end_pose": 13959,
+    "/right_gripper/joint_states": 13958,
+    "/right_arm/end_pose": 13958
+  },
+  "cameraRequestedIntervalMs": 200,
+  "cameraReceiveFPS": {
+    "head": 5,
+    "left": 5,
+    "right": 5
+  },
+  "bridgeAddress": "10.230.20.24",
+  "cameraEncoding": "cbor",
+  "cameraFreshness": {
+    "maxSourceAgeMs": 1500,
+    "maxFutureMs": 500
+  },
+  "cameraTransport": {
+    "head": {
+      "connections": 1,
+      "finalIntervalMs": 200,
+      "freshFrames": 2802,
+      "staleFrames": 0
+    },
+    "left": {
+      "connections": 1,
+      "finalIntervalMs": 200,
+      "freshFrames": 2802,
+      "staleFrames": 0
+    },
+    "right": {
+      "connections": 1,
+      "finalIntervalMs": 200,
+      "freshFrames": 2802,
+      "staleFrames": 0
+    }
+  },
+  "coverageGaps": {
+    "head": {
+      "thresholdMs": 750,
+      "gaps": []
+    },
+    "left": {
+      "thresholdMs": 750,
+      "gaps": []
+    },
+    "right": {
+      "thresholdMs": 750,
+      "gaps": []
+    },
+    "inference": {
+      "thresholdMs": 2200,
+      "gaps": []
+    },
+    "recording": {
+      "thresholdMs": 2200,
+      "gaps": []
+    }
+  }
+}
