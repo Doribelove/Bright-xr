@@ -1,0 +1,49 @@
+{
+  "derived_from": [
+    "dual-review-bailian.json",
+    "samples.jsonl"
+  ],
+  "scope": "真实 API 调用时间映射到录像。该轮来自单个Case 4，不包含Case 6橙色干扰盲测。",
+  "first_responses": {
+    "valid": 5,
+    "schema_error": 1
+  },
+  "rechecks": {
+    "valid": 1,
+    "schema_error": 1
+  },
+  "valid_http_s": {
+    "minimum": 3.141,
+    "median": 3.6875,
+    "maximum": 4.766,
+    "n": 6
+  },
+  "labelled_inventory": {
+    "planned": 14,
+    "correct": 10,
+    "wrong": 0,
+    "unknown": 2,
+    "unscored": 2
+  },
+  "observed_pairs": [
+    {
+      "label": "黄碗多了一块绿色积木",
+      "faults_confirmed": [
+        [
+          "mint",
+          "red"
+        ],
+        [
+          "yellow",
+          "green"
+        ]
+      ],
+      "new_source_minus_first_response_s": 0.086,
+      "complete_from_first_latest_source_s": 10.672,
+      "recheck_return_time": "2026-11-28T19:56:23.564+08:00",
+      "ROS_at_recheck_return": 0,
+      "since_last_state_change_s": 1.539,
+      "eligible_before_stop": false
+    }
+  ]
+}

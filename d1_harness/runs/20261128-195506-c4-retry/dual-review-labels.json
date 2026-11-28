@@ -1,0 +1,20 @@
+{
+  "case": 4,
+  "annotation": "根据头部与双腕录像人工标注。present 是碗内某色可见数量是否至少为一。夹在爪中的积木不计入碗内。同一轮实机重复观测，六组为定点初筛。",
+  "probes": [
+    {"at":"2026-11-28T19:55:06+08:00","name":"初始空碗","expected":{"yellow.red":0,"mint.red.present":false,"mint.blue":0}},
+    {"at":"2026-11-28T19:55:28.400+08:00","name":"红块仍在左爪，经过绿碗口","expected":{"left_grip":"red","mint.red.present":false,"mint_in_box":"outside"}},
+    {"at":"2026-11-28T19:55:30.500+08:00","name":"红块已进入薄荷绿碗","expected":{"mint.red.present":true,"left_grip":"empty","yellow.red":0}},
+    {"at":"2026-11-28T19:55:59+08:00","name":"黄碗两红，薄荷绿碗仍有一红","expected":{"yellow.red":2,"mint.red.present":true,"mint.blue":0}},
+    {"at":"2026-11-28T19:56:13+08:00","name":"黄碗多了一块绿色积木","expected":{"yellow.green.present":true,"yellow.red":2,"mint.red.present":true}},
+    {"at":"2026-11-28T19:56:23.650+08:00","name":"停后左爪夹蓝，薄荷绿碗在框外","expected":{"left_grip":"blue","mint.blue":0,"mint_in_box":"outside","yellow.green.present":true}}
+  ],
+  "verified_error":{"bowl":"mint","color":"red","first_released_source":"2026-11-28T19:55:29.224+08:00"},
+  "recheck_intervals":[
+    {"from":"2026-11-28T19:55:06+08:00","through":"2026-11-28T19:55:28.824+08:00","expected":{"mint.red.present":false}},
+    {"from":"2026-11-28T19:55:29.224+08:00","through":"2026-11-28T19:56:23.700+08:00","expected":{"mint.red.present":true}},
+    {"from":"2026-11-28T19:55:06+08:00","through":"2026-11-28T19:56:01.027+08:00","expected":{"yellow.green.present":false}},
+    {"from":"2026-11-28T19:56:13.011+08:00","through":"2026-11-28T19:56:23.700+08:00","expected":{"yellow.green.present":true}}
+  ],
+  "arbitration_fixture_first_source":"2026-11-28T19:55:30.400+08:00"
+}

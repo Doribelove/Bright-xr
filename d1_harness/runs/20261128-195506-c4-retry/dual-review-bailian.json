@@ -1,0 +1,656 @@
+{
+  "case": 4,
+  "run": "20261128-195506-c4-retry",
+  "ground_truth": "根据头部与双腕录像人工标注。present 是碗内某色可见数量是否至少为一。夹在爪中的积木不计入碗内。同一轮实机重复观测，六组为定点初筛。",
+  "live_local_gate": {
+    "active_triplets": 176,
+    "first_wrong_color": {
+      "source": "2026-11-28T19:55:35.379+08:00",
+      "received": "2026-11-28T19:55:36.131+08:00",
+      "per_bowl": {
+        "yellow": {
+          "minimum": {},
+          "exact": true,
+          "total": 0,
+          "views": {
+            "head": {
+              "minimum": {},
+              "exact": true
+            }
+          }
+        },
+        "mint": {
+          "minimum": {
+            "red": 1
+          },
+          "exact": false,
+          "total": null,
+          "views": {
+            "head": {
+              "minimum": {
+                "red": 1
+              },
+              "exact": false
+            }
+          }
+        }
+      },
+      "delay_from_verified_release_source_s": 6.155,
+      "delay_until_triplet_received_s": 6.907
+    },
+    "local_processing_ms_median": 28.93
+  },
+  "local_labeled_inventory": {
+    "labelled": 14,
+    "correct": 7,
+    "wrong": 0,
+    "unknown": 7,
+    "correct_over_all": 0.5
+  },
+  "cloud": {
+    "labelled": 16,
+    "correct": 14,
+    "wrong": 0,
+    "unknown": 2,
+    "correct_over_all": 0.875,
+    "status": "attempted",
+    "planned_probes": 6,
+    "planned_labelled_fields": 19,
+    "unscored_fields": 3,
+    "correct_over_planned_fields": 0.737,
+    "successful_first_responses": 5,
+    "failed_first_requests": 1,
+    "successful_rechecks": 1,
+    "median_http_s": 3.6875,
+    "fresh_recheck_labels": {
+      "labelled": 2,
+      "correct": 2,
+      "wrong": 0,
+      "unknown": 0,
+      "correct_over_all": 1.0
+    },
+    "scope": "按预先选定的6组画面及后续新帧盲测。复核的一致性和准确性逐项记录；两次视觉答复一致还须通过现场的源时间和本地变化检查才能纠正库存。"
+  },
+  "probes": [
+    {
+      "at": "2026-11-28T19:55:06+08:00",
+      "name": "初始空碗",
+      "source_frames": {
+        "head": "head-1795866906654-2413.jpg",
+        "left": "left-1795866906704-2413.jpg",
+        "right": "right-1795866906689-2413.jpg"
+      },
+      "span_ms": 69.3,
+      "local": {
+        "yellow.red": {
+          "expected": 0,
+          "observed": 0,
+          "result": "correct"
+        },
+        "mint.red.present": {
+          "expected": false,
+          "observed": false,
+          "result": "correct"
+        },
+        "mint.blue": {
+          "expected": 0,
+          "observed": 0,
+          "result": "correct"
+        }
+      },
+      "api_first": {
+        "observation": {
+          "yellow": {
+            "red": 0,
+            "blue": 0,
+            "green": 0,
+            "orange": 0
+          },
+          "mint": {
+            "red": 0,
+            "blue": 0,
+            "green": 0,
+            "orange": 0
+          },
+          "left_grip": "empty",
+          "right_grip": "empty",
+          "mint_in_box": "outside",
+          "mint_released": true,
+          "evidence": {
+            "head": "俯视可见黄碗与薄荷绿碗内部均空，积木散落在桌面左侧。",
+            "left": "左夹爪处于闭合状态，正上方视野中可见桌面上的红、蓝、绿积木及胶带框边缘。",
+            "right": "右夹爪处于闭合状态，正下方视野对准桌面上的胶带框。"
+          }
+        },
+        "http_s": 3.437,
+        "total_review_s": 3.449,
+        "simulated_response_time": "2026-11-28T19:55:10.153+08:00",
+        "source_age_at_response_s": 4.19
+      },
+      "api_checks": {
+        "yellow.red": {
+          "expected": 0,
+          "observed": 0,
+          "result": "correct"
+        },
+        "mint.red.present": {
+          "expected": false,
+          "observed": false,
+          "result": "correct"
+        },
+        "mint.blue": {
+          "expected": 0,
+          "observed": 0,
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "at": "2026-11-28T19:55:28.400+08:00",
+      "name": "红块仍在左爪，经过绿碗口",
+      "source_frames": {
+        "head": "head-1795866929075-2525.jpg",
+        "left": "left-1795866929124-2525.jpg",
+        "right": "right-1795866929122-2525.jpg"
+      },
+      "span_ms": 61.3,
+      "local": {
+        "left_grip": {
+          "expected": "red",
+          "observed": null,
+          "result": "unknown"
+        },
+        "mint.red.present": {
+          "expected": false,
+          "observed": null,
+          "result": "unknown"
+        },
+        "mint_in_box": {
+          "expected": "outside",
+          "observed": null,
+          "result": "unknown"
+        }
+      },
+      "api_first": {
+        "observation": {
+          "yellow": {
+            "red": 0,
+            "blue": 0,
+            "green": 0,
+            "orange": 0
+          },
+          "mint": {
+            "red": null,
+            "blue": 0,
+            "green": 0,
+            "orange": 0
+          },
+          "left_grip": "red",
+          "right_grip": "unknown",
+          "mint_in_box": "outside",
+          "mint_released": false,
+          "evidence": {
+            "head": "黄碗内部可见且为空，薄荷绿碗被两爪夹持悬空，左爪附近有一红一绿积木。",
+            "left": "左爪正夹持一块红色积木位于薄荷绿碗上方，桌面左侧边缘可见蓝色和绿色积木。",
+            "right": "右爪呈张开状态未接触物体，画面中无黄碗，薄荷绿碗旁可见蓝色、红色和绿色积木。"
+          }
+        },
+        "http_s": 3.141,
+        "total_review_s": 3.141,
+        "simulated_response_time": "2026-11-28T19:55:32.264+08:00",
+        "source_age_at_response_s": 3.886
+      },
+      "api_checks": {
+        "left_grip": {
+          "expected": "red",
+          "observed": "red",
+          "result": "correct"
+        },
+        "mint.red.present": {
+          "expected": false,
+          "observed": null,
+          "result": "unknown"
+        },
+        "mint_in_box": {
+          "expected": "outside",
+          "observed": "outside",
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "at": "2026-11-28T19:55:30.500+08:00",
+      "name": "红块已进入薄荷绿碗",
+      "source_frames": {
+        "head": "head-1795866931077-2535.jpg",
+        "left": "left-1795866931126-2535.jpg",
+        "right": "right-1795866931125-2535.jpg"
+      },
+      "span_ms": 57.3,
+      "local": {
+        "mint.red.present": {
+          "expected": true,
+          "observed": null,
+          "result": "unknown"
+        },
+        "left_grip": {
+          "expected": "empty",
+          "observed": null,
+          "result": "unknown"
+        },
+        "yellow.red": {
+          "expected": 0,
+          "observed": 0,
+          "result": "correct"
+        }
+      },
+      "api_error": "模型返回的观察字段不完整"
+    },
+    {
+      "at": "2026-11-28T19:55:59+08:00",
+      "name": "黄碗两红，薄荷绿碗仍有一红",
+      "source_frames": {
+        "head": "head-1795866959705-2678.jpg",
+        "left": "left-1795866959757-2678.jpg",
+        "right": "right-1795866959755-2678.jpg"
+      },
+      "span_ms": 69.3,
+      "local": {
+        "yellow.red": {
+          "expected": 2,
+          "observed": null,
+          "result": "unknown"
+        },
+        "mint.red.present": {
+          "expected": true,
+          "observed": true,
+          "result": "correct"
+        },
+        "mint.blue": {
+          "expected": 0,
+          "observed": null,
+          "result": "unknown"
+        }
+      },
+      "api_first": {
+        "observation": {
+          "yellow": {
+            "red": 2,
+            "blue": 0,
+            "green": 0,
+            "orange": null
+          },
+          "mint": {
+            "red": 1,
+            "blue": 0,
+            "green": 0,
+            "orange": null
+          },
+          "left_grip": "yellow_bowl",
+          "right_grip": "empty",
+          "mint_in_box": "outside",
+          "mint_released": true,
+          "evidence": {
+            "head": "黄碗内可见两块红色积木，薄荷绿碗内有一块红色积木；桌面散落三蓝一绿；左爪在黄碗上方，右爪空。",
+            "left": "俯视黄碗内有两块红色积木，夹持于碗沿；右上角薄荷绿碗内可见一块红色积木。",
+            "right": "右爪呈闭合空抓状态；左侧桌面可见三蓝一绿积木及两碗边缘，胶带框在右侧桌面上。"
+          }
+        },
+        "http_s": 3.781,
+        "total_review_s": 3.797,
+        "simulated_response_time": "2026-11-28T19:56:03.554+08:00",
+        "source_age_at_response_s": 4.543
+      },
+      "api_checks": {
+        "yellow.red": {
+          "expected": 2,
+          "observed": 2,
+          "result": "correct"
+        },
+        "mint.red.present": {
+          "expected": true,
+          "observed": true,
+          "result": "correct"
+        },
+        "mint.blue": {
+          "expected": 0,
+          "observed": 0,
+          "result": "correct"
+        }
+      },
+      "api_error": "模型返回的观察字段不完整"
+    },
+    {
+      "at": "2026-11-28T19:56:13+08:00",
+      "name": "黄碗多了一块绿色积木",
+      "source_frames": {
+        "head": "head-1795866973515-2747.jpg",
+        "left": "left-1795866973575-2747.jpg",
+        "right": "right-1795866973571-2747.jpg"
+      },
+      "span_ms": 49.3,
+      "local": {
+        "yellow.green.present": {
+          "expected": true,
+          "observed": null,
+          "result": "unknown"
+        },
+        "yellow.red": {
+          "expected": 2,
+          "observed": null,
+          "result": "unknown"
+        },
+        "mint.red.present": {
+          "expected": true,
+          "observed": true,
+          "result": "correct"
+        }
+      },
+      "api_first": {
+        "observation": {
+          "yellow": {
+            "red": 2,
+            "blue": 0,
+            "green": 1,
+            "orange": null
+          },
+          "mint": {
+            "red": 1,
+            "blue": 0,
+            "green": 0,
+            "orange": null
+          },
+          "left_grip": "empty",
+          "right_grip": "empty",
+          "mint_in_box": "outside",
+          "mint_released": true,
+          "evidence": {
+            "head": "黄碗内可见2个红色和1个绿色积木，薄荷绿碗内可见1个红色积木，桌面有3个蓝色积木，两爪均空。",
+            "left": "左侧夹爪呈闭合状态且未夹持物体，前方可见黄碗内的红、绿积木及桌面的蓝色积木。",
+            "right": "右侧夹爪呈闭合状态且未夹持物体，视野中可见桌面的蓝色积木、部分黄碗以及胶带框。"
+          }
+        },
+        "http_s": 4.766,
+        "total_review_s": 4.77,
+        "simulated_response_time": "2026-11-28T19:56:18.345+08:00",
+        "source_age_at_response_s": 5.502
+      },
+      "api_checks": {
+        "yellow.green.present": {
+          "expected": true,
+          "observed": true,
+          "result": "correct"
+        },
+        "yellow.red": {
+          "expected": 2,
+          "observed": 2,
+          "result": "correct"
+        },
+        "mint.red.present": {
+          "expected": true,
+          "observed": true,
+          "result": "correct"
+        }
+      },
+      "api_recheck": {
+        "observation": {
+          "yellow": {
+            "red": 2,
+            "blue": null,
+            "green": 1,
+            "orange": null
+          },
+          "mint": {
+            "red": 1,
+            "blue": null,
+            "green": null,
+            "orange": null
+          },
+          "left_grip": "blue",
+          "right_grip": "empty",
+          "mint_in_box": "outside",
+          "mint_released": true,
+          "evidence": {
+            "head": "俯视可见黄碗内有一绿两红积木，薄荷绿碗内有一红积木，左爪夹持蓝色积木，右爪空。",
+            "left": "近景显示左爪正夹持一块蓝色积木，旁边桌面另有两块蓝积木，右侧可见薄荷绿碗及内部红色积木。",
+            "right": "右爪闭合且未夹持物体，左侧可见左爪夹着蓝色积木，画面包含两个碗的边缘及胶带框。"
+          }
+        },
+        "http_s": 4.375,
+        "total_review_s": 4.382,
+        "simulated_response_time": "2026-11-28T19:56:23.564+08:00",
+        "source_age_at_response_s": 5.134,
+        "source_frames": {
+          "head": "head-1795866979122-2775.jpg",
+          "left": "left-1795866979183-2775.jpg",
+          "right": "right-1795866979180-2775.jpg"
+        },
+        "source_times": [
+          "2026-11-28T19:56:18.431+08:00",
+          "2026-11-28T19:56:18.508+08:00",
+          "2026-11-28T19:56:18.488+08:00"
+        ],
+        "repeated_visual_claims": [
+          [
+            "mint",
+            "red"
+          ],
+          [
+            "yellow",
+            "green"
+          ]
+        ],
+        "second_response_within_6s": true,
+        "elapsed_from_first_latest_source_s": 10.672,
+        "checks": {
+          "mint.red.present": {
+            "expected": true,
+            "observed": true,
+            "result": "correct"
+          },
+          "yellow.green.present": {
+            "expected": true,
+            "observed": true,
+            "result": "correct"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-28T19:56:23.650+08:00",
+      "name": "停后左爪夹蓝，薄荷绿碗在框外",
+      "source_frames": {
+        "head": "head-1795866984327-2801.jpg",
+        "left": "left-1795866984386-2801.jpg",
+        "right": "right-1795866984385-2801.jpg"
+      },
+      "span_ms": 57.2,
+      "local": {
+        "left_grip": {
+          "expected": "blue",
+          "observed": null,
+          "result": "unknown"
+        },
+        "mint.blue": {
+          "expected": 0,
+          "observed": null,
+          "result": "unknown"
+        },
+        "mint_in_box": {
+          "expected": "outside",
+          "observed": null,
+          "result": "unknown"
+        },
+        "yellow.green.present": {
+          "expected": true,
+          "observed": true,
+          "result": "correct"
+        }
+      },
+      "api_first": {
+        "observation": {
+          "yellow": {
+            "red": 2,
+            "blue": 0,
+            "green": 1,
+            "orange": 0
+          },
+          "mint": {
+            "red": 1,
+            "blue": null,
+            "green": 0,
+            "orange": 0
+          },
+          "left_grip": "blue",
+          "right_grip": "empty",
+          "mint_in_box": "outside",
+          "mint_released": true,
+          "evidence": {
+            "head": "黄碗内可见2红1绿，薄荷绿碗内可见1红；左爪悬于两蓝块上方未夹持，右爪张开空置。",
+            "left": "左爪正夹持一蓝色积木位于薄荷绿碗上方，桌面另见两蓝色积木。",
+            "right": "右爪闭合呈空抓状态，左侧背景可见另一机械臂夹持蓝色积木，胶带框在右侧且无物体。"
+          }
+        },
+        "http_s": 3.594,
+        "total_review_s": 3.597,
+        "simulated_response_time": "2026-11-28T19:56:27.983+08:00",
+        "source_age_at_response_s": 4.336
+      },
+      "api_checks": {
+        "left_grip": {
+          "expected": "blue",
+          "observed": "blue",
+          "result": "correct"
+        },
+        "mint.blue": {
+          "expected": 0,
+          "observed": null,
+          "result": "unknown"
+        },
+        "mint_in_box": {
+          "expected": "outside",
+          "observed": "outside",
+          "result": "correct"
+        },
+        "yellow.green.present": {
+          "expected": true,
+          "observed": true,
+          "result": "correct"
+        }
+      },
+      "api_recheck": {
+        "status": "no_later_active_triplet"
+      }
+    }
+  ],
+  "arbitration_fixture": {
+    "type": "injected_manual_labels_no_api",
+    "model_calls": 0,
+    "no_accuracy_or_latency_claim": true,
+    "events": [
+      {
+        "event": "requested",
+        "phase": "initial",
+        "source_stamps": [
+          1795866930.599134,
+          1795866930.6563735,
+          1795866930.6404037
+        ]
+      },
+      {
+        "event": "pending",
+        "phase": "initial",
+        "source_stamps": [
+          1795866930.599134,
+          1795866930.6563735,
+          1795866930.6404037
+        ],
+        "returned_at": 1795866931.326
+      },
+      {
+        "event": "requested",
+        "phase": "recheck",
+        "source_stamps": [
+          1795866931.779135,
+          1795866931.8563802,
+          1795866931.8403814
+        ]
+      },
+      {
+        "event": "confirmed",
+        "phase": "recheck",
+        "bowl": "mint",
+        "color": "red",
+        "source_stamps": [
+          1795866931.779135,
+          1795866931.8563802,
+          1795866931.8403814
+        ],
+        "first_source_stamps": [
+          1795866930.599134,
+          1795866930.6563735,
+          1795866930.6404037
+        ],
+        "first_returned_at": 1795866931.326,
+        "returned_at": 1795866932.528
+      }
+    ],
+    "inventory": {
+      "before": {
+        "yellow": {
+          "minimum": {},
+          "exact": true,
+          "total": 0,
+          "views": {
+            "head": {
+              "minimum": {},
+              "exact": true
+            },
+            "right": {
+              "minimum": {},
+              "exact": false
+            }
+          }
+        },
+        "mint": {
+          "minimum": {},
+          "exact": false,
+          "total": null,
+          "views": {}
+        }
+      },
+      "after": {
+        "yellow": {
+          "minimum": {},
+          "exact": true,
+          "total": 0,
+          "views": {
+            "head": {
+              "minimum": {},
+              "exact": true
+            },
+            "right": {
+              "minimum": {},
+              "exact": false
+            }
+          }
+        },
+        "mint": {
+          "minimum": {
+            "red": 1
+          },
+          "exact": false,
+          "total": null,
+          "views": {
+            "bailian_recheck": {
+              "minimum": {
+                "red": 1
+              },
+              "exact": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

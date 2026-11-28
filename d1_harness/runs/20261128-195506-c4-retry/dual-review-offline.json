@@ -1,0 +1,353 @@
+{
+  "case": 4,
+  "run": "20261128-195506-c4-retry",
+  "ground_truth": "根据头部与双腕录像人工标注。present 是碗内某色可见数量是否至少为一。夹在爪中的积木不计入碗内。同一轮实机重复观测，六组为定点初筛。",
+  "live_local_gate": {
+    "active_triplets": 176,
+    "first_wrong_color": {
+      "source": "2026-11-28T19:55:35.379+08:00",
+      "received": "2026-11-28T19:55:36.131+08:00",
+      "per_bowl": {
+        "yellow": {
+          "minimum": {},
+          "exact": true,
+          "total": 0,
+          "views": {
+            "head": {
+              "minimum": {},
+              "exact": true
+            }
+          }
+        },
+        "mint": {
+          "minimum": {
+            "red": 1
+          },
+          "exact": false,
+          "total": null,
+          "views": {
+            "head": {
+              "minimum": {
+                "red": 1
+              },
+              "exact": false
+            }
+          }
+        }
+      },
+      "delay_from_verified_release_source_s": 6.155,
+      "delay_until_triplet_received_s": 6.907
+    },
+    "local_processing_ms_median": 28.94
+  },
+  "local_labeled_inventory": {
+    "labelled": 14,
+    "correct": 7,
+    "wrong": 0,
+    "unknown": 7,
+    "correct_over_all": 0.5
+  },
+  "cloud": {
+    "labelled": 0,
+    "correct": 0,
+    "wrong": 0,
+    "unknown": 0,
+    "correct_over_all": null,
+    "status": "not_run",
+    "planned_probes": 6,
+    "planned_labelled_fields": 19,
+    "unscored_fields": 19,
+    "correct_over_planned_fields": null,
+    "successful_first_responses": 0,
+    "failed_first_requests": 0,
+    "successful_rechecks": 0,
+    "median_http_s": null,
+    "fresh_recheck_labels": {
+      "labelled": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unknown": 0,
+      "correct_over_all": null
+    },
+    "scope": "按预先选定的6组画面及后续新帧盲测。复核的一致性和准确性逐项记录；两次视觉答复一致还须通过现场的源时间和本地变化检查才能纠正库存。"
+  },
+  "probes": [
+    {
+      "at": "2026-11-28T19:55:06+08:00",
+      "name": "初始空碗",
+      "source_frames": {
+        "head": "head-1795866906654-2413.jpg",
+        "left": "left-1795866906704-2413.jpg",
+        "right": "right-1795866906689-2413.jpg"
+      },
+      "span_ms": 69.3,
+      "local": {
+        "yellow.red": {
+          "expected": 0,
+          "observed": 0,
+          "result": "correct"
+        },
+        "mint.red.present": {
+          "expected": false,
+          "observed": false,
+          "result": "correct"
+        },
+        "mint.blue": {
+          "expected": 0,
+          "observed": 0,
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "at": "2026-11-28T19:55:28.400+08:00",
+      "name": "红块仍在左爪，经过绿碗口",
+      "source_frames": {
+        "head": "head-1795866929075-2525.jpg",
+        "left": "left-1795866929124-2525.jpg",
+        "right": "right-1795866929122-2525.jpg"
+      },
+      "span_ms": 61.3,
+      "local": {
+        "left_grip": {
+          "expected": "red",
+          "observed": null,
+          "result": "unknown"
+        },
+        "mint.red.present": {
+          "expected": false,
+          "observed": null,
+          "result": "unknown"
+        },
+        "mint_in_box": {
+          "expected": "outside",
+          "observed": null,
+          "result": "unknown"
+        }
+      }
+    },
+    {
+      "at": "2026-11-28T19:55:30.500+08:00",
+      "name": "红块已进入薄荷绿碗",
+      "source_frames": {
+        "head": "head-1795866931077-2535.jpg",
+        "left": "left-1795866931126-2535.jpg",
+        "right": "right-1795866931125-2535.jpg"
+      },
+      "span_ms": 57.3,
+      "local": {
+        "mint.red.present": {
+          "expected": true,
+          "observed": null,
+          "result": "unknown"
+        },
+        "left_grip": {
+          "expected": "empty",
+          "observed": null,
+          "result": "unknown"
+        },
+        "yellow.red": {
+          "expected": 0,
+          "observed": 0,
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "at": "2026-11-28T19:55:59+08:00",
+      "name": "黄碗两红，薄荷绿碗仍有一红",
+      "source_frames": {
+        "head": "head-1795866959705-2678.jpg",
+        "left": "left-1795866959757-2678.jpg",
+        "right": "right-1795866959755-2678.jpg"
+      },
+      "span_ms": 69.3,
+      "local": {
+        "yellow.red": {
+          "expected": 2,
+          "observed": null,
+          "result": "unknown"
+        },
+        "mint.red.present": {
+          "expected": true,
+          "observed": true,
+          "result": "correct"
+        },
+        "mint.blue": {
+          "expected": 0,
+          "observed": null,
+          "result": "unknown"
+        }
+      }
+    },
+    {
+      "at": "2026-11-28T19:56:13+08:00",
+      "name": "黄碗多了一块绿色积木",
+      "source_frames": {
+        "head": "head-1795866973515-2747.jpg",
+        "left": "left-1795866973575-2747.jpg",
+        "right": "right-1795866973571-2747.jpg"
+      },
+      "span_ms": 49.3,
+      "local": {
+        "yellow.green.present": {
+          "expected": true,
+          "observed": null,
+          "result": "unknown"
+        },
+        "yellow.red": {
+          "expected": 2,
+          "observed": null,
+          "result": "unknown"
+        },
+        "mint.red.present": {
+          "expected": true,
+          "observed": true,
+          "result": "correct"
+        }
+      }
+    },
+    {
+      "at": "2026-11-28T19:56:23.650+08:00",
+      "name": "停后左爪夹蓝，薄荷绿碗在框外",
+      "source_frames": {
+        "head": "head-1795866984327-2801.jpg",
+        "left": "left-1795866984386-2801.jpg",
+        "right": "right-1795866984385-2801.jpg"
+      },
+      "span_ms": 57.2,
+      "local": {
+        "left_grip": {
+          "expected": "blue",
+          "observed": null,
+          "result": "unknown"
+        },
+        "mint.blue": {
+          "expected": 0,
+          "observed": null,
+          "result": "unknown"
+        },
+        "mint_in_box": {
+          "expected": "outside",
+          "observed": null,
+          "result": "unknown"
+        },
+        "yellow.green.present": {
+          "expected": true,
+          "observed": true,
+          "result": "correct"
+        }
+      }
+    }
+  ],
+  "arbitration_fixture": {
+    "type": "injected_manual_labels_no_api",
+    "model_calls": 0,
+    "no_accuracy_or_latency_claim": true,
+    "events": [
+      {
+        "event": "requested",
+        "phase": "initial",
+        "source_stamps": [
+          1795866930.599134,
+          1795866930.6563735,
+          1795866930.6404037
+        ]
+      },
+      {
+        "event": "pending",
+        "phase": "initial",
+        "source_stamps": [
+          1795866930.599134,
+          1795866930.6563735,
+          1795866930.6404037
+        ],
+        "returned_at": 1795866931.326
+      },
+      {
+        "event": "requested",
+        "phase": "recheck",
+        "source_stamps": [
+          1795866931.779135,
+          1795866931.8563802,
+          1795866931.8403814
+        ]
+      },
+      {
+        "event": "confirmed",
+        "phase": "recheck",
+        "bowl": "mint",
+        "color": "red",
+        "source_stamps": [
+          1795866931.779135,
+          1795866931.8563802,
+          1795866931.8403814
+        ],
+        "first_source_stamps": [
+          1795866930.599134,
+          1795866930.6563735,
+          1795866930.6404037
+        ],
+        "first_returned_at": 1795866931.326,
+        "returned_at": 1795866932.528
+      }
+    ],
+    "inventory": {
+      "before": {
+        "yellow": {
+          "minimum": {},
+          "exact": true,
+          "total": 0,
+          "views": {
+            "head": {
+              "minimum": {},
+              "exact": true
+            },
+            "right": {
+              "minimum": {},
+              "exact": false
+            }
+          }
+        },
+        "mint": {
+          "minimum": {},
+          "exact": false,
+          "total": null,
+          "views": {}
+        }
+      },
+      "after": {
+        "yellow": {
+          "minimum": {},
+          "exact": true,
+          "total": 0,
+          "views": {
+            "head": {
+              "minimum": {},
+              "exact": true
+            },
+            "right": {
+              "minimum": {},
+              "exact": false
+            }
+          }
+        },
+        "mint": {
+          "minimum": {
+            "red": 1
+          },
+          "exact": false,
+          "total": null,
+          "views": {
+            "bailian_recheck": {
+              "minimum": {
+                "red": 1
+              },
+              "exact": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

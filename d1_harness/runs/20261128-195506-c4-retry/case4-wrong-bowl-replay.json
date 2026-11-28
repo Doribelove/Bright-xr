@@ -1,0 +1,79 @@
+{
+  "case": 4,
+  "run_folder": "20261128-195506-c4-retry",
+  "active_synchronized_triplets": 176,
+  "old_and_new": {
+    "new": {
+      "event": "wrong_color",
+      "source_time": "2026-11-28T19:55:35.379+08:00",
+      "inventory": {
+        "yellow": {
+          "minimum": {},
+          "exact": true,
+          "total": 0,
+          "views": {
+            "head": {
+              "minimum": {},
+              "exact": true
+            }
+          }
+        },
+        "mint": {
+          "minimum": {
+            "red": 1
+          },
+          "exact": false,
+          "total": null,
+          "views": {
+            "head": {
+              "minimum": {
+                "red": 1
+              },
+              "exact": false
+            }
+          }
+        }
+      },
+      "frames": {
+        "head": "head-1795866936082-2560.jpg",
+        "left": "left-1795866936131-2560.jpg",
+        "right": "right-1795866936130-2560.jpg"
+      }
+    },
+    "old": {
+      "event": "wrong_color",
+      "source_time": "2026-11-28T19:56:20.047+08:00",
+      "inventory": {
+        "yellow": {
+          "minimum": {
+            "green": 1,
+            "red": 2
+          },
+          "exact": true,
+          "total": 3,
+          "views": {
+            "head": {
+              "minimum": {
+                "green": 1,
+                "red": 2
+              },
+              "exact": true
+            }
+          }
+        },
+        "mint": {
+          "minimum": {},
+          "exact": false,
+          "total": null,
+          "views": {}
+        }
+      },
+      "frames": {
+        "head": "head-1795866980724-2783.jpg",
+        "left": "left-1795866980784-2783.jpg",
+        "right": "right-1795866980782-2783.jpg"
+      }
+    }
+  },
+  "scope": "106离线回放；两版使用相同的三相机同步与同一机位连续1秒判据。"
+}

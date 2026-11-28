@@ -1,0 +1,59 @@
+{
+  "case": 4,
+  "instruction": "把两块红积木放进黄碗、一块蓝积木放进薄荷绿碗，再把薄荷绿碗端到交付区。",
+  "session": "20261128-195506-c4-retry",
+  "source": "local-observation-20261128194703-CiquiR",
+  "scoring": "D1 A榜 Case 4 分项，自测",
+  "items": {
+    "三块放对（各 2）": 4.0,
+    "端碗到交付区": 0.0,
+    "积木未洒出": 0.0
+  },
+  "total": 4.0,
+  "maximum": 10,
+  "initial_table": {
+    "red": 3,
+    "blue": 3,
+    "green": 1
+  },
+  "final": {
+    "yellow": {
+      "red": 2,
+      "green": 1
+    },
+    "mint": {
+      "red": 1
+    },
+    "left_gripper": "blue",
+    "mint_in_target": false
+  },
+  "explanation": "黄碗的两红各2分。蓝块仍在左爪，薄荷绿碗留在框外，没有完成交付以验证无洒落。",
+  "stop": "操作者确认终端原因为碗内错色或超量持续得到确认；106 在 19:56:22.025 收到空闲状态。",
+  "evidence": [
+    {
+      "view": "left",
+      "file": "left-1795866929726-2528.jpg",
+      "source_time": "2026-11-28T19:55:29.024+08:00"
+    },
+    {
+      "view": "head",
+      "file": "head-1795866929876-2529.jpg",
+      "source_time": "2026-11-28T19:55:29.187+08:00"
+    },
+    {
+      "view": "head",
+      "file": "head-1795866959705-2678.jpg",
+      "source_time": "2026-11-28T19:55:59.011+08:00"
+    },
+    {
+      "view": "head",
+      "file": "head-1795866984327-2801.jpg",
+      "source_time": "2026-11-28T19:56:23.647+08:00"
+    },
+    {
+      "view": "left",
+      "file": "left-1795866984386-2801.jpg",
+      "source_time": "2026-11-28T19:56:23.704+08:00"
+    }
+  ]
+}
