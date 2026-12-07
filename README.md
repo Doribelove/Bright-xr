@@ -2,6 +2,19 @@
 
 具亮计划黑客松双臂操作项目。本仓库由 Doribelove 整理，主分支保留 D4 方巾一折的三视角观察器、离线判读代码和实拍回归结果。D1 分拣的现场包和验证数据保存在同一仓库的历史版本中。[D1 现场版本与记录](https://github.com/Doribelove/Bright-xr/tree/6601e0e6d5e0a6ca33b76335f39e503deb1ca0fb/d1_harness)
 
+## 比赛实机精选 · 55 秒
+
+[![D1 实拍末帧：黄碗内两块红积木、绿碗内一块蓝积木](media/bright-hardware-preview.jpg)](https://raw.githubusercontent.com/Doribelove/Bright-xr/main/media/bright-hardware.mp4)
+
+[打开或下载实机视频（MP4，14.1 MiB）](https://raw.githubusercontent.com/Doribelove/Bright-xr/main/media/bright-hardware.mp4) · 720p · 2× 回放 · 无声
+
+| 成片时间 | 实拍画面能核对的动作 |
+| --- | --- |
+| 00:00–00:34 · D4 | 双臂将方巾连续对折两次。右爪把折好的方巾放进黑框，松爪后方巾留在框中。 |
+| 00:34–00:55 · D1 | 两块红积木先后进入黄碗，一块蓝积木进入绿碗。双爪撤离后可以核对两个碗的数量。 |
+
+两段取自 106 观察器采集的实机头部相机画面。视频展示动作与落点；各环节的控制权和验证范围见下表。
+
 ## 指令、观察与控制权
 
 | 路径 | 各层做什么 | 证据覆盖 |
