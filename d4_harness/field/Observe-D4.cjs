@@ -165,6 +165,12 @@ function subscribe(items, name) {
     socket.onclose = () => {
         sockets.delete(socket);
         if (finished) return;
+        if (name === "status") {
+            // A reconnect needs a new idle interval confirmed by both status topics.
+            idleSince = 0;
+            statusTimes.inference = 0;
+            statusTimes.recording = 0;
+        }
         errors.push({ atUtc: new Date().toISOString(), stream: name, event: "disconnected" });
         const timer = setTimeout(() => {
             reconnectTimers.delete(timer);
